@@ -36,7 +36,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push')
-    uses: nyuchi/.github/.github/workflows/reusable-auto-tag.yml@187fa66b62a3a21eb4a42fd197ba93ce9f97d54a  # v0.29.0
+    uses: nyuchi/.github/.github/workflows/reusable-auto-tag.yml@2c325ee3106eea96400cfd14c920249beb8097ea  # v0.44.0
     with:
       version-command: "node -p \"require('./nyuchi-docs-mcp/package.json').version\""
       channel: main
