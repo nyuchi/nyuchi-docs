@@ -208,7 +208,7 @@ describe.skipIf(!built)("rendered shell: /platform/quickstart/", () => {
     expect(
       [...columns[2].querySelectorAll("a")].map((a) => a.getAttribute("href")),
     ).toEqual([
-      "https://nyuchi.com",
+      "https://www.nyuchi.com",
       "https://platform.nyuchi.com",
       "https://docs.bundu.org",
       "https://github.com/nyuchi",

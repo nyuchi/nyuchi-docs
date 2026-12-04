@@ -71,7 +71,7 @@ export default defineConfig({
             {
               title: 'Ecosystem',
               links: [
-                { label: 'Website', href: 'https://nyuchi.com', external: true },
+                { label: 'Website', href: 'https://www.nyuchi.com', external: true },
                 {
                   label: 'Platform app',
                   href: 'https://platform.nyuchi.com',
