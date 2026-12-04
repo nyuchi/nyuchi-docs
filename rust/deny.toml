@@ -1,0 +1,29 @@
+# cargo-deny policy, the same shape as bundu-labs/durin. No advisory ignores.
+
+[graph]
+all-features = true
+
+[advisories]
+# Every RustSec advisory fails the check: vulnerabilities, unmaintained and unsound crates alike.
+ignore = []
+
+[licenses]
+allow = [
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-3-Clause",
+  "ISC",
+  "MIT",
+  "Unicode-3.0",
+  "Zlib",
+]
+confidence-threshold = 0.93
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
