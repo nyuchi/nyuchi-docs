@@ -1,0 +1,2896 @@
+[
+ {
+  "name": "initialize 2025-11-25",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}}"
+  }
+ },
+ {
+  "name": "initialize 2025-06-18",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}}"
+  }
+ },
+ {
+  "name": "initialize 2025-03-26",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}}"
+  }
+ },
+ {
+  "name": "initialize 2024-11-05",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}}"
+  }
+ },
+ {
+  "name": "initialize 2019-01-01",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2019-01-01\",\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}}"
+  }
+ },
+ {
+  "name": "initialize 2024-10-07",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2024-10-07\",\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}}"
+  }
+ },
+ {
+  "name": "initialize 2025-03-27",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-03-27\",\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}}"
+  }
+ },
+ {
+  "name": "initialize protocolVersion number",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":5,\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}}"
+  }
+ },
+ {
+  "name": "initialize clientInfo fields",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":1}}}"
+  }
+ },
+ {
+  "name": "legacy id null",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":null,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "legacy extra field",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\",\"foo\":1}"
+  }
+ },
+ {
+  "name": "legacy notification with id",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"notifications/initialized\"}"
+  }
+ },
+ {
+  "name": "legacy params meta no claim",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"progressToken\":1}}}"
+  }
+ },
+ {
+  "name": "legacy meta not object",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":5}}"
+  }
+ },
+ {
+  "name": "legacy tools call name number",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":5}}"
+  }
+ },
+ {
+  "name": "legacy tools call arguments string",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":\"x\"}}"
+  }
+ },
+ {
+  "name": "legacy tools call params string",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":\"x\"}"
+  }
+ },
+ {
+  "name": "initialize string id",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":\"abc\",\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}}"
+  }
+ },
+ {
+  "name": "initialize missing params",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\"}"
+  }
+ },
+ {
+  "name": "initialize missing clientInfo",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{}}}"
+  }
+ },
+ {
+  "name": "notification initialized",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}"
+  }
+ },
+ {
+  "name": "notification cancelled",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/cancelled\",\"params\":{\"requestId\":1}}"
+  }
+ },
+ {
+  "name": "ping",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "tools list",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}"
+  }
+ },
+ {
+  "name": "tools list with params",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}"
+  }
+ },
+ {
+  "name": "resources list",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"resources/list\"}"
+  }
+ },
+ {
+  "name": "prompts list",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"prompts/list\"}"
+  }
+ },
+ {
+  "name": "unknown method",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"nope/nothing\"}"
+  }
+ },
+ {
+  "name": "logging setLevel",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"logging/setLevel\",\"params\":{\"level\":\"info\"}}"
+  }
+ },
+ {
+  "name": "completion",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"completion/complete\",\"params\":{}}"
+  }
+ },
+ {
+  "name": "invalid json",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{not json"
+  }
+ },
+ {
+  "name": "empty body",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": ""
+  }
+ },
+ {
+  "name": "json null",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "null"
+  }
+ },
+ {
+  "name": "json number",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "42"
+  }
+ },
+ {
+  "name": "json string",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "\"hi\""
+  }
+ },
+ {
+  "name": "batch",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "[{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}]"
+  }
+ },
+ {
+  "name": "empty batch",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "[]"
+  }
+ },
+ {
+  "name": "wrong jsonrpc version",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"1.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "missing jsonrpc",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "method not string",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":5}"
+  }
+ },
+ {
+  "name": "response message",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}"
+  }
+ },
+ {
+  "name": "no content type",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {},
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "wrong content type",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "text/plain"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "accept json only",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "accept sse only",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "text/event-stream"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "accept any",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "*/*"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "protocol version header old",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2025-06-18"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "protocol version header bad",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "1999-01-01"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "session id header",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-session-id": "abc"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}"
+  }
+ },
+ {
+  "name": "trailing slash",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp/",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "oversize body",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\",\"params\":{\"pad\":\"@@PAD300000@@\"}}"
+  }
+ },
+ {
+  "name": "GET mcp",
+  "scenario": "docs",
+  "request": {
+   "method": "GET",
+   "path": "/mcp",
+   "headers": {}
+  }
+ },
+ {
+  "name": "DELETE mcp",
+  "scenario": "docs",
+  "request": {
+   "method": "DELETE",
+   "path": "/mcp",
+   "headers": {}
+  }
+ },
+ {
+  "name": "PUT mcp",
+  "scenario": "docs",
+  "request": {
+   "method": "PUT",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{}"
+  }
+ },
+ {
+  "name": "OPTIONS mcp",
+  "scenario": "docs",
+  "request": {
+   "method": "OPTIONS",
+   "path": "/mcp",
+   "headers": {
+    "origin": "https://docs.nyuchi.com"
+   }
+  }
+ },
+ {
+  "name": "OPTIONS other",
+  "scenario": "docs",
+  "request": {
+   "method": "OPTIONS",
+   "path": "/anything",
+   "headers": {}
+  }
+ },
+ {
+  "name": "GET health",
+  "scenario": "docs",
+  "request": {
+   "method": "GET",
+   "path": "/health",
+   "headers": {}
+  }
+ },
+ {
+  "name": "POST health",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/health",
+   "headers": {},
+   "body": ""
+  }
+ },
+ {
+  "name": "GET root",
+  "scenario": "docs",
+  "request": {
+   "method": "GET",
+   "path": "/",
+   "headers": {}
+  }
+ },
+ {
+  "name": "GET unknown",
+  "scenario": "docs",
+  "request": {
+   "method": "GET",
+   "path": "/nope",
+   "headers": {
+    "origin": "https://docs.nyuchi.com"
+   }
+  }
+ },
+ {
+  "name": "cors allowed",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "origin": "https://docs.nyuchi.com"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "cors second",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "origin": "https://docs.bundu.org"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "cors vercel",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "origin": "https://my-app-1.vercel.app"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "cors localhost",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "origin": "http://localhost:4321"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "cors loopback",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "origin": "http://127.0.0.1"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "cors https localhost",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "origin": "https://localhost:4321"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "cors evil",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "origin": "https://evil.example"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "cors vercel sub",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "origin": "https://a.b.vercel.app"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "call unknown tool",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nope\",\"arguments\":{}}}"
+  }
+ },
+ {
+  "name": "call no params",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\"}"
+  }
+ },
+ {
+  "name": "call no name",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"arguments\":{}}}"
+  }
+ },
+ {
+  "name": "call no arguments",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\"}}"
+  }
+ },
+ {
+  "name": "call arguments null",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":null}}"
+  }
+ },
+ {
+  "name": "call arguments array",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":[]}}"
+  }
+ },
+ {
+  "name": "search_docs query missing",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{}}}"
+  }
+ },
+ {
+  "name": "search_docs query empty",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"\"}}}"
+  }
+ },
+ {
+  "name": "search_docs query blank",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"   \"}}}"
+  }
+ },
+ {
+  "name": "search_docs query number",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":5}}}"
+  }
+ },
+ {
+  "name": "search_docs query too long",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\"}}}"
+  }
+ },
+ {
+  "name": "search_docs query 1000",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\"}}}"
+  }
+ },
+ {
+  "name": "search_docs hits",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"verification tiers\"}}}"
+  }
+ },
+ {
+  "name": "search_docs hits empty",
+  "scenario": "empty",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"verification tiers\"}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_search query missing",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_search\",\"arguments\":{}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_search query empty",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_search\",\"arguments\":{\"query\":\"\"}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_search query blank",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_search\",\"arguments\":{\"query\":\"   \"}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_search query number",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_search\",\"arguments\":{\"query\":5}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_search query too long",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_search\",\"arguments\":{\"query\":\"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\"}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_search query 1000",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_search\",\"arguments\":{\"query\":\"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\"}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_search hits",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_search\",\"arguments\":{\"query\":\"verification tiers\"}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_search hits empty",
+  "scenario": "empty",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_search\",\"arguments\":{\"query\":\"verification tiers\"}}}"
+  }
+ },
+ {
+  "name": "search top_k 0",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":0}}}"
+  }
+ },
+ {
+  "name": "search top_k 1",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":1}}}"
+  }
+ },
+ {
+  "name": "search top_k 3",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":3}}}"
+  }
+ },
+ {
+  "name": "search top_k 7",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":7}}}"
+  }
+ },
+ {
+  "name": "search top_k 10",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":10}}}"
+  }
+ },
+ {
+  "name": "search top_k 11",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":11}}}"
+  }
+ },
+ {
+  "name": "search top_k 100",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":100}}}"
+  }
+ },
+ {
+  "name": "search top_k 2.7",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":2.7}}}"
+  }
+ },
+ {
+  "name": "search top_k -5",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":-5}}}"
+  }
+ },
+ {
+  "name": "search top_k \"3\"",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":\"3\"}}}"
+  }
+ },
+ {
+  "name": "search top_k null",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":null}}}"
+  }
+ },
+ {
+  "name": "search top_k \"x\"",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":\"x\"}}}"
+  }
+ },
+ {
+  "name": "search top_k 1000000000",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"top_k\":1000000000}}}"
+  }
+ },
+ {
+  "name": "search two bad fields",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":5,\"top_k\":\"x\"}}}"
+  }
+ },
+ {
+  "name": "search query bool",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":true}}}"
+  }
+ },
+ {
+  "name": "search query null",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":null}}}"
+  }
+ },
+ {
+  "name": "search query array",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":[\"a\"]}}}"
+  }
+ },
+ {
+  "name": "search query object",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":{\"a\":1}}}}"
+  }
+ },
+ {
+  "name": "search query unicode",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"café 😀 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\"}}}"
+  }
+ },
+ {
+  "name": "search query unicode long",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"}}}"
+  }
+ },
+ {
+  "name": "feedback three bad",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"submit_feedback\",\"arguments\":{\"message\":1,\"kind\":\"rant\",\"contact\":[\"x\"],\"page\":3}}}"
+  }
+ },
+ {
+  "name": "issue all bad",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"raise_issue\",\"arguments\":{\"title\":1,\"body\":null,\"page\":{}}}}"
+  }
+ },
+ {
+  "name": "search extra args",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"kweli\",\"other\":1}}}"
+  }
+ },
+ {
+  "name": "search internal hits anon",
+  "scenario": "docs-internal",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"internal\"}}}"
+  }
+ },
+ {
+  "name": "search internal hits authed",
+  "scenario": "docs-internal",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"internal\"}}}",
+   "bearer": "valid"
+  }
+ },
+ {
+  "name": "search internal paths unavailable",
+  "scenario": "docs-nopaths",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"internal\"}}}"
+  }
+ },
+ {
+  "name": "search throws",
+  "scenario": "search-throws",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"x\"}}}"
+  }
+ },
+ {
+  "name": "ask missing",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"ask_docs\",\"arguments\":{}}}"
+  }
+ },
+ {
+  "name": "ask too long",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"ask_docs\",\"arguments\":{\"question\":\"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\"}}}"
+  }
+ },
+ {
+  "name": "ask answer",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_ask\",\"arguments\":{\"question\":\"How does verification work?\"}}}"
+  }
+ },
+ {
+  "name": "ask alias",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"ask_docs\",\"arguments\":{\"question\":\"How does verification work?\"}}}"
+  }
+ },
+ {
+  "name": "ask no answer",
+  "scenario": "nochat",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"ask_docs\",\"arguments\":{\"question\":\"How?\"}}}"
+  }
+ },
+ {
+  "name": "ask internal anon",
+  "scenario": "docs-internal",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"ask_docs\",\"arguments\":{\"question\":\"internal\"}}}"
+  }
+ },
+ {
+  "name": "ask internal authed",
+  "scenario": "docs-internal",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"ask_docs\",\"arguments\":{\"question\":\"internal\"}}}",
+   "bearer": "valid"
+  }
+ },
+ {
+  "name": "ask throws",
+  "scenario": "search-throws",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"ask_docs\",\"arguments\":{\"question\":\"x\"}}}"
+  }
+ },
+ {
+  "name": "read_page missing",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{}}}"
+  }
+ },
+ {
+  "name": "read_page path",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/kweli/verification/\"}}}"
+  }
+ },
+ {
+  "name": "read_page no leading slash",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"kweli/verification/\"}}}"
+  }
+ },
+ {
+  "name": "read_page full url",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"https://docs.nyuchi.com/kweli/verification/\"}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_read_page missing",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_read_page\",\"arguments\":{}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_read_page path",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_read_page\",\"arguments\":{\"path\":\"/kweli/verification/\"}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_read_page no leading slash",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_read_page\",\"arguments\":{\"path\":\"kweli/verification/\"}}}"
+  }
+ },
+ {
+  "name": "nyuchi_docs_read_page full url",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_read_page\",\"arguments\":{\"path\":\"https://docs.nyuchi.com/kweli/verification/\"}}}"
+  }
+ },
+ {
+  "name": "read_page other origin",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"https://example.com/x\"}}}"
+  }
+ },
+ {
+  "name": "read_page lookalike origin",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"https://docs.nyuchi.com.evil.test/x\"}}}"
+  }
+ },
+ {
+  "name": "read_page http scheme",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"http://docs.nyuchi.com/x\"}}}"
+  }
+ },
+ {
+  "name": "read_page protocol-relative",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"//evil.test/x\"}}}"
+  }
+ },
+ {
+  "name": "read_page httpfoo",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"httpfoo\"}}}"
+  }
+ },
+ {
+  "name": "read_page 404",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/missing/\"}}}"
+  }
+ },
+ {
+  "name": "read_page long",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/long/\"}}}"
+  }
+ },
+ {
+  "name": "read_page too long path",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp\"}}}"
+  }
+ },
+ {
+  "name": "read_page internal anon",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}"
+  }
+ },
+ {
+  "name": "read_page internal anon no slash",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook\"}}}"
+  }
+ },
+ {
+  "name": "read_page internal authed",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "valid"
+  }
+ },
+ {
+  "name": "read_page internal authed with key",
+  "scenario": "docs-key",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "valid"
+  }
+ },
+ {
+  "name": "read_page internal expired token",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "expired"
+  }
+ },
+ {
+  "name": "read_page internal wrong issuer",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "wrong-issuer"
+  }
+ },
+ {
+  "name": "read_page internal bad signature",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "bad-signature"
+  }
+ },
+ {
+  "name": "read_page internal garbage token",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "garbage"
+  }
+ },
+ {
+  "name": "read_page internal unsigned alg none",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "alg-none"
+  }
+ },
+ {
+  "name": "read_page internal no issuer configured",
+  "scenario": "no-issuer",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "valid"
+  }
+ },
+ {
+  "name": "read_page internal issuer http",
+  "scenario": "issuer-http",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "valid"
+  }
+ },
+ {
+  "name": "read_page internal issuer with path",
+  "scenario": "issuer-path",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "valid"
+  }
+ },
+ {
+  "name": "read_page internal lowercase bearer",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "valid",
+   "scheme": "bearer"
+  }
+ },
+ {
+  "name": "read_page internal basic scheme",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "valid",
+   "scheme": "Basic"
+  }
+ },
+ {
+  "name": "read_page jwks down",
+  "scenario": "jwks-down",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "valid"
+  }
+ },
+ {
+  "name": "read_page fetch throws",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"read_page\",\"arguments\":{\"path\":\"/boom/\"}}}"
+  }
+ },
+ {
+  "name": "public with valid token",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"x\"}}}",
+   "bearer": "valid"
+  }
+ },
+ {
+  "name": "public with bad token",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"search_docs\",\"arguments\":{\"query\":\"x\"}}}",
+   "bearer": "garbage"
+  }
+ },
+ {
+  "name": "ping with bad token",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}",
+   "bearer": "garbage"
+  }
+ },
+ {
+  "name": "feedback ok",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"submit_feedback\",\"arguments\":{\"message\":\"Missing wallet phase\",\"kind\":\"missing\",\"page\":\"/kweli/\",\"contact\":\"a@b.c\"}}}"
+  }
+ },
+ {
+  "name": "feedback prefixed",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_submit_feedback\",\"arguments\":{\"message\":\"Hi\"}}}"
+  }
+ },
+ {
+  "name": "feedback default kind",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"submit_feedback\",\"arguments\":{\"message\":\"Hi\"}}}"
+  }
+ },
+ {
+  "name": "feedback bad kind",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"submit_feedback\",\"arguments\":{\"message\":\"Hi\",\"kind\":\"rant\"}}}"
+  }
+ },
+ {
+  "name": "feedback empty",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"submit_feedback\",\"arguments\":{\"message\":\"\"}}}"
+  }
+ },
+ {
+  "name": "feedback too long",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"submit_feedback\",\"arguments\":{\"message\":\"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\"}}}"
+  }
+ },
+ {
+  "name": "feedback max",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"submit_feedback\",\"arguments\":{\"message\":\"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\"}}}"
+  }
+ },
+ {
+  "name": "feedback contact too long",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"submit_feedback\",\"arguments\":{\"message\":\"x\",\"contact\":\"ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"}}}"
+  }
+ },
+ {
+  "name": "feedback no store",
+  "scenario": "no-store",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"submit_feedback\",\"arguments\":{\"message\":\"Hi\"}}}"
+  }
+ },
+ {
+  "name": "feedback store throws",
+  "scenario": "store-throws",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"submit_feedback\",\"arguments\":{\"message\":\"Hi\"}}}"
+  }
+ },
+ {
+  "name": "feedback trims",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"submit_feedback\",\"arguments\":{\"message\":\"  padded  \",\"page\":\"  /p/  \"}}}"
+  }
+ },
+ {
+  "name": "issue queued",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"raise_issue\",\"arguments\":{\"title\":\"Broken\",\"body\":\"404\",\"page\":\"/p/\"}}}"
+  }
+ },
+ {
+  "name": "issue queued prefixed",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"nyuchi_docs_raise_issue\",\"arguments\":{\"title\":\"Broken\",\"body\":\"404\"}}}"
+  }
+ },
+ {
+  "name": "issue missing body",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"raise_issue\",\"arguments\":{\"title\":\"Broken\"}}}"
+  }
+ },
+ {
+  "name": "issue empty title",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"raise_issue\",\"arguments\":{\"title\":\"\",\"body\":\"x\"}}}"
+  }
+ },
+ {
+  "name": "issue title too long",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"raise_issue\",\"arguments\":{\"title\":\"ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt\",\"body\":\"x\"}}}"
+  }
+ },
+ {
+  "name": "issue github ok",
+  "scenario": "github",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"raise_issue\",\"arguments\":{\"title\":\"Broken\",\"body\":\"404\",\"page\":\"/p/\"}}}"
+  }
+ },
+ {
+  "name": "issue github fail falls back",
+  "scenario": "github-fail",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"raise_issue\",\"arguments\":{\"title\":\"Broken\",\"body\":\"404\"}}}"
+  }
+ },
+ {
+  "name": "issue github fail no store",
+  "scenario": "github-fail-nostore",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"raise_issue\",\"arguments\":{\"title\":\"Broken\",\"body\":\"404\"}}}"
+  }
+ },
+ {
+  "name": "issue github throws",
+  "scenario": "github-throws",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"raise_issue\",\"arguments\":{\"title\":\"Broken\",\"body\":\"404\"}}}"
+  }
+ },
+ {
+  "name": "issue no store",
+  "scenario": "no-store",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"raise_issue\",\"arguments\":{\"title\":\"Broken\",\"body\":\"404\"}}}"
+  }
+ },
+ {
+  "name": "modern discover",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "server/discover"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern discover no method header",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern discover no accept",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "server/discover"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern tools list",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern ping",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "ping"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern call search",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "search_docs"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"search_docs\",\"arguments\":{\"query\":\"verification tiers\"}}}"
+  }
+ },
+ {
+  "name": "modern call search prefixed",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "nyuchi_docs_search"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"nyuchi_docs_search\",\"arguments\":{\"query\":\"verification tiers\"}}}"
+  }
+ },
+ {
+  "name": "modern call invalid",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "search_docs"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"search_docs\",\"arguments\":{}}}"
+  }
+ },
+ {
+  "name": "modern call name mismatch",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "ask_docs"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"search_docs\",\"arguments\":{\"query\":\"x\"}}}"
+  }
+ },
+ {
+  "name": "modern call feedback",
+  "scenario": "write",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "submit_feedback"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"submit_feedback\",\"arguments\":{\"message\":\"hi\"}}}"
+  }
+ },
+ {
+  "name": "modern call ask",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "ask_docs"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"ask_docs\",\"arguments\":{\"question\":\"q\"}}}"
+  }
+ },
+ {
+  "name": "modern call read_page",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "read_page"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"read_page\",\"arguments\":{\"path\":\"/kweli/verification/\"}}}"
+  }
+ },
+ {
+  "name": "modern call authed internal",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "read_page"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/playbook/\"}}}",
+   "bearer": "valid"
+  }
+ },
+ {
+  "name": "modern call unknown tool",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "nope"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"nope\",\"arguments\":{}}}"
+  }
+ },
+ {
+  "name": "modern call read_page internal anon",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "read_page"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"read_page\",\"arguments\":{\"path\":\"/internal/x/\"}}}"
+  }
+ },
+ {
+  "name": "modern unknown method",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "nope/nothing"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"nope/nothing\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern method header mismatch",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "ping"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern meta only no header",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern header only no meta",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}"
+  }
+ },
+ {
+  "name": "modern bad protocol version",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-01-01",
+    "mcp-method": "tools/list"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern notification",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "notifications/initialized"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern initialize",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "initialize"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"protocolVersion\":\"2026-07-28\",\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}}"
+  }
+ },
+ {
+  "name": "modern resources list",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "resources/list"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"resources/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern invalid json",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list"
+   },
+   "body": "{nope"
+  }
+ },
+ {
+  "name": "modern no client capabilities",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\"}}}"
+  }
+ },
+ {
+  "name": "modern client capabilities string",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":\"x\"}}}"
+  }
+ },
+ {
+  "name": "modern protocol version number",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":5,\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern future version",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2027-01-01",
+    "mcp-method": "tools/list"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2027-01-01\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern meta not object",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":\"x\"}}"
+  }
+ },
+ {
+  "name": "modern call no arguments",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "search_docs"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"search_docs\"}}"
+  }
+ },
+ {
+  "name": "modern call no name",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern call name number",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":5}}"
+  }
+ },
+ {
+  "name": "modern call base64 name",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "=?base64?c2VhcmNoX2RvY3M=?="
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"search_docs\",\"arguments\":{\"query\":\"x\"}}}"
+  }
+ },
+ {
+  "name": "modern call bad base64 name",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "=?base64?!!!?="
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"search_docs\",\"arguments\":{\"query\":\"x\"}}}"
+  }
+ },
+ {
+  "name": "modern id null",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":null,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "modern string id",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":\"r-1\",\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+  }
+ },
+ {
+  "name": "legacy initialize with modern header",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}}"
+  }
+ },
+ {
+  "name": "legacy notification with modern header",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "notifications/initialized"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}"
+  }
+ },
+ {
+  "name": "legacy response posted with modern header",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{}}"
+  }
+ },
+ {
+  "name": "array of notification",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "[{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}]"
+  }
+ },
+ {
+  "name": "batch with initialize",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "[{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"t\",\"version\":\"0\"}}},{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"ping\"}]"
+  }
+ },
+ {
+  "name": "batch invalid element",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "[{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"},5]"
+  }
+ },
+ {
+  "name": "request id object",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":{},\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "request id float",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1.5,\"method\":\"ping\"}"
+  }
+ },
+ {
+  "name": "error response posted",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":1,\"message\":\"x\"}}"
+  }
+ },
+ {
+  "name": "params array",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json"
+   },
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":[]}"
+  }
+ },
+ {
+  "name": "modern batch",
+  "scenario": "docs",
+  "request": {
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "ping"
+   },
+   "body": "[{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}]"
+  }
+ },
+ {
+  "name": "modern GET",
+  "scenario": "docs",
+  "request": {
+   "method": "GET",
+   "path": "/mcp",
+   "headers": {
+    "content-type": "application/json",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list"
+   }
+  }
+ }
+]
