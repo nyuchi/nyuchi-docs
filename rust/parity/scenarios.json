@@ -5,11 +5,24 @@
     "chunks": [
       {
         "text": "---\ntitle: Verification\nowner: kweli\n---\nThe four tiers of verification explain how a place becomes trusted. A very long body that keeps going so that the snippet is clipped at two hundred and forty characters: lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud.",
-        "item": { "key": "kweli/verification.mdx", "attributes": { "url": "https://docs.nyuchi.com/kweli/verification/", "title": "Verification", "breadcrumb": "Kweli > Verification" } }
+        "item": {
+          "key": "kweli/verification.mdx",
+          "attributes": {
+            "url": "https://docs.nyuchi.com/kweli/verification/",
+            "title": "Verification",
+            "breadcrumb": "Kweli > Verification"
+          }
+        }
       },
       {
         "text": "No frontmatter here, just body text.",
-        "item": { "key": "platform/api.mdx", "attributes": { "source_url": "https://docs.nyuchi.com/platform/api/", "page_title": "API Platform" } }
+        "item": {
+          "key": "platform/api.mdx",
+          "attributes": {
+            "source_url": "https://docs.nyuchi.com/platform/api/",
+            "page_title": "API Platform"
+          }
+        }
       },
       {
         "text": "---\ntitle: From frontmatter\n---\n",
@@ -18,7 +31,17 @@
       { "text": "", "item": {} },
       { "id": "bare" }
     ],
-    "chat": { "choices": [{ "message": { "role": "assistant", "content": "Verification has four tiers." }, "finish_reason": "stop" }] },
+    "chat": {
+      "choices": [
+        {
+          "message": {
+            "role": "assistant",
+            "content": "Verification has four tiers."
+          },
+          "finish_reason": "stop"
+        }
+      ]
+    },
     "feedback": "present",
     "githubToken": false,
     "github": null,
@@ -27,9 +50,18 @@
     "internalPaths": ["/internal/"],
     "jwks": "up",
     "pages": {
-      "/kweli/verification/": { "status": 200, "html": "<html><head><title>x</title><style>.a{}</style></head><body><nav>menu</nav><main><h1>Verification</h1><p>Four &amp; tiers &lt;ok&gt; &quot;q&quot; &#39;s&#39;.</p><ul><li>one</li><li>two</li></ul><script>evil()</script><svg><path/></svg><pre>code   here</pre></main><footer>f</footer></body></html>" },
-      "/internal/playbook/": { "status": 200, "html": "<main><h1>Playbook</h1><p>secret internal text</p></main>" },
-      "/long/": { "status": 200, "html": "<main><p>PLACEHOLDER_LONG</p></main>" },
+      "/kweli/verification/": {
+        "status": 200,
+        "html": "<html><head><title>x</title><style>.a{}</style></head><body><nav>menu</nav><main><h1>Verification</h1><p>Four &amp; tiers &lt;ok&gt; &quot;q&quot; &#39;s&#39;.</p><ul><li>one</li><li>two</li></ul><script>evil()</script><svg><path/></svg><pre>code   here</pre></main><footer>f</footer></body></html>"
+      },
+      "/internal/playbook/": {
+        "status": 200,
+        "html": "<main><h1>Playbook</h1><p>secret internal text</p></main>"
+      },
+      "/long/": {
+        "status": 200,
+        "html": "<main><p>PLACEHOLDER_LONG</p></main>"
+      },
       "/missing/": { "status": 404, "html": "nope" },
       "/boom/": { "status": "throws" },
       "/": { "status": 200, "html": "no main element here <b>bold</b>" }
@@ -41,10 +73,39 @@
     "nochat": { "chat": { "choices": [] } },
     "docs-internal": {
       "chunks": [
-        { "text": "public", "item": { "attributes": { "url": "https://docs.nyuchi.com/kweli/verification/", "title": "Public" } } },
-        { "text": "secret", "item": { "attributes": { "url": "https://docs.nyuchi.com/internal/playbook/", "title": "Internal" } } },
-        { "text": "relative", "item": { "attributes": { "url": "/internal/other", "title": "Relative internal" } } },
-        { "text": "weird", "item": { "attributes": { "url": "http://[bad", "title": "Unparseable" } } }
+        {
+          "text": "public",
+          "item": {
+            "attributes": {
+              "url": "https://docs.nyuchi.com/kweli/verification/",
+              "title": "Public"
+            }
+          }
+        },
+        {
+          "text": "secret",
+          "item": {
+            "attributes": {
+              "url": "https://docs.nyuchi.com/internal/playbook/",
+              "title": "Internal"
+            }
+          }
+        },
+        {
+          "text": "relative",
+          "item": {
+            "attributes": {
+              "url": "/internal/other",
+              "title": "Relative internal"
+            }
+          }
+        },
+        {
+          "text": "weird",
+          "item": {
+            "attributes": { "url": "http://[bad", "title": "Unparseable" }
+          }
+        }
       ]
     },
     "docs-nopaths": { "internalPaths": "unavailable" },
@@ -53,9 +114,25 @@
     "write": {},
     "no-store": { "feedback": "absent" },
     "store-throws": { "feedback": "throws" },
-    "github": { "githubToken": true, "github": { "status": 201, "body": { "number": 42, "html_url": "https://github.com/nyuchi/nyuchi-docs/issues/42" } } },
-    "github-fail": { "githubToken": true, "github": { "status": 500, "body": {} } },
-    "github-fail-nostore": { "githubToken": true, "github": { "status": 500, "body": {} }, "feedback": "absent" },
+    "github": {
+      "githubToken": true,
+      "github": {
+        "status": 201,
+        "body": {
+          "number": 42,
+          "html_url": "https://github.com/nyuchi/nyuchi-docs/issues/42"
+        }
+      }
+    },
+    "github-fail": {
+      "githubToken": true,
+      "github": { "status": 500, "body": {} }
+    },
+    "github-fail-nostore": {
+      "githubToken": true,
+      "github": { "status": 500, "body": {} },
+      "feedback": "absent"
+    },
     "github-throws": { "githubToken": true, "github": "throws" },
     "no-issuer": { "issuer": null },
     "issuer-http": { "issuer": "http://auth.example.test" },

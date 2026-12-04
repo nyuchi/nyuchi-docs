@@ -1,338 +1,304 @@
 [
- {
-  "name": "nyuchi_docs_search",
-  "title": "Search the docs",
-  "description": "Keyword/semantic search over docs.nyuchi.com. Returns matching pages with titles, URLs and snippets.",
-  "inputSchema": {
-   "type": "object",
-   "$schema": "https://json-schema.org/draft/2020-12/schema",
-   "properties": {
-    "query": {
-     "type": "string",
-     "maxLength": 1000,
-     "description": "What to search for"
+  {
+    "name": "nyuchi_docs_search",
+    "title": "Search the docs",
+    "description": "Keyword/semantic search over docs.nyuchi.com. Returns matching pages with titles, URLs and snippets.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "query": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "What to search for"
+        },
+        "top_k": {
+          "description": "Max results (default 5, max 10)",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "required": ["query"]
     },
-    "top_k": {
-     "description": "Max results (default 5, max 10)",
-     "type": "integer",
-     "minimum": 1,
-     "maximum": 10
+    "annotations": {
+      "title": "Search the docs",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
-   },
-   "required": [
-    "query"
-   ]
   },
-  "annotations": {
-   "title": "Search the docs",
-   "readOnlyHint": true,
-   "destructiveHint": false,
-   "idempotentHint": true,
-   "openWorldHint": false
-  }
- },
- {
-  "name": "nyuchi_docs_ask",
-  "title": "Ask the docs",
-  "description": "Ask a question and get a synthesized answer grounded in docs.nyuchi.com, with source citations.",
-  "inputSchema": {
-   "type": "object",
-   "$schema": "https://json-schema.org/draft/2020-12/schema",
-   "properties": {
-    "question": {
-     "type": "string",
-     "maxLength": 2000,
-     "description": "The question to answer"
+  {
+    "name": "nyuchi_docs_ask",
+    "title": "Ask the docs",
+    "description": "Ask a question and get a synthesized answer grounded in docs.nyuchi.com, with source citations.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "question": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "The question to answer"
+        }
+      },
+      "required": ["question"]
+    },
+    "annotations": {
+      "title": "Ask the docs",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
-   },
-   "required": [
-    "question"
-   ]
   },
-  "annotations": {
-   "title": "Ask the docs",
-   "readOnlyHint": true,
-   "destructiveHint": false,
-   "idempotentHint": true,
-   "openWorldHint": false
-  }
- },
- {
-  "name": "nyuchi_docs_read_page",
-  "title": "Read a docs page",
-  "description": "Fetch a docs.nyuchi.com page and return its readable text content. Accepts a path (e.g. /kweli/verification/) or a full docs.nyuchi.com URL.",
-  "inputSchema": {
-   "type": "object",
-   "$schema": "https://json-schema.org/draft/2020-12/schema",
-   "properties": {
-    "path": {
-     "type": "string",
-     "maxLength": 2000,
-     "description": "Page path or full docs.nyuchi.com URL"
+  {
+    "name": "nyuchi_docs_read_page",
+    "title": "Read a docs page",
+    "description": "Fetch a docs.nyuchi.com page and return its readable text content. Accepts a path (e.g. /kweli/verification/) or a full docs.nyuchi.com URL.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Page path or full docs.nyuchi.com URL"
+        }
+      },
+      "required": ["path"]
+    },
+    "annotations": {
+      "title": "Read a docs page",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
-   },
-   "required": [
-    "path"
-   ]
   },
-  "annotations": {
-   "title": "Read a docs page",
-   "readOnlyHint": true,
-   "destructiveHint": false,
-   "idempotentHint": true,
-   "openWorldHint": false
-  }
- },
- {
-  "name": "nyuchi_docs_submit_feedback",
-  "title": "Submit docs feedback",
-  "description": "Send feedback about the documentation — a correction, something confusing, something missing. Stored for the docs team.",
-  "inputSchema": {
-   "type": "object",
-   "$schema": "https://json-schema.org/draft/2020-12/schema",
-   "properties": {
-    "message": {
-     "type": "string",
-     "maxLength": 8000,
-     "description": "The feedback itself"
+  {
+    "name": "nyuchi_docs_submit_feedback",
+    "title": "Submit docs feedback",
+    "description": "Send feedback about the documentation — a correction, something confusing, something missing. Stored for the docs team.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "message": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "The feedback itself"
+        },
+        "page": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Page path or URL the feedback is about"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["correction", "confusing", "missing", "praise", "other"],
+          "description": "What kind of feedback this is"
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 320,
+          "description": "Optional contact (email/handle) for follow-up"
+        }
+      },
+      "required": ["message"]
     },
-    "page": {
-     "type": "string",
-     "maxLength": 2000,
-     "description": "Page path or URL the feedback is about"
-    },
-    "kind": {
-     "type": "string",
-     "enum": [
-      "correction",
-      "confusing",
-      "missing",
-      "praise",
-      "other"
-     ],
-     "description": "What kind of feedback this is"
-    },
-    "contact": {
-     "type": "string",
-     "maxLength": 320,
-     "description": "Optional contact (email/handle) for follow-up"
+    "annotations": {
+      "title": "Submit docs feedback",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
     }
-   },
-   "required": [
-    "message"
-   ]
   },
-  "annotations": {
-   "title": "Submit docs feedback",
-   "readOnlyHint": false,
-   "destructiveHint": false,
-   "idempotentHint": false,
-   "openWorldHint": false
-  }
- },
- {
-  "name": "nyuchi_docs_raise_issue",
-  "title": "Raise a docs issue",
-  "description": "Raise an actionable issue against the documentation (wrong instructions, broken example, outdated page). Files a GitHub issue on nyuchi/nyuchi-docs when configured, otherwise queues it for the docs team.",
-  "inputSchema": {
-   "type": "object",
-   "$schema": "https://json-schema.org/draft/2020-12/schema",
-   "properties": {
-    "title": {
-     "type": "string",
-     "maxLength": 256,
-     "description": "Short issue title"
+  {
+    "name": "nyuchi_docs_raise_issue",
+    "title": "Raise a docs issue",
+    "description": "Raise an actionable issue against the documentation (wrong instructions, broken example, outdated page). Files a GitHub issue on nyuchi/nyuchi-docs when configured, otherwise queues it for the docs team.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Short issue title"
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "What is wrong and where"
+        },
+        "page": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Page path or URL the issue is about"
+        }
+      },
+      "required": ["title", "body"]
     },
-    "body": {
-     "type": "string",
-     "maxLength": 8000,
-     "description": "What is wrong and where"
-    },
-    "page": {
-     "type": "string",
-     "maxLength": 2000,
-     "description": "Page path or URL the issue is about"
+    "annotations": {
+      "title": "Raise a docs issue",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
     }
-   },
-   "required": [
-    "title",
-    "body"
-   ]
   },
-  "annotations": {
-   "title": "Raise a docs issue",
-   "readOnlyHint": false,
-   "destructiveHint": false,
-   "idempotentHint": false,
-   "openWorldHint": true
-  }
- },
- {
-  "name": "search_docs",
-  "title": "Search the docs (deprecated alias)",
-  "description": "Deprecated alias of nyuchi_docs_search — call that instead. Keyword/semantic search over docs.nyuchi.com. Returns matching pages with titles, URLs and snippets.",
-  "inputSchema": {
-   "type": "object",
-   "$schema": "https://json-schema.org/draft/2020-12/schema",
-   "properties": {
-    "query": {
-     "type": "string",
-     "maxLength": 1000,
-     "description": "What to search for"
+  {
+    "name": "search_docs",
+    "title": "Search the docs (deprecated alias)",
+    "description": "Deprecated alias of nyuchi_docs_search — call that instead. Keyword/semantic search over docs.nyuchi.com. Returns matching pages with titles, URLs and snippets.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "query": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "What to search for"
+        },
+        "top_k": {
+          "description": "Max results (default 5, max 10)",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "required": ["query"]
     },
-    "top_k": {
-     "description": "Max results (default 5, max 10)",
-     "type": "integer",
-     "minimum": 1,
-     "maximum": 10
+    "annotations": {
+      "title": "Search the docs",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
-   },
-   "required": [
-    "query"
-   ]
   },
-  "annotations": {
-   "title": "Search the docs",
-   "readOnlyHint": true,
-   "destructiveHint": false,
-   "idempotentHint": true,
-   "openWorldHint": false
-  }
- },
- {
-  "name": "ask_docs",
-  "title": "Ask the docs (deprecated alias)",
-  "description": "Deprecated alias of nyuchi_docs_ask — call that instead. Ask a question and get a synthesized answer grounded in docs.nyuchi.com, with source citations.",
-  "inputSchema": {
-   "type": "object",
-   "$schema": "https://json-schema.org/draft/2020-12/schema",
-   "properties": {
-    "question": {
-     "type": "string",
-     "maxLength": 2000,
-     "description": "The question to answer"
+  {
+    "name": "ask_docs",
+    "title": "Ask the docs (deprecated alias)",
+    "description": "Deprecated alias of nyuchi_docs_ask — call that instead. Ask a question and get a synthesized answer grounded in docs.nyuchi.com, with source citations.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "question": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "The question to answer"
+        }
+      },
+      "required": ["question"]
+    },
+    "annotations": {
+      "title": "Ask the docs",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
-   },
-   "required": [
-    "question"
-   ]
   },
-  "annotations": {
-   "title": "Ask the docs",
-   "readOnlyHint": true,
-   "destructiveHint": false,
-   "idempotentHint": true,
-   "openWorldHint": false
-  }
- },
- {
-  "name": "read_page",
-  "title": "Read a docs page (deprecated alias)",
-  "description": "Deprecated alias of nyuchi_docs_read_page — call that instead. Fetch a docs.nyuchi.com page and return its readable text content. Accepts a path (e.g. /kweli/verification/) or a full docs.nyuchi.com URL.",
-  "inputSchema": {
-   "type": "object",
-   "$schema": "https://json-schema.org/draft/2020-12/schema",
-   "properties": {
-    "path": {
-     "type": "string",
-     "maxLength": 2000,
-     "description": "Page path or full docs.nyuchi.com URL"
+  {
+    "name": "read_page",
+    "title": "Read a docs page (deprecated alias)",
+    "description": "Deprecated alias of nyuchi_docs_read_page — call that instead. Fetch a docs.nyuchi.com page and return its readable text content. Accepts a path (e.g. /kweli/verification/) or a full docs.nyuchi.com URL.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Page path or full docs.nyuchi.com URL"
+        }
+      },
+      "required": ["path"]
+    },
+    "annotations": {
+      "title": "Read a docs page",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
     }
-   },
-   "required": [
-    "path"
-   ]
   },
-  "annotations": {
-   "title": "Read a docs page",
-   "readOnlyHint": true,
-   "destructiveHint": false,
-   "idempotentHint": true,
-   "openWorldHint": false
-  }
- },
- {
-  "name": "submit_feedback",
-  "title": "Submit docs feedback (deprecated alias)",
-  "description": "Deprecated alias of nyuchi_docs_submit_feedback — call that instead. Send feedback about the documentation — a correction, something confusing, something missing. Stored for the docs team.",
-  "inputSchema": {
-   "type": "object",
-   "$schema": "https://json-schema.org/draft/2020-12/schema",
-   "properties": {
-    "message": {
-     "type": "string",
-     "maxLength": 8000,
-     "description": "The feedback itself"
+  {
+    "name": "submit_feedback",
+    "title": "Submit docs feedback (deprecated alias)",
+    "description": "Deprecated alias of nyuchi_docs_submit_feedback — call that instead. Send feedback about the documentation — a correction, something confusing, something missing. Stored for the docs team.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "message": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "The feedback itself"
+        },
+        "page": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Page path or URL the feedback is about"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["correction", "confusing", "missing", "praise", "other"],
+          "description": "What kind of feedback this is"
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 320,
+          "description": "Optional contact (email/handle) for follow-up"
+        }
+      },
+      "required": ["message"]
     },
-    "page": {
-     "type": "string",
-     "maxLength": 2000,
-     "description": "Page path or URL the feedback is about"
-    },
-    "kind": {
-     "type": "string",
-     "enum": [
-      "correction",
-      "confusing",
-      "missing",
-      "praise",
-      "other"
-     ],
-     "description": "What kind of feedback this is"
-    },
-    "contact": {
-     "type": "string",
-     "maxLength": 320,
-     "description": "Optional contact (email/handle) for follow-up"
+    "annotations": {
+      "title": "Submit docs feedback",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
     }
-   },
-   "required": [
-    "message"
-   ]
   },
-  "annotations": {
-   "title": "Submit docs feedback",
-   "readOnlyHint": false,
-   "destructiveHint": false,
-   "idempotentHint": false,
-   "openWorldHint": false
-  }
- },
- {
-  "name": "raise_issue",
-  "title": "Raise a docs issue (deprecated alias)",
-  "description": "Deprecated alias of nyuchi_docs_raise_issue — call that instead. Raise an actionable issue against the documentation (wrong instructions, broken example, outdated page). Files a GitHub issue on nyuchi/nyuchi-docs when configured, otherwise queues it for the docs team.",
-  "inputSchema": {
-   "type": "object",
-   "$schema": "https://json-schema.org/draft/2020-12/schema",
-   "properties": {
-    "title": {
-     "type": "string",
-     "maxLength": 256,
-     "description": "Short issue title"
+  {
+    "name": "raise_issue",
+    "title": "Raise a docs issue (deprecated alias)",
+    "description": "Deprecated alias of nyuchi_docs_raise_issue — call that instead. Raise an actionable issue against the documentation (wrong instructions, broken example, outdated page). Files a GitHub issue on nyuchi/nyuchi-docs when configured, otherwise queues it for the docs team.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 256,
+          "description": "Short issue title"
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "What is wrong and where"
+        },
+        "page": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Page path or URL the issue is about"
+        }
+      },
+      "required": ["title", "body"]
     },
-    "body": {
-     "type": "string",
-     "maxLength": 8000,
-     "description": "What is wrong and where"
-    },
-    "page": {
-     "type": "string",
-     "maxLength": 2000,
-     "description": "Page path or URL the issue is about"
+    "annotations": {
+      "title": "Raise a docs issue",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
     }
-   },
-   "required": [
-    "title",
-    "body"
-   ]
-  },
-  "annotations": {
-   "title": "Raise a docs issue",
-   "readOnlyHint": false,
-   "destructiveHint": false,
-   "idempotentHint": false,
-   "openWorldHint": true
   }
- }
 ]

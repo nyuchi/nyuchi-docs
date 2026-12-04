@@ -3,13 +3,13 @@
 Rust (workers-rs) port of `nyuchi-docs-mcp-worker`, the MCP server at `docs.nyuchi.com/mcp`.
 The TypeScript Worker stays in place and untouched; this one runs alongside it.
 
-| Path | What |
-| --- | --- |
-| `crates/docs-core` | Platform-independent core: MCP protocol (2025 handshake and 2026-07-28 envelope), tools, JWT verification, config, CORS, routing. Tested natively. |
-| `crates/webcrypto` | RS256 verification through the runtime's WebCrypto, tested in Node against jose-signed tokens. |
-| `crates/mcp-worker` | workers-rs adapter: AI Search, KV, fetch, WebCrypto RS256, logging. Worker name `nyuchi-docs-mcp-rs`. |
-| `parity/` | The parity contract: `cases.json` (229 requests), `scenarios.json` (mocked environments), `golden.json` (what the TypeScript Worker answered), the recorder, and `live-diff.mjs`. |
-| `scripts/route.sh` | One-command route flip and rollback. |
+| Path                | What                                                                                                                                                                              |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `crates/docs-core`  | Platform-independent core: MCP protocol (2025 handshake and 2026-07-28 envelope), tools, JWT verification, config, CORS, routing. Tested natively.                                |
+| `crates/webcrypto`  | RS256 verification through the runtime's WebCrypto, tested in Node against jose-signed tokens.                                                                                    |
+| `crates/mcp-worker` | workers-rs adapter: AI Search, KV, fetch, WebCrypto RS256, logging. Worker name `nyuchi-docs-mcp-rs`.                                                                             |
+| `parity/`           | The parity contract: `cases.json` (229 requests), `scenarios.json` (mocked environments), `golden.json` (what the TypeScript Worker answered), the recorder, and `live-diff.mjs`. |
+| `scripts/route.sh`  | One-command route flip and rollback.                                                                                                                                              |
 
 ## Checks
 

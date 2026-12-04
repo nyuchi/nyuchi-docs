@@ -60,9 +60,12 @@ impl Cf {
             .map_err(|_| format!("{method} is not a function"))?;
         // `Reflect::apply`, not `Function.prototype.call`: the binding is an RPC stub that would
         // treat a property named `call` as a remote method.
-        let out = Reflect::apply(&f, target, &js_sys::Array::of1(arg)).map_err(|e| js_message(&e))?;
+        let out =
+            Reflect::apply(&f, target, &js_sys::Array::of1(arg)).map_err(|e| js_message(&e))?;
         // Binding methods return thenables (RPC stubs), not necessarily `Promise` instances.
-        JsFuture::from(Promise::resolve(&out)).await.map_err(|e| js_message(&e))
+        JsFuture::from(Promise::resolve(&out))
+            .await
+            .map_err(|e| js_message(&e))
     }
 
     async fn ai(&self, method: &str, query: &str, max: u32) -> std::result::Result<Value, String> {
