@@ -1,0 +1,23 @@
+[package]
+name = "docs-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Platform-independent core of the Nyuchi docs MCP Worker: MCP protocol, tools, auth, config."
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+url = "2"
+regex = { version = "1", default-features = false, features = ["std", "unicode-perl", "unicode-case", "perf"] }
+base64 = "0.22"
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+
+[dev-dependencies]
+futures-executor = "0.3"
+ring = "0.17"
+
+[lints]
+workspace = true

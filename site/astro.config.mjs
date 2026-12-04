@@ -275,6 +275,8 @@ export default defineConfig({
             'engineering/org-settings',
             'engineering/durin',
             'engineering/rust-port-status',
+            'engineering/mongodb-self-hosted-plan',
+            'engineering/ingestion-pipeline-lift-plan',
             'engineering/rust-architecture',
             'engineering/dpia-preassessment',
           ],

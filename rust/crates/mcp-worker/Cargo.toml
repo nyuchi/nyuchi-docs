@@ -1,0 +1,23 @@
+[package]
+name = "nyuchi-docs-mcp-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "workers-rs adapter for the Nyuchi docs MCP server (docs.nyuchi.com/mcp)."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+docs-core = { path = "../docs-core" }
+docs-webcrypto = { path = "../webcrypto" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+worker = "0.9"
+
+[lints]
+workspace = true
