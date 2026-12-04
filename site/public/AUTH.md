@@ -127,55 +127,6 @@ When it is unset the entity is resolved by its `slug` (`nyuchi-africa`). When
 it can be resolved by neither, **every** admin request is denied — including
 one from a genuine admin — with a `403` naming the missing variable.
 
-## Base access: a signed-in person, no scope
-
-Owner rule (2026-11-23): any person who signs in gets the lowest level of
-access, **base access**, with no scope and no permission. Scopes and
-permissions only come into play for elevated actions.
-
-- **Who.** A signed-in person whose WorkOS AuthKit access token was issued
-  to one of Nyuchi's own apps: a client in `WORKOS_FIRST_PARTY_CLIENT_IDS`
-  (comma-separated `client_...` ids; empty means `WORKOS_CONSOLE_CLIENT_ID`
-  alone). The list says which apps are ours. It is configuration, not a
-  permission.
-- **How.** `Authorization: Bearer <AuthKit access token>`, sent as it is: no
-  scope, no exchange. Access comes from each person's own WorkOS session, so
-  no single key opens it.
-- **The checks.** The same as the token exchange applies to a subject token
-  (`gateway/lib/token_exchange.py`): the RS256 signature against the AuthKit
-  JWKS, `exp`, an `iss` this environment issues, and an issuing client on
-  the list. Then the WorkOS session must still be active
-  (`TOKEN_EXCHANGE_CHECK_WORKOS_SESSION`), and the WorkOS user must map to
-  an existing, active person whose deletion is not scheduled. No person is a
-  `404 person_not_found`: provision one with
-  `POST /v1/identity/persons/ensure`, then retry. A token that fails
-  verification is a `401 invalid_token` (with `WWW-Authenticate`), and a
-  token from a client not on the list is a `403 client_not_allowed`. Every
-  attempt is audited (`shamwari.base_access`); the token never is.
-- **What it reaches.** The person's own data and the shared corpus. The
-  owner is always the person's own entity, read from the token; a body that
-  names someone else is refused. It is limited per person (60 a minute per
-  route). Today the routes are `POST /v1/shamwari/ground/search` and
-  `POST /v1/shamwari/sink`, the sink for the person's own conversations and
-  messages only ([shamwari.md](architecture/shamwari.md)).
-- **What it is not.** A platform JWT minted by this API is not base access
-  on those routes, and base access widens no exchange: the token exchange
-  still accepts the Console's client only.
-
-**Elevated actions need a scope or a permission, and only those.** The ones
-that exist:
-
-| Gate                                                                                                | Grants                                                                                                                                   |
-| --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `data:admin` (WorkOS permission)                                                                    | Loading the Ground corpus, `POST /v1/shamwari/ground/ingest`                                                                             |
-| `console:api-keys-mint`                                                                             | Minting, rotating or revoking an internal API key                                                                                        |
-| `console:admin-read`, `console:admin-write`, `console:review`, `console:verification-review`        | The admin console: `/v1/admin/*` and review ([below](#console-permissions-admin-pay-and-review-for-people))                              |
-| `console:pay`                                                                                       | `/v1/pay/*`                                                                                                                              |
-| Entity role (founder, admin, guardian)                                                              | Acting as an entity's admin: its members, sign-in apps, keys ([Entity user management](#entity-user-management-v1organizationidmembers)) |
-| Internal key scopes (`shamwari:service`, `billing`, `stations:service`, `travel:write`, and others) | First-party machine callers, never a person                                                                                              |
-
-Nothing new is added for base access: no scope and no permission.
-
 ## Console permissions: admin, pay and review for people
 
 The new console is Astro pages server-rendered through a Rust backend
@@ -583,12 +534,8 @@ curl -X PATCH https://api.nyuchi.com/v1/auth-apps/{app_id}/redirect-uris \
   -d '{"redirect_uris": ["https://your-app.example/auth/callback"]}'
 ```
 
-Redirect URIs must be **`https`** and are matched **exactly** at sign-in
-(scheme, host, port, path and query; a trailing path, other query or other
-port is a `400`). Register every callback URL you use. Wildcards,
-credentials in the URL, fragments, and `http` are refused with `422`
-(`http://localhost` is accepted only when the gateway runs with
-`AUTH_APPS_ALLOW_LOCALHOST_REDIRECTS=true`, for local development).
+Only the origin (`scheme://host`) is actually checked — the path can be
+anything.
 
 ### Step 2 — send the user to /login with your client_id
 
@@ -596,7 +543,7 @@ credentials in the URL, fragments, and `http` are refused with `422`
 GET /v1/auth/workos/login?return_to=https://your-app.example/auth/callback&client_id=nya_...
 ```
 
-- `return_to` must be an **absolute `https` URL** that exactly equals one you
+- `return_to` must be an **absolute URL** whose origin is on the list you
   registered in step 1. A relative path, or an origin you haven't
   registered, gets a `400` — not a redirect. This is deliberate: the
   gateway will not hand a live token to an unverified redirect target.
@@ -604,18 +551,6 @@ GET /v1/auth/workos/login?return_to=https://your-app.example/auth/callback&clien
   on the gateway's first-party allowlist (`platform.nyuchi.com`, the
   Nyuchi console). Every third-party app must pass `client_id`.
 - The response is `{"authorization_url": "..."}`. Redirect the user there.
-- **The flow is bound to the browser.** The response sets a short-lived
-  (10 minutes) `nyuchi_workos_state` cookie (HttpOnly, Secure, SameSite=Lax,
-  path `/v1/auth/workos`) holding a nonce that is also inside the signed
-  `state` sent to AuthKit. `/callback` only accepts a `state` that is signed
-  by the gateway, unexpired, and arrives with that cookie; anything else is
-  `400 invalid_state`. So call `/login` from the browser that will sign in:
-  a cross-origin `fetch` must use `credentials: "include"` (and the origin
-  must be one the gateway's CORS allows with credentials). If your app
-  cannot do that, send the browser itself to
-  `/v1/auth/workos/login?return_to=...&client_id=...&redirect=true`, which
-  answers `302` to AuthKit and sets the cookie on that navigation. Do not
-  build, edit or cache `state`; start a new flow instead.
 
 ### Step 3 — WorkOS redirects back to the gateway, then to you
 
@@ -631,14 +566,6 @@ server logs or `Referer`):
 
 Parse `window.location.hash` client-side and strip it from the URL so a
 page refresh doesn't reprocess it.
-
-**What your app receives.** Anyone who signs in can register a sign-in app
-for their own workspace, so a sign-in app gets a **short-lived token scoped
-to `/v1/auth/*`** (`scope: "auth"`, `act.sub` = your `client_id`, one hour by
-default), enough for `GET /v1/auth/me` to learn who signed in, and nothing
-else; any other namespace answers `403 not scoped`. It does not get the
-WorkOS refresh cookie. Nyuchi's own apps are named by the operator in
-`WORKOS_FIRST_PARTY_AUTH_APP_CLIENT_IDS` and receive the full platform JWT.
 
 The person is found by WorkOS user id (the person's first identity, or one
 linked later). Only when WorkOS has verified the user's email
