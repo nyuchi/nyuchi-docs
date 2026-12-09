@@ -14,16 +14,16 @@
     "test": "vp test"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.1",
+    "@astrojs/starlight": "^0.43.2",
     "@bundu/ui": "^0.17.0",
     "@nyuchi/nyuchi-docs-search": "workspace:*",
-    "astro": "^7.4.13",
-    "jose": "^6.2.18",
-    "sharp": "^0.35.5"
+    "astro": "^7.4.14",
+    "jose": "^6.2.19",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261122.2",
+    "@cloudflare/workers-types": "^5.20261201.1",
     "jsdom": "^31.0.1",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.170.0"
   }
 }
