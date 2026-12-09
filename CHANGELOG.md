@@ -4,6 +4,10 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Changed — Rust port pages refreshed (2026-12-09)
+
+Migration status regenerated from `routing/routes.json` (20 tranche 1 reads now `rust`) and the parity audit now on servers-api `main` (499 of 528 route pairs). The overview no longer says no route is `rust`, and says plainly that deploy steps are not confirmed.
+
 ### Added — Playbook: Port a router to Rust (2026-11-29)
 
 Operations playbook **Port a router to Rust**: claiming a router, the core and origin layers, the Python-recorded golden files and the real-store proof, what to change in `routing/routes.json` (never `mode`), the gates to run and what the pull request says. Distilled from the porting write-ups and `AGENTS.md` in `nyuchi-api` and `nyuchi-servers-api`.
