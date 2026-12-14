@@ -5,7 +5,7 @@ sidebar:
   label: Gateways and Rust architecture
 ---
 
-**Status: built in the repositories, not serving production traffic.** The Nyuchi API (Python, FastAPI) still answers every production route except twenty shadowed reads. The Rust rebuild of the Nyuchi API and the Nyuchi Servers API are built and tested; neither has moved a route. The migration status page has the numbers. Where this page and the code disagree, the code is the fact.
+**Status: built and tested in the repositories; production cutover is the owner's.** The Python Nyuchi API (FastAPI) still answers every route the table marks `python`. The routing table marks twenty tranche 1 reads as `rust` and the rest as `python`. The Nyuchi Servers API serves 499 of the 528 route pairs in its own tests. Neither is confirmed deployed here. The migration status page has the numbers. Where this page and the code disagree, the code is the fact.
 
 Decision (owner, 2026-11-29): `nyuchi/nyuchi-servers-api` (Rust) must do everything the Python Nyuchi API (`nyuchi/nyuchi-api`, 522 routes) does, and the Nyuchi API is being rebuilt in Rust. Earlier decisions it builds on: "move everything over to Rust" (2026-11-13) and "the Nyuchi API splits into B2B and the new Nyuchi Servers picks up the internal usage" (2026-10-20).
 
@@ -95,6 +95,6 @@ The procedure a porting agent follows is the Port a router to Rust playbook, and
 Written plainly so nothing here is read as done:
 
 - The router has not run in a Workers runtime; its decisions are tested over fakes.
-- No route is `rust`. Twenty tranche 1 reads are `shadow` (owner, 2026-11-14), and the shadow comparison has not run against a real Rust origin.
+- Twenty tranche 1 reads are `rust` in the table (moved from `shadow` by the owner, pull request 618 in `nyuchi/nyuchi-api`). This page does not confirm the Worker route, the Rust origin address or its credentials are set, and the shadow comparison was not run against a real Rust origin before the move.
 - Deploys, Worker routes, DNS and the Fly origins are the owner's, and are not done by the repositories described here.
 - The Servers API ledger stores are built and tested against an assumed copy of the schema, and are not deployed.
