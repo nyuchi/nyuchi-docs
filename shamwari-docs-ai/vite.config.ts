@@ -2,14 +2,14 @@
  * Vite+ (Rolldown) builds this Worker, per the ecosystem rule: Astro on top,
  * Rust or TypeScript underneath, Vite+ under both.
  *
- * `@cloudflare/vite-plugin` reads wrangler.toml directly, so the entry, the
+ * `@cloudflare/vite-plugin` 2 reads cloudflare.config.ts, so the entry, the
  * bindings and the routes stay declared in exactly one place. Nothing is
  * duplicated here on purpose.
  *
  * Vite+ replaces the BUNDLER, not the deploy path — Cloudflare Workers Builds
- * still deploys this repo, and `deploy` points wrangler at the config Vite+
- * generates rather than the source one. Deploying the source config would
- * re-bundle with wrangler's own esbuild and silently ignore this file.
+ * still deploys this repo. `vp build` writes the Build Output to
+ * .cloudflare/output and `cf deploy --prebuilt` uploads exactly that, so the
+ * Worker that ships is the one this file built.
  */
 import { defineConfig } from "vite-plus";
 import { cloudflare } from "@cloudflare/vite-plugin";
