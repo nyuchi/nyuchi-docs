@@ -25,11 +25,15 @@ export default defineConfig({
     workersDev: true,
     previewUrls: true,
     // Serve the MCP endpoint on the docs domain itself.
-    triggers: [triggers.fetch({ pattern: "docs.nyuchi.com/mcp*", zone: "nyuchi.com" })],
+    triggers: [
+      triggers.fetch({ pattern: "docs.nyuchi.com/mcp*", zone: "nyuchi.com" }),
+    ],
     observability: { enabled: true },
     env: {
       TOP_K: bindings.text("5"),
-      ALLOWED_ORIGINS: bindings.text("https://docs.nyuchi.com,https://docs.bundu.org"),
+      ALLOWED_ORIGINS: bindings.text(
+        "https://docs.nyuchi.com,https://docs.bundu.org",
+      ),
       // Same AI Search instance the Ask-AI tab uses.
       NYUCHI_DOCS: bindings.aiSearch({ name: "nyuchi-docs" }),
       // MCP write tools: submit_feedback + queued raise_issue land here.

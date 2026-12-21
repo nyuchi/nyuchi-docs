@@ -18,7 +18,9 @@ export default defineConfig({
     observability: { enabled: true },
     env: {
       TOP_K: bindings.text("5"),
-      ALLOWED_ORIGINS: bindings.text("https://docs.nyuchi.com,https://docs.bundu.org"),
+      ALLOWED_ORIGINS: bindings.text(
+        "https://docs.nyuchi.com,https://docs.bundu.org",
+      ),
       // One AI Search instance binding per docs corpus. The instances do the
       // crawl, chunk, embed, retrieve and generate; this Worker is a thin proxy
       // that adds CORS, per-corpus routing and the SSE wire shape the docs site
