@@ -4,6 +4,11 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Changed — docs MCP and Ask-AI Workers on Vite plugin 2 (2026-12-21)
+
+- `nyuchi-docs-mcp-worker` and `shamwari-docs-ai` move to `@cloudflare/vite-plugin` 2 (replaces Dependabot #200). Plugin 2 no longer reads Wrangler files, so each Worker's `wrangler.toml` becomes a `cloudflare.config.ts` with the same name, entry, compatibility settings, route, `workers.dev` and preview URL settings, variables and bindings.
+- Both Workers now deploy with the `cf` CLI (`cf deploy --prebuilt`), which ships the Build Output that `vp build` writes to `.cloudflare/output`. Existing secrets are kept because `cf deploy` leaves undeclared secrets alone.
+
 ### Changed — Rust port pages refreshed (2026-12-09)
 
 Migration status regenerated from `routing/routes.json` (20 tranche 1 reads now `rust`) and the parity audit now on servers-api `main` (499 of 528 route pairs). The overview no longer says no route is `rust`, and says plainly that deploy steps are not confirmed.

@@ -63,10 +63,8 @@ curl -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   "https://api.cloudflare.com/client/v4/accounts/$ACC/ai-search/instances/nyuchi-docs" \
   --data '{"ai_gateway_id":"shamwari"}'
 
-# 3. Add the binding to wrangler.toml (already done for nyuchi-docs):
-#    [[ai_search]]
-#    binding = "NYUCHI_DOCS"
-#    instance_name = "nyuchi-docs"
+# 3. Add the binding to cloudflare.config.ts (already done for nyuchi-docs):
+#    NYUCHI_DOCS: bindings.aiSearch({ name: "nyuchi-docs" }),
 
 # 4. Deploy.
 pnpm --filter shamwari-docs-ai deploy
@@ -84,7 +82,7 @@ errors with `missing_sitemap`). Once a sitemap is published:
 1. Run the same `POST` from step 1 above with `id: bundu-docs`,
    `source: docs.bundu.org`.
 2. Bind it to the `shamwari` gateway.
-3. Uncomment the `BUNDU_DOCS` binding in `wrangler.toml`.
+3. Add the `BUNDU_DOCS` binding in `cloudflare.config.ts` (see the comment there).
 4. Redeploy.
 
 ## Indexing status
@@ -103,9 +101,9 @@ Look for `status`: `waiting` → `indexing` → `ready`.
 pnpm install
 pnpm --filter shamwari-docs-ai build   # tsc --noEmit
 pnpm --filter shamwari-docs-ai test    # vitest
-pnpm --filter shamwari-docs-ai dev     # wrangler dev (binding proxies to remote)
+pnpm --filter shamwari-docs-ai dev     # vp dev (binding proxies to remote)
 ```
 
 The `[[ai_search]]` binding supports local development via `remote: true`
-(already implied by the deployed instance). `wrangler dev` proxies queries to
+(already implied by the deployed instance). `vp dev` proxies queries to
 the live instance.

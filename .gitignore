@@ -3,6 +3,7 @@ dist/
 .svelte-kit/
 .wrangler/
 .wrangler-build/
+.cloudflare/
 # generated types
 .astro/
 # dependencies
