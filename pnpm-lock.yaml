@@ -40,7 +40,7 @@ importers:
     devDependencies:
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))
 
   nyuchi-docs-mcp-worker:
     dependencies:
@@ -99,7 +99,7 @@ importers:
         version: 8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))
 
   nyuchi-docs-skills: {}
 
@@ -136,8 +136,8 @@ importers:
         specifier: ^0.43.2
         version: 0.43.2(astro@7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))(typescript@6.0.3)
       '@bundu/ui':
-        specifier: ^0.17.0
-        version: 0.17.0
+        specifier: ^0.22.0
+        version: 0.22.0
       '@nyuchi/nyuchi-docs-search':
         specifier: workspace:*
         version: link:../nyuchi-docs-search
@@ -427,12 +427,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@bundu/server@0.1.0':
-    resolution: {integrity: sha512-tGpZSvuU/hZn6w0sggA/6/8hqLSSCm+ihboU6y+IJ1LYzxIhngOELEm77pdpcx466PAgln4vPpM7GmuGU1EApw==}
+  '@bundu/server@0.2.0':
+    resolution: {integrity: sha512-9sgV9+F9DmG2BS4A2PaLmsl4xZqqQXGldsGeNlCW4uYFm9zpezbdJBu3kyk/JTval7FYa6IzrAV8uvcSWZuwSQ==}
     engines: {node: '>=20'}
 
-  '@bundu/ui@0.17.0':
-    resolution: {integrity: sha512-5Ky6dQE1xpEhnV57ndofjgylMbDF8zLwHSb5cijr6ik03WTNIVajIS5eQoLnBQF88bgdb4zlqkEYxg79JhvW1Q==}
+  '@bundu/ui@0.22.0':
+    resolution: {integrity: sha512-CzStHYIUMukUGp6MjOhHpN+rtoWOLa4qRoTd1m5NHCkmq5da5Mh/QcosONXaQas9M7+2es06BJfLxyb8MX68mw==}
 
   '@capsizecss/unpack@4.0.1':
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
@@ -1832,8 +1832,8 @@ packages:
     resolution: {integrity: sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg==}
     engines: {node: '>=6.5'}
 
-  acorn@8.19.0:
-    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
+  acorn@8.19.2:
+    resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -2922,8 +2922,8 @@ packages:
     engines: {node: '>=16'}
     hasBin: true
 
-  tailwind-merge@3.7.1:
-    resolution: {integrity: sha512-v7y4BV4FUlO8exj/4M5UXKeoowDiuugVUg3tkMNIyOUCOHy5xp8+5aWQeXCtZ2491sUV1YPsVeM9EveZ6/xuZQ==}
+  tailwind-merge@3.7.3:
+    resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
 
   tiny-inflate@1.0.3:
     resolution: {integrity: sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw==}
@@ -3622,14 +3622,14 @@ snapshots:
   '@bruits/satteri-win32-x64-msvc@0.11.7':
     optional: true
 
-  '@bundu/server@0.1.0': {}
+  '@bundu/server@0.2.0': {}
 
-  '@bundu/ui@0.17.0':
+  '@bundu/ui@0.22.0':
     dependencies:
-      '@bundu/server': 0.1.0
+      '@bundu/server': 0.2.0
       class-variance-authority: 0.7.1
       clsx: 2.1.1
-      tailwind-merge: 3.7.1
+      tailwind-merge: 3.7.3
       uqr: 0.1.3
 
   '@capsizecss/unpack@4.0.1':
@@ -4370,9 +4370,9 @@ snapshots:
 
   '@speed-highlight/core@1.2.24': {}
 
-  '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.0)':
+  '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.2)':
     dependencies:
-      acorn: 8.19.0
+      acorn: 8.19.2
     optional: true
 
   '@testing-library/dom@10.4.2':
@@ -4515,7 +4515,7 @@ snapshots:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.14(@testing-library/dom@10.4.2)
       '@vitest/browser': 5.1.2(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))(vitest@5.1.2)
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))
     transitivePeerDependencies:
       - bufferutil
       - msw
@@ -4570,7 +4570,7 @@ snapshots:
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))
       ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
@@ -4627,7 +4627,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.1
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(tsx@4.22.3)(typescript@6.0.3)(yaml@2.9.1))(jsdom@31.0.1)
+      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))
 
   '@vitest/utils@5.1.2':
     dependencies:
@@ -4709,7 +4709,7 @@ snapshots:
     dependencies:
       event-target-shim: 5.0.1
 
-  acorn@8.19.0:
+  acorn@8.19.2:
     optional: true
 
   agentkeepalive@4.6.0:
@@ -6126,9 +6126,9 @@ snapshots:
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0
-      '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.0)
+      '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.2)
       '@types/estree': 1.0.11
-      acorn: 8.19.0
+      acorn: 8.19.2
       aria-query: 5.3.1
       axobject-query: 4.1.0
       clsx: 2.1.1
@@ -6153,7 +6153,7 @@ snapshots:
       picocolors: 1.1.1
       sax: 1.6.1
 
-  tailwind-merge@3.7.1: {}
+  tailwind-merge@3.7.3: {}
 
   tiny-inflate@1.0.3: {}
 
@@ -6439,7 +6439,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1)):
+  vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2(vitest@5.1.2))(jsdom@31.0.1)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.22.3)(yaml@2.9.1))
