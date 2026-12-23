@@ -8,7 +8,8 @@
     "build:deps": "pnpm --filter @nyuchi/nyuchi-docs-search build",
     "generate:internal-paths": "node scripts/generate-internal-paths.mjs",
     "sync:auth-md": "node scripts/sync-auth-md.mjs",
-    "build": "pnpm run build:deps && pnpm run generate:internal-paths && pnpm run sync:auth-md && astro build",
+    "sync:api-reference": "node scripts/sync-api-reference.mjs",
+    "build": "pnpm run build:deps && pnpm run generate:internal-paths && pnpm run sync:auth-md && pnpm run sync:api-reference && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "test": "vp test"

@@ -4,6 +4,13 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Fixed — the API pages describe the API that is live (2026-12-23)
+
+- The API pages were months behind: they said that weather and pay were not built, that sign-in tokens can't be refreshed, that `api.mukoko.com` doesn't exist, and they sent callers to two routes that don't exist (`/v1/identity/me` and `/v1/api-keys/{key_id}/redirect-uris`). All eleven are rewritten.
+- The endpoint tables are made from the API's own OpenAPI document (`site/scripts/sync-api-reference.mjs`, at every build and on demand), and a new page, **Every endpoint**, covers the namespaces that had none.
+- `site/tests/api-docs.test.ts` fails when a page names a route the API doesn't serve, or shows a request that doesn't fit it. The `api-drift` workflow compares the tables with the live API every day.
+
+
 ### Changed — docs MCP and Ask-AI Workers on Vite plugin 2 (2026-12-21)
 
 - `nyuchi-docs-mcp-worker` and `shamwari-docs-ai` move to `@cloudflare/vite-plugin` 2 (replaces Dependabot #200). Plugin 2 no longer reads Wrangler files, so each Worker's `wrangler.toml` becomes a `cloudflare.config.ts` with the same name, entry, compatibility settings, route, `workers.dev` and preview URL settings, variables and bindings.

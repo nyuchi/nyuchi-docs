@@ -1,62 +1,66 @@
 ---
 title: News API
-description: Articles, journalists, organisations, and engagement actions for the Mukoko news surface.
+description: Articles, topics, journalists, newsrooms and reader actions for Mukoko News, and open figures about African news.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
-The news namespace exposes the Mukoko news read surface—articles, journalists, and media organisations—plus a small write surface for engagement actions (like, bookmark, comment, follow). It is backed by the `mukoko_news_db` Supabase project.
-
-Articles and metadata are scored and curated upstream. The router serves the curated read surface to consumer apps and accepts engagement events from authenticated readers.
+The news namespace serves what Mukoko News collects: articles, the journalists and newsrooms behind them, and topics. Readers can like, bookmark, comment and follow, and anyone can read the figures under `/v1/news/analytics`.
 
 **Base path:** `/v1/news`
 
-## Endpoints
-
-| Method | Path                                              | Auth     | Purpose                                                                        |
-| ------ | ------------------------------------------------- | -------- | ------------------------------------------------------------------------------ |
-| `GET`  | `/v1/news/articles`                               | Optional | List articles. Supports `organization_id`, `journalist_id`, `limit`, `offset`. |
-| `GET`  | `/v1/news/articles/{article_id}`                  | Optional | Fetch a single article.                                                        |
-| `GET`  | `/v1/news/organizations`                          | Optional | List media organisations.                                                      |
-| `GET`  | `/v1/news/journalists`                            | Optional | List journalists. Supports `organization_id`.                                  |
-| `POST` | `/v1/news/articles/{article_id}/like`             | Required | Like an article (idempotent upsert).                                           |
-| `POST` | `/v1/news/articles/{article_id}/bookmark`         | Required | Bookmark an article (idempotent upsert).                                       |
-| `POST` | `/v1/news/comments`                               | Required | Post a comment on an article. Supports threaded replies via `parent_id`.       |
-| `POST` | `/v1/news/journalists/{journalist_id}/follow`     | Required | Follow a journalist.                                                           |
-| `POST` | `/v1/news/organizations/{organization_id}/follow` | Required | Follow a media organisation.                                                   |
-
-## List recent articles
-
-Articles are ordered by `published_at` descending.
+## Read articles
 
 ```bash
 curl "https://api.nyuchi.com/v1/news/articles?limit=10"
+
+curl "https://api.nyuchi.com/v1/news/topics/{slug}/articles?days=7&limit=10"
 ```
 
-## Like an article
+The newest come first. A list leaves out the full text; ask for one article to read it.
 
-Like, bookmark, and follow endpoints are idempotent—calling them twice is safe. The caller's identity is recorded automatically.
+## Like, bookmark and follow
+
+These are safe to send twice.
 
 ```bash
-curl -X POST https://api.nyuchi.com/v1/news/articles/art_01/like \
-  -H "Authorization: Bearer $TOKEN"
+curl -X POST https://api.nyuchi.com/v1/news/articles/{article_id}/like \
+  -H "Authorization: Bearer $ACCESS_TOKEN"
 ```
 
-## Post a comment
+## Comment
+
+Set `parent_id` to another comment's id to answer it.
 
 ```bash
 curl -X POST https://api.nyuchi.com/v1/news/comments \
-  -H "Authorization: Bearer $TOKEN" \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{
-    "article_id": "art_01",
-    "text": "Great reporting on this story.",
-    "parent_id": null
-  }'
+  -d '{ "article_id": "<article id>", "text": "Great reporting on this story." }'
 ```
 
-Set `parent_id` to a comment ID to post a threaded reply.
+## Endpoints
 
-<Aside type="caution">
-  Several `news.*` tables have row-level security disabled. The router enforces auth in code on engagement endpoints; database policies will replace that enforcement before public release.
-</Aside>
+**Sign-in** says what a request must carry: `Person` is a [platform token](/api/authentication/), `Key` is an [API key](/api/api-keys/) or the machine token made from one, `Optional` answers anyone and may show more to a caller it knows, and `None` ignores credentials. A field in **bold** is required.
+
+{/* endpoints /v1/news */}
+
+| Method | Path                                              | Sign-in       | What it does                                                                     | Takes                                                                                           |
+| ------ | ------------------------------------------------- | ------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `GET`  | `/v1/news/analytics/concentration`                | None          | Per-country source concentration.                                                | Query: `days`                                                                                   |
+| `GET`  | `/v1/news/analytics/corpus`                       | Optional      | Every panel of the analytics console for one query.                              | Query: `q`, `country`, `category`, `source`, `from`, `to`, `sentiment`, `minQuality` and 2 more |
+| `GET`  | `/v1/news/analytics/coverage`                     | None          | Per-country article volume over the window, with distinct sources and newsrooms. | Query: `days`                                                                                   |
+| `GET`  | `/v1/news/analytics/facets`                       | None          | Countries and interest categories present in the recent corpus, with counts.     | Query: `days`                                                                                   |
+| `GET`  | `/v1/news/analytics/insights`                     | None          | The open-data insights bundle.                                                   |                                                                                                 |
+| `GET`  | `/v1/news/articles`                               | Optional      | List articles.                                                                   | Query: `organization_id`, `journalist_id`, `limit`, `offset`                                    |
+| `GET`  | `/v1/news/articles/{article_id}`                  | Optional      | Get article.                                                                     |                                                                                                 |
+| `POST` | `/v1/news/articles/{article_id}/bookmark`         | Person or Key | Bookmark article.                                                                |                                                                                                 |
+| `GET`  | `/v1/news/articles/{article_id}/detail`           | None          | A public article, its feed source and its newsroom.                              |                                                                                                 |
+| `POST` | `/v1/news/articles/{article_id}/like`             | Person or Key | Like article.                                                                    |                                                                                                 |
+| `GET`  | `/v1/news/articles/{article_id}/related`          | None          | Up to `limit` related public articles, and the feed sources they cite.           | Query: `limit`                                                                                  |
+| `POST` | `/v1/news/comments`                               | Person or Key | Post comment.                                                                    | Body: **`article_id`**, **`text`**, `parent_id`                                                 |
+| `GET`  | `/v1/news/journalists`                            | Optional      | List journalists.                                                                | Query: `organization_id`, `limit`, `offset`                                                     |
+| `POST` | `/v1/news/journalists/{journalist_id}/follow`     | Person or Key | Follow journalist.                                                               |                                                                                                 |
+| `GET`  | `/v1/news/organizations`                          | Optional      | List organizations.                                                              | Query: `limit`, `offset`                                                                        |
+| `POST` | `/v1/news/organizations/{organization_id}/follow` | Person or Key | Follow organization.                                                             |                                                                                                 |
+| `GET`  | `/v1/news/topics/{slug}/articles`                 | None          | Articles on a topic over the last `days`, newest first, with their feed sources. | Query: `days`, `limit`                                                                          |
+
+{/* end endpoints */}

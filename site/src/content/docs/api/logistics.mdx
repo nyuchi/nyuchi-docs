@@ -1,24 +1,11 @@
 ---
 title: Logistics API
-description: Vehicle, booking, driver, and location endpoints backed by nyuchi_logistics_db.
+description: Vehicles, routes, availability, locations and bookings.
 ---
 
-The logistics namespace serves the Nyuchi vehicle bookings backend. It exposes vehicles, bookings, drivers, and pickup or drop-off locations from the `nyuchi_logistics_db` Supabase project.
-
-Use these endpoints to power booking flows in consumer apps and partner integrations.
+The logistics namespace serves vehicle bookings: the fleet, its routes and availability, the places a booking starts and ends, and the bookings themselves.
 
 **Base path:** `/v1/logistics`
-
-## Endpoints
-
-| Method | Path                                  | Auth     | Purpose                                                 |
-| ------ | ------------------------------------- | -------- | ------------------------------------------------------- |
-| `GET`  | `/v1/logistics/vehicles`              | Optional | List vehicles. Supports `available`, `limit`, `offset`. |
-| `GET`  | `/v1/logistics/vehicles/{vehicle_id}` | Optional | Fetch a single vehicle.                                 |
-| `POST` | `/v1/logistics/bookings`              | Required | Create a booking for the calling customer.              |
-| `GET`  | `/v1/logistics/bookings`              | Required | List bookings owned by the caller.                      |
-| `GET`  | `/v1/logistics/bookings/{booking_id}` | Required | Fetch a booking owned by the caller.                    |
-| `GET`  | `/v1/logistics/locations`             | Optional | List pickup and drop-off locations.                     |
 
 ## Find an available vehicle
 
@@ -26,38 +13,49 @@ Use these endpoints to power booking flows in consumer apps and partner integrat
 curl "https://api.nyuchi.com/v1/logistics/vehicles?available=true&limit=10"
 ```
 
-```json
-{
-  "data": [
-    { "id": "v_01", "make": "Toyota", "model": "Hilux", "is_available": true }
-  ],
-  "count": 1
-}
-```
+A list answers `{"data": [...], "count": 10}`, where `count` is how many are in this answer.
 
 ## Create a booking
 
-The booking is automatically scoped to the authenticated caller via `customer_id`.
+The booking belongs to the caller.
 
 ```bash
 curl -X POST https://api.nyuchi.com/v1/logistics/bookings \
-  -H "Authorization: Bearer $TOKEN" \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "vehicle_id": "v_01",
-    "pickup_location_id": "loc_jhb",
-    "dropoff_location_id": "loc_hre",
-    "pickup_at": "2026-06-01T08:00:00Z",
-    "return_at": "2026-06-05T18:00:00Z",
-    "notes": "Long-haul rental, second driver included."
+    "vehicle_id": "<vehicle id>",
+    "pickup_location_id": "<location id>",
+    "dropoff_location_id": "<location id>",
+    "pickup_at": "2027-06-01T08:00:00Z",
+    "return_at": "2027-06-05T18:00:00Z",
+    "notes": "Second driver included."
   }'
 ```
 
-## List my bookings
+`GET /v1/logistics/bookings` lists the caller's own bookings and nobody else's.
 
-`GET /v1/logistics/bookings` only returns rows owned by the caller. Use `limit` and `offset` for pagination.
+## Endpoints
 
-```bash
-curl "https://api.nyuchi.com/v1/logistics/bookings?limit=20" \
-  -H "Authorization: Bearer $TOKEN"
-```
+**Sign-in** says what a request must carry: `Person` is a [platform token](/api/authentication/), `Key` is an [API key](/api/api-keys/) or the machine token made from one, `Optional` answers anyone and may show more to a caller it knows, and `None` ignores credentials. A field in **bold** is required.
+
+{/* endpoints /v1/logistics */}
+
+| Method | Path                                           | Sign-in       | What it does       | Takes                                                                                                          |
+| ------ | ---------------------------------------------- | ------------- | ------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `GET`  | `/v1/logistics/availability`                   | Optional      | List availability. | Query: `vehicle_id`, `limit`, `offset`                                                                         |
+| `GET`  | `/v1/logistics/availability/{availability_id}` | Optional      | Get availability.  |                                                                                                                |
+| `GET`  | `/v1/logistics/bookings`                       | Person or Key | List bookings.     | Query: `limit`, `offset`                                                                                       |
+| `POST` | `/v1/logistics/bookings`                       | Person or Key | Create booking.    | Body: **`vehicle_id`**, **`pickup_location_id`**, **`pickup_at`**, `dropoff_location_id`, `return_at`, `notes` |
+| `GET`  | `/v1/logistics/bookings/{booking_id}`          | Person or Key | Get booking.       |                                                                                                                |
+| `GET`  | `/v1/logistics/drivers`                        | Person        | List drivers.      | Query: `is_active`, `limit`, `offset`                                                                          |
+| `GET`  | `/v1/logistics/drivers/{driver_id}`            | Person        | Get driver.        |                                                                                                                |
+| `GET`  | `/v1/logistics/fleet`                          | Optional      | List fleet.        | Query: `is_active`, `limit`, `offset`                                                                          |
+| `GET`  | `/v1/logistics/fleet/{vehicle_id}`             | Optional      | Get fleet vehicle. |                                                                                                                |
+| `GET`  | `/v1/logistics/locations`                      | Optional      | List locations.    | Query: `limit`, `offset`                                                                                       |
+| `GET`  | `/v1/logistics/routes`                         | Optional      | List routes.       | Query: `is_active`, `limit`, `offset`                                                                          |
+| `GET`  | `/v1/logistics/routes/{route_id}`              | Optional      | Get route.         |                                                                                                                |
+| `GET`  | `/v1/logistics/vehicles`                       | Optional      | List vehicles.     | Query: `available`, `limit`, `offset`                                                                          |
+| `GET`  | `/v1/logistics/vehicles/{vehicle_id}`          | Optional      | Get vehicle.       |                                                                                                                |
+
+{/* end endpoints */}

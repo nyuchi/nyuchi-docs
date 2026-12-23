@@ -1,59 +1,67 @@
 ---
 title: Pay API
-description: Wallet, token, and gateway sub-namespaces for the Nyuchi pay backend.
+description: Wallets, top-ups and stored payment methods, and the gateway our own staff use.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-The pay namespace covers three sub-surfaces under `/v1/pay`. Each one is wired to the `nyuchi_pay_db` Supabase project, but the database schema is not yet provisioned—data endpoints currently return **HTTP 501**. Use the status endpoint to discover readiness without triggering a 501.
+The pay namespace holds people's and organizations' wallets, and the ways to put money in them. It is an internal namespace: it answers Nyuchi's own apps and services, and a key you create in the console can't reach it.
 
-| Sub-namespace     | Purpose                                                           |
-| ----------------- | ----------------------------------------------------------------- |
-| `/v1/pay/wallet`  | User wallets, balances, and transaction history.                  |
-| `/v1/pay/tokens`  | Token types and lifecycle stage (MIT, MXT, NST).                  |
-| `/v1/pay/gateway` | Fiat on/off-ramps, deposits, withdrawals, third-party processors. |
+**Base path:** `/v1/pay`
 
-## Check readiness
+<Aside type="note">
+  Payments can be switched off. Every route here except `GET /v1/pay/status`,
+  and removing your own stored payment method, then answers `503`.
+</Aside>
 
-`GET /v1/pay/status` is always available. It tells the caller whether the gateway has credentials for the pay database and whether the schema is ready.
+## Check that payments are on
 
 ```bash
-curl https://api.nyuchi.com/v1/pay/status
+curl https://api.nyuchi.com/v1/pay/status \
+  -H "Authorization: Bearer $ACCESS_TOKEN"
 ```
 
-```json
-{
-  "configured": true,
-  "schema_ready": false,
-  "sections": ["wallet", "tokens", "gateway"]
-}
-```
+## Top up a wallet
 
-When `configured` is `false`, the gateway has no pay-DB credentials in this environment. When `configured` is `true` but `schema_ready` is `false`, data endpoints return 501 until the schema lands.
+1. `GET /v1/pay/funding-options` with a `country` lists the ways to pay there.
+2. Start the top-up. `amountMinor` is in the currency's smallest unit, so `500` is 5.00 USD.
+
+   ```bash
+   curl -X POST https://api.nyuchi.com/v1/pay/fundings \
+     -H "Authorization: Bearer $ACCESS_TOKEN" \
+     -H "Content-Type: application/json" \
+     -d '{ "currency": "USD", "amountMinor": 500, "method": "<method>", "country": "ZW" }'
+   ```
+
+3. For mobile money the person approves on their phone. For a card, send them to the `redirectUrl` in the answer.
+4. Ask for `GET /v1/pay/fundings/{funding_id}` until it is no longer pending. The API checks with the provider itself.
 
 ## Endpoints
 
-| Method | Path                            | Auth     | Status today          |
-| ------ | ------------------------------- | -------- | --------------------- |
-| `GET`  | `/v1/pay/status`                | Public   | Always live.          |
-| `GET`  | `/v1/pay/wallet/`               | Required | 501 — schema pending. |
-| `GET`  | `/v1/pay/wallet/transactions`   | Required | 501 — schema pending. |
-| `GET`  | `/v1/pay/tokens/`               | Required | 501 — schema pending. |
-| `GET`  | `/v1/pay/tokens/{token_symbol}` | Required | 501 — schema pending. |
-| `GET`  | `/v1/pay/gateway/providers`     | Required | 501 — schema pending. |
-| `POST` | `/v1/pay/gateway/deposit`       | Required | 501 — schema pending. |
-| `POST` | `/v1/pay/gateway/withdraw`      | Required | 501 — schema pending. |
+The routes under `/v1/pay/wallet`, `/v1/pay/tokens` and `/v1/pay/gateway` are for staff whose Nyuchi role covers payments.
 
-<Aside type="note">
-  Build clients against the documented shapes today. When the schema is provisioned, endpoints will switch from 501 to live responses without route changes.
-</Aside>
+**Sign-in** says what a request must carry: `Person` is a [platform token](/api/authentication/), `Key` is an [API key](/api/api-keys/) or the machine token made from one, `Optional` answers anyone and may show more to a caller it knows, and `None` ignores credentials. A field in **bold** is required.
 
-## Configuring the pay database
+{/* endpoints /v1/pay */}
 
-```bash
-PAY_SUPABASE_URL=https://<project>.supabase.co
-PAY_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
-PAY_SUPABASE_SECRET_KEY=sb_secret_...
-```
+| Method   | Path                                   | Sign-in | What it does                                                                                                               | Takes                                                                                                                                                                |
+| -------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/v1/pay/currencies`                   | None    | The supported currencies (the ledger's config.currency) and whether a wallet can be funded in each now.                    |                                                                                                                                                                      |
+| `GET`    | `/v1/pay/funding-options`              | Person  | How a wallet can be topped up in a country (ISO 3166-1 alpha-2).                                                           | Query: **`country`**                                                                                                                                                 |
+| `POST`   | `/v1/pay/fundings`                     | Person  | Top up a wallet.                                                                                                           | Body: **`currency`**, **`amountMinor`**, **`method`**, **`country`**, `phone`, `entityId`                                                                            |
+| `GET`    | `/v1/pay/fundings/{funding_id}`        | Person  | Poll a top-up.                                                                                                             |                                                                                                                                                                      |
+| `GET`    | `/v1/pay/fx`                           | Key     | The rate a quote would use now (source, time, whether stale).                                                              | Query: **`from`**, **`to`**                                                                                                                                          |
+| `POST`   | `/v1/pay/gateway/deposit`              | Person  | Create a provider transaction record (status=initiated).                                                                   | Body: **`organization_id`**, **`provider_code`**, **`amount_minor`**, **`currency_code`**, **`client_idempotency_key`**, `environment`, `payer_email`, `payer_phone` |
+| `GET`    | `/v1/pay/gateway/providers`            | Person  | List gateway providers.                                                                                                    |                                                                                                                                                                      |
+| `POST`   | `/v1/pay/gateway/withdraw`             | Person  | Initiate withdrawal.                                                                                                       | Body: **`organization_id`**, **`provider_code`**, **`amount_minor`**, **`currency_code`**, **`client_idempotency_key`**, `environment`, `payer_email`, `payer_phone` |
+| `GET`    | `/v1/pay/payment-methods`              | Person  | The caller's stored funding methods (never a token or full number).                                                        |                                                                                                                                                                      |
+| `DELETE` | `/v1/pay/payment-methods/{method_id}`  | Person  | Remove a stored method (its token or number goes).                                                                         |                                                                                                                                                                      |
+| `GET`    | `/v1/pay/status`                       | Person  | Lightweight readiness check for the whole pay gateway.                                                                     |                                                                                                                                                                      |
+| `GET`    | `/v1/pay/tokens/`                      | Person  | List token/currency types.                                                                                                 |                                                                                                                                                                      |
+| `GET`    | `/v1/pay/tokens/{token_symbol}`        | Person  | Get token.                                                                                                                 |                                                                                                                                                                      |
+| `GET`    | `/v1/pay/wallet/`                      | Person  | Return the caller's wallets (MXT + MIT), auto-creating any that don't exist yet.                                           |                                                                                                                                                                      |
+| `GET`    | `/v1/pay/wallet/transactions`          | Person  | List the caller's postings (across both wallets), newest first, joined to their journal entry for description/occurred_at. | Query: `limit`, `offset`                                                                                                                                             |
+| `GET`    | `/v1/pay/wallets`                      | Person  | Wallets.                                                                                                                   | Query: `entityId`                                                                                                                                                    |
+| `GET`    | `/v1/pay/wallets/{currency}/statement` | Person  | Statement.                                                                                                                 | Query: `entityId`, `limit`                                                                                                                                           |
 
-If these variables are unset, every pay endpoint—including `status`—reports `configured: false`.
+{/* end endpoints */}

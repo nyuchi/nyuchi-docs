@@ -1,0 +1,436 @@
+{"method":"GET","path":"/v1/agents","signIn":"Person","does":"A workspace's agents.","query":["entity_id*"],"body":null}
+{"method":"POST","path":"/v1/agents","signIn":"Person","does":"Register an agent for a workspace.","query":[],"body":["name*","description","entity_id*","scope_ceiling*","allowed_app_ids","granted_actions","max_keys","default_key_ttl_days","max_key_ttl_days","mints_per_hour"]}
+{"method":"DELETE","path":"/v1/agents/{agent_id}","signIn":"Person","does":"Revoke an agent (manager).","query":["cascade"],"body":null}
+{"method":"GET","path":"/v1/agents/{agent_id}","signIn":"Person","does":"Get agent.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/agents/{agent_id}","signIn":"Person","does":"Change an agent's ceiling, apps, actions, limits or status (manager).","query":[],"body":["name","description","scope_ceiling","allowed_app_ids","granted_actions","max_keys","default_key_ttl_days","max_key_ttl_days","mints_per_hour","status"]}
+{"method":"GET","path":"/v1/agents/{agent_id}/keys","signIn":"Person","does":"The keys an agent minted.","query":[],"body":null}
+{"method":"POST","path":"/v1/agents/{agent_id}/rotate","signIn":"Person","does":"A new client secret for the agent (manager).","query":[],"body":null}
+{"method":"GET","path":"/v1/agents/me","signIn":"Agent","does":"The calling agent's own record and the actions its token holds.","query":[],"body":null}
+{"method":"GET","path":"/v1/agents/me/keys","signIn":"Agent","does":"The keys this agent minted (never a secret).","query":[],"body":null}
+{"method":"POST","path":"/v1/agents/me/keys","signIn":"Agent","does":"Mint an EXTERNAL key within the agent's ceiling.","query":[],"body":["name*","scopes*","app_id","expires_in_days"]}
+{"method":"DELETE","path":"/v1/agents/me/keys/{key_id}","signIn":"Agent","does":"Revoke a key this agent minted.","query":[],"body":null}
+{"method":"POST","path":"/v1/agents/me/keys/{key_id}/rotate","signIn":"Agent","does":"A new secret for a key this agent minted.","query":[],"body":null}
+{"method":"GET","path":"/v1/ai/entities/{entity_id}/guardrails","signIn":"Person or Key","does":"List entity guardrails.","query":[],"body":null}
+{"method":"POST","path":"/v1/ai/entities/{entity_id}/guardrails","signIn":"Person or Key","does":"Create entity guardrail.","query":[],"body":["name*","description*","category*","kind","severity","appliesTo","promptGuidance*","public","isEnabled"]}
+{"method":"DELETE","path":"/v1/ai/entities/{entity_id}/guardrails/{rule_id}","signIn":"Person or Key","does":"Delete entity guardrail.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/ai/entities/{entity_id}/guardrails/{rule_id}","signIn":"Person or Key","does":"Update entity guardrail.","query":[],"body":["name","description","category","kind","severity","appliesTo","promptGuidance","public","isEnabled"]}
+{"method":"GET","path":"/v1/ai/entities/{entity_id}/guardrails/public","signIn":"None","does":"The rules an entity chose to publish (`public.","query":[],"body":null}
+{"method":"GET","path":"/v1/ai/guardrails","signIn":"Person or Key","does":"The rules for one surface.","query":["applies_to","entity_id","enabled"],"body":null}
+{"method":"GET","path":"/v1/ai/guardrails/compiled","signIn":"Person or Key","does":"The canonical block every app puts first in its system prompt.","query":["applies_to*","entity_id"],"body":null}
+{"method":"GET","path":"/v1/ai/guardrails/standard","signIn":"None","does":"The Bundu AI Guardrails Standard.","query":[],"body":null}
+{"method":"GET","path":"/v1/analytics/circles/{circle_id}","signIn":"Person or Key","does":"A circle's members, posts, comments and active members (exact, for its owner and admins, and staff) and a daily series (k-suppressed).","query":["days"],"body":null}
+{"method":"GET","path":"/v1/analytics/community","signIn":"None","does":"Public community figures for a locality (or everywhere).","query":["locality","days"],"body":null}
+{"method":"GET","path":"/v1/analytics/events/{event_id}","signIn":"Person or Key","does":"An event's views, RSVPs and check-ins.","query":["days"],"body":null}
+{"method":"GET","path":"/v1/analytics/overview","signIn":"Person or Key","does":"Totals (exact), growth on the previous window (a percentage) and a daily series (k-suppressed).","query":["days","entity_id"],"body":null}
+{"method":"POST","path":"/v1/analytics/views","signIn":"Optional","does":"Record one view of an event or a public circle.","query":[],"body":["subject_type*","subject_id*","visitor_key*","referrer_host","locality"]}
+{"method":"GET","path":"/v1/api-keys","signIn":"Person or Key","does":"List a workspace's keys.","query":["entity_id*","created_by_agent_id"],"body":null}
+{"method":"POST","path":"/v1/api-keys","signIn":"Person or Key","does":"Create a key for a workspace.","query":[],"body":["name*","entity_id*","scopes*","expires_in_days","key_type"]}
+{"method":"DELETE","path":"/v1/api-keys/{key_id}","signIn":"Person or Key","does":"Revoke a key.","query":[],"body":null}
+{"method":"POST","path":"/v1/api-keys/{key_id}/rotate","signIn":"Person or Key","does":"Mint a new secret (client_id is preserved).","query":[],"body":null}
+{"method":"GET","path":"/v1/api-keys/catalog","signIn":"Person or Key","does":"The API library.","query":[],"body":null}
+{"method":"GET","path":"/v1/app-keys","signIn":"Key","does":"The keys of the person whose token this carries, for the calling app (masked.","query":["personId","app"],"body":null}
+{"method":"POST","path":"/v1/app-keys","signIn":"Key","does":"Mint a key for the person whose token this carries.","query":[],"body":["personId","app*","name*"]}
+{"method":"DELETE","path":"/v1/app-keys/{key_id}","signIn":"Key","does":"Revoke one of the keys of the person whose token this carries, for the calling app.","query":["personId"],"body":null}
+{"method":"GET","path":"/v1/applications/businesses","signIn":"Person or Key","does":"List business applications.","query":["status","category","limit","offset"],"body":null}
+{"method":"POST","path":"/v1/applications/businesses","signIn":"Optional","does":"Submit a business partner application.","query":[],"body":["business_name*","contact_person*","email*","phone*","category*","location*","description*","website","target_travelers","listing_type","price_range","privacy_consent"]}
+{"method":"GET","path":"/v1/applications/businesses/{application_id}","signIn":"Person or Key","does":"Get a single business application.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/applications/businesses/{application_id}","signIn":"Person or Key","does":"Update business application status.","query":[],"body":["status","reviewer_notes","list_in_directory"]}
+{"method":"GET","path":"/v1/applications/experts","signIn":"Person or Key","does":"List expert applications.","query":["status","category","limit","offset"],"body":null}
+{"method":"POST","path":"/v1/applications/experts","signIn":"Optional","does":"Submit a local expert application.","query":[],"body":["full_name*","email*","phone*","location*","category*","years_experience","certifications","languages","services","bio","motivation","website","privacy_consent","list_in_directory"]}
+{"method":"GET","path":"/v1/applications/experts/{application_id}","signIn":"Person or Key","does":"Get a single expert application.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/applications/experts/{application_id}","signIn":"Person or Key","does":"Update expert application status.","query":[],"body":["status","reviewer_notes","list_in_directory"]}
+{"method":"GET","path":"/v1/applications/experts/directory","signIn":"None","does":"The public expert directory.","query":["category","location","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/auth-apps","signIn":"Person or Key","does":"List a workspace's sign-in apps.","query":["entity_id*"],"body":null}
+{"method":"POST","path":"/v1/auth-apps","signIn":"Person or Key","does":"Register a \"Sign in with Nyuchi\" app under a workspace.","query":[],"body":["name*","entity_id*","redirect_uris"]}
+{"method":"DELETE","path":"/v1/auth-apps/{app_id}","signIn":"Person or Key","does":"Revoke auth app.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/auth-apps/{app_id}/redirect-uris","signIn":"Person or Key","does":"Update redirect uris.","query":[],"body":["redirect_uris"]}
+{"method":"GET","path":"/v1/auth/me","signIn":"Person or Key","does":"Get the current authenticated user's profile from identity.persons.","query":[],"body":null}
+{"method":"POST","path":"/v1/auth/token","signIn":"None","does":"Exchange an API key pair for a short-lived token.","query":[],"body":["grant_type*","client_id*","client_secret*","scope","subject_token","subject_token_type","requested_token_type"]}
+{"method":"GET","path":"/v1/auth/workos/callback","signIn":"None","does":"Exchange the AuthKit `code` for a platform JWT.","query":["code*","state","allow_direct_token_response"],"body":null}
+{"method":"GET","path":"/v1/auth/workos/login","signIn":"None","does":"Return the AuthKit hosted-login URL.","query":["return_to","client_id","redirect"],"body":null}
+{"method":"GET","path":"/v1/auth/workos/login-link","signIn":"Person or Key","does":"Return the AuthKit hosted-login URL for linking an _additional_ sign-in identity to the caller's existing person — e.g. a work email alongside a personal one, mirroring how the same real person uses different identities for different workspaces.","query":["return_to*","client_id","redirect"],"body":null}
+{"method":"GET","path":"/v1/auth/workos/logout","signIn":"None","does":"Return the WorkOS-hosted logout URL for the given session_id.","query":["session_id*","return_to","client_id"],"body":null}
+{"method":"POST","path":"/v1/auth/workos/logout","signIn":"None","does":"Sign out everywhere.","query":["return_to","client_id"],"body":null}
+{"method":"POST","path":"/v1/auth/workos/refresh","signIn":"None","does":"Mint a fresh platform JWT while the WorkOS session is still valid.","query":[],"body":null}
+{"method":"POST","path":"/v1/calendars/{calendar_id}/conversation","signIn":"Person","does":"The calendar's paired group chat in Campfire.","query":[],"body":null}
+{"method":"GET","path":"/v1/campfire/conversations","signIn":"Person or Key","does":"List conversations the caller participates in, most recently active first.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/campfire/conversations","signIn":"Person or Key","does":"Create a conversation and seat its participants (creator included).","query":[],"body":["conversation_type","name","participant_person_ids*","topic","circle_id","event_id"]}
+{"method":"GET","path":"/v1/campfire/conversations/{conversation_id}","signIn":"Person or Key","does":"Get conversation.","query":[],"body":null}
+{"method":"GET","path":"/v1/campfire/conversations/{conversation_id}/messages","signIn":"Person or Key","does":"List messages.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/campfire/conversations/{conversation_id}/messages","signIn":"Person or Key","does":"Send a message.","query":[],"body":["content*","message_type","reply_to_message_id"]}
+{"method":"POST","path":"/v1/campfire/conversations/{conversation_id}/reactions","signIn":"Person or Key","does":"Add reaction.","query":[],"body":["message_id*","key*"]}
+{"method":"POST","path":"/v1/campfire/conversations/{conversation_id}/read","signIn":"Person or Key","does":"Mark a conversation read up to a given message — idempotent upsert.","query":["message_id*"],"body":null}
+{"method":"GET","path":"/v1/circles","signIn":"Optional","does":"Discoverable circles (public, private, broadcast), most members first.","query":["circle_type","interest_category_id","mine","limit","offset"],"body":null}
+{"method":"POST","path":"/v1/circles","signIn":"Person or Key","does":"Create a circle.","query":[],"body":["name*","slug*","description","circle_type","post_approval","in_language","interest_category_ids","place_id","primary_event_id","rules","tags","surface_context","owner_entity_id"]}
+{"method":"GET","path":"/v1/circles/{circle_id}","signIn":"Optional","does":"A circle, with the caller's membership (`viewerMembership`).","query":[],"body":null}
+{"method":"PATCH","path":"/v1/circles/{circle_id}","signIn":"Person or Key","does":"Edit a circle (owner or admin, or a founder or admin of the organisation that owns it).","query":[],"body":["name","description","rules","tags","circle_type","post_approval","in_language","interest_category_ids"]}
+{"method":"POST","path":"/v1/circles/{circle_id}/archive","signIn":"Person or Key","does":"The owner deletes their circle.","query":[],"body":["reason"]}
+{"method":"GET","path":"/v1/circles/{circle_id}/calendars","signIn":"Optional","does":"Calendars that belong to the circle.","query":[],"body":null}
+{"method":"POST","path":"/v1/circles/{circle_id}/conversation","signIn":"Person or Key","does":"The circle's paired group chat in Campfire.","query":[],"body":null}
+{"method":"GET","path":"/v1/circles/{circle_id}/events","signIn":"Optional","does":"The circle's events (`events.events.circleId`), soonest first; upcoming and ongoing unless `include_past`.","query":["include_past","limit","offset"],"body":null}
+{"method":"PUT","path":"/v1/circles/{circle_id}/handle","signIn":"Person or Key","does":"Claim (or change) a circle's Mukoko handle.","query":[],"body":["handle*"]}
+{"method":"GET","path":"/v1/circles/{circle_id}/history","signIn":"Person or Key","does":"Membership history, newest first (circle staff).","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/circles/{circle_id}/invites","signIn":"Person or Key","does":"Invite a person (circle staff).","query":[],"body":["person_id*"]}
+{"method":"POST","path":"/v1/circles/{circle_id}/invites/accept","signIn":"Person or Key","does":"Accept invite.","query":[],"body":null}
+{"method":"POST","path":"/v1/circles/{circle_id}/invites/decline","signIn":"Person or Key","does":"Decline invite.","query":[],"body":null}
+{"method":"POST","path":"/v1/circles/{circle_id}/join","signIn":"Person or Key","does":"Join.","query":[],"body":null}
+{"method":"POST","path":"/v1/circles/{circle_id}/leave","signIn":"Person or Key","does":"Leave a circle, withdraw a join request, or turn down an invitation.","query":[],"body":null}
+{"method":"GET","path":"/v1/circles/{circle_id}/members","signIn":"Optional","does":"Active members, longest-standing first.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/circles/{circle_id}/members/{person_id}/ban","signIn":"Person or Key","does":"Ban a person (circle staff, on someone ranked below them).","query":[],"body":["reason"]}
+{"method":"POST","path":"/v1/circles/{circle_id}/members/{person_id}/remove","signIn":"Person or Key","does":"Remove member.","query":[],"body":["reason"]}
+{"method":"PUT","path":"/v1/circles/{circle_id}/members/{person_id}/role","signIn":"Person or Key","does":"Owner.","query":[],"body":["role*"]}
+{"method":"POST","path":"/v1/circles/{circle_id}/members/{person_id}/unban","signIn":"Person or Key","does":"Unban member.","query":[],"body":null}
+{"method":"GET","path":"/v1/circles/{circle_id}/moderation","signIn":"Person or Key","does":"Posts awaiting a decision.","query":["limit","offset"],"body":null}
+{"method":"GET","path":"/v1/circles/{circle_id}/posts","signIn":"Optional","does":"The circle's stream.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/circles/{circle_id}/posts","signIn":"Person or Key","does":"Post to a circle (members; staff only in a broadcast circle).","query":[],"body":["post_type","headline","article_body","tags","visibility","in_language","linked_entity_id","linked_reference_type"]}
+{"method":"DELETE","path":"/v1/circles/{circle_id}/posts/{post_id}","signIn":"Person or Key","does":"The author or circle staff take a post down (it becomes `removed`).","query":[],"body":null}
+{"method":"GET","path":"/v1/circles/{circle_id}/posts/{post_id}","signIn":"Optional","does":"Get post.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/circles/{circle_id}/posts/{post_id}","signIn":"Person or Key","does":"The author edits their post.","query":[],"body":["headline","article_body","tags"]}
+{"method":"GET","path":"/v1/circles/{circle_id}/posts/{post_id}/comments","signIn":"Optional","does":"Published comments on a post the caller can read, oldest first.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/circles/{circle_id}/posts/{post_id}/comments","signIn":"Person or Key","does":"Comment on a published post (members).","query":[],"body":["text*","parent_comment_id"]}
+{"method":"DELETE","path":"/v1/circles/{circle_id}/posts/{post_id}/comments/{comment_id}","signIn":"Person or Key","does":"The commenter or circle staff remove a comment.","query":[],"body":["reason"]}
+{"method":"POST","path":"/v1/circles/{circle_id}/posts/{post_id}/moderate","signIn":"Person or Key","does":"Approve, reject, remove or restore a post, with a reason (staff).","query":[],"body":["action*","reason"]}
+{"method":"POST","path":"/v1/circles/{circle_id}/posts/{post_id}/pin","signIn":"Person or Key","does":"Pin post.","query":[],"body":null}
+{"method":"DELETE","path":"/v1/circles/{circle_id}/posts/{post_id}/reaction","signIn":"Person or Key","does":"Unreact.","query":[],"body":null}
+{"method":"PUT","path":"/v1/circles/{circle_id}/posts/{post_id}/reaction","signIn":"Person or Key","does":"Set the caller's reaction (one per person per post; a new key replaces the old).","query":[],"body":["key"]}
+{"method":"POST","path":"/v1/circles/{circle_id}/posts/{post_id}/report","signIn":"Person or Key","does":"A member reports a published post; it goes to the moderation queue.","query":[],"body":null}
+{"method":"POST","path":"/v1/circles/{circle_id}/posts/{post_id}/unpin","signIn":"Person or Key","does":"Unpin post.","query":[],"body":null}
+{"method":"GET","path":"/v1/circles/{circle_id}/requests","signIn":"Person or Key","does":"Pending join requests, oldest first (circle staff).","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/circles/{circle_id}/requests/{person_id}/approve","signIn":"Person or Key","does":"Approve request.","query":[],"body":null}
+{"method":"POST","path":"/v1/circles/{circle_id}/requests/{person_id}/reject","signIn":"Person or Key","does":"Reject request.","query":[],"body":["reason"]}
+{"method":"POST","path":"/v1/circles/{circle_id}/transfer-ownership","signIn":"Person or Key","does":"The owner hands the circle to an active member and becomes an admin.","query":[],"body":["person_id*"]}
+{"method":"GET","path":"/v1/circles/discover","signIn":"None","does":"Public and broadcast circles, most members first, for circles.mukoko.com.","query":["q","category","featured","limit","cursor"],"body":null}
+{"method":"GET","path":"/v1/circles/discover/{key}","signIn":"None","does":"One public or broadcast circle by slug or handle (current or retired), public fields only.","query":[],"body":null}
+{"method":"GET","path":"/v1/circles/discover/{key}/posts","signIn":"None","does":"A public circle's approved posts with `visibility.","query":["limit","cursor"],"body":null}
+{"method":"GET","path":"/v1/circles/discover/{key}/posts/{post_id}","signIn":"None","does":"One public post of a public circle (by slug or handle), or 404.","query":[],"body":null}
+{"method":"GET","path":"/v1/circles/discover/categories","signIn":"None","does":"The interest categories that have at least one discoverable circle, with the count, most circles first.","query":[],"body":null}
+{"method":"GET","path":"/v1/circles/featured","signIn":"None","does":"The most active discoverable circles (members, then posts).","query":["limit"],"body":null}
+{"method":"GET","path":"/v1/circles/feed","signIn":"Person or Key","does":"The caller's home feed.","query":["before","limit"],"body":null}
+{"method":"GET","path":"/v1/circles/invitations","signIn":"Person or Key","does":"Circles the caller has been invited to, with each circle's name.","query":[],"body":null}
+{"method":"GET","path":"/v1/commerce/businesses","signIn":"Optional","does":"Public local businesses, newest first.","query":["q","category","place_id","country","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/commerce/businesses/{business_id}","signIn":"Optional","does":"One public local business, by id or slug.","query":[],"body":null}
+{"method":"GET","path":"/v1/commerce/catalogue","signIn":"None","does":"Public.","query":[],"body":null}
+{"method":"GET","path":"/v1/commerce/checks","signIn":"Key","does":"List checks.","query":["subjectType*","subjectId*"],"body":null}
+{"method":"POST","path":"/v1/commerce/checks","signIn":"Key","does":"Pay for a verification check from a wallet, for Kweli's verification service, which has authenticated `personId`.","query":[],"body":["product*","subjectType*","subjectId*","personId*","currency*","quoteId*","payFrom*"]}
+{"method":"POST","path":"/v1/commerce/checks/{purchase_id}/case","signIn":"Key","does":"Record the verification case a paid check opened (`open`, with its `caseRef`) and its outcome (`passed`, `failed`, `cancelled`).","query":[],"body":["state*","caseRef"]}
+{"method":"POST","path":"/v1/commerce/checks/quote","signIn":"Key","does":"For Kweli's verification service.","query":[],"body":["product*","currency*"]}
+{"method":"POST","path":"/v1/commerce/inquiries","signIn":"Person or Key","does":"Create inquiry.","query":[],"body":["product_id","business_id","message*"]}
+{"method":"GET","path":"/v1/commerce/offers","signIn":"Optional","does":"List offers.","query":["product_id","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/commerce/orders","signIn":"Person or Key","does":"List orders.","query":["limit","offset"],"body":null}
+{"method":"GET","path":"/v1/commerce/orders/{order_id}","signIn":"Person or Key","does":"Get order.","query":[],"body":null}
+{"method":"GET","path":"/v1/commerce/products","signIn":"Optional","does":"List products.","query":["status","product_type","seller","q","limit","offset"],"body":null}
+{"method":"POST","path":"/v1/commerce/products","signIn":"Person or Key","does":"List a product.","query":[],"body":["name*","description","price","currency","business_id","reason"]}
+{"method":"DELETE","path":"/v1/commerce/products/{product_id}","signIn":"Person or Key","does":"Take a product down.","query":[],"body":["reason"]}
+{"method":"GET","path":"/v1/commerce/products/{product_id}","signIn":"Optional","does":"Fetch a product by string-UUID `_id`, falling back to its slug.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/commerce/products/{product_id}","signIn":"Person or Key","does":"Edit a product.","query":[],"body":["name","description","price","currency","status","reason"]}
+{"method":"POST","path":"/v1/commerce/quotes","signIn":"Person","does":"What a product costs in a currency now, locked for 15 minutes.","query":[],"body":["product*","currency*"]}
+{"method":"POST","path":"/v1/commerce/scam-reports","signIn":"Person or Key","does":"Report scam.","query":[],"body":["target_type*","target_id*","reason*"]}
+{"method":"GET","path":"/v1/commerce/subscriptions","signIn":"Person","does":"The caller's effective plan, and every entity whose plan they can see or manage (their family first).","query":[],"body":null}
+{"method":"POST","path":"/v1/commerce/subscriptions","signIn":"Person","does":"Buy a plan (or upgrade) for an entity, paid from a wallet now.","query":[],"body":["plan*","quoteId*","currency*","entityId","payFrom"]}
+{"method":"GET","path":"/v1/commerce/subscriptions/{entity_id}","signIn":"Person","does":"Get subscription.","query":[],"body":null}
+{"method":"POST","path":"/v1/commerce/subscriptions/{entity_id}/cancel","signIn":"Person","does":"Stop renewing.","query":[],"body":null}
+{"method":"POST","path":"/v1/commerce/subscriptions/{entity_id}/downgrade","signIn":"Person","does":"Schedule a lower plan for the next renewal (priced then), or clear it.","query":[],"body":["plan*"]}
+{"method":"GET","path":"/v1/commerce/subscriptions/{entity_id}/events","signIn":"Person","does":"The plan's audit trail (who changed what, when).","query":[],"body":null}
+{"method":"DELETE","path":"/v1/commerce/subscriptions/{entity_id}/payer","signIn":"Person","does":"Stop the caller's own wallet renewing this plan.","query":[],"body":null}
+{"method":"GET","path":"/v1/content","signIn":"Optional","does":"List creative works.","query":["status","keyword","search","limit","offset"],"body":null}
+{"method":"POST","path":"/v1/content","signIn":"Person or Key","does":"Create new creative work.","query":[],"body":["name*","alternativeheadline","description","text","inlanguage","keywords","about_place_id","image","video","schema_org_type"]}
+{"method":"DELETE","path":"/v1/content/{content_id}","signIn":"Person or Key","does":"Delete creative work.","query":[],"body":null}
+{"method":"GET","path":"/v1/content/{content_id}","signIn":"Optional","does":"Get a single creative work by ID, if the caller may see it.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/content/{content_id}","signIn":"Person or Key","does":"Update creative work.","query":[],"body":["name","alternativeheadline","description","text","inlanguage","keywords","about_place_id","image","video","creativeworkstatus"]}
+{"method":"POST","path":"/v1/content/{content_id}/approve","signIn":"Person or Key","does":"Approve and publish creative work.","query":[],"body":["reviewer_notes"]}
+{"method":"POST","path":"/v1/content/{content_id}/reject","signIn":"Person or Key","does":"Reject creative work.","query":[],"body":["reviewer_notes"]}
+{"method":"GET","path":"/v1/devices","signIn":"Person","does":"The household's paired devices, for any member.","query":["entity_id*"],"body":null}
+{"method":"PATCH","path":"/v1/devices/{device_id}","signIn":"Person","does":"Rename a device or move it to another room.","query":[],"body":["name","room"]}
+{"method":"PUT","path":"/v1/devices/{device_id}/profile","signIn":"Person","does":"Set what the display shows.","query":[],"body":["display*"]}
+{"method":"POST","path":"/v1/devices/{device_id}/revoke","signIn":"Person","does":"Unpair a device.","query":[],"body":null}
+{"method":"POST","path":"/v1/devices/authorization","signIn":"Key","does":"RFC 8628 §3.1–3.2.","query":[],"body":["client_id*","device_meta*"]}
+{"method":"GET","path":"/v1/devices/me","signIn":"Device","does":"Get me.","query":[],"body":null}
+{"method":"POST","path":"/v1/devices/me/heartbeat","signIn":"Device","does":"Heartbeat.","query":[],"body":null}
+{"method":"GET","path":"/v1/devices/me/profile","signIn":"Device","does":"Get my profile.","query":[],"body":null}
+{"method":"GET","path":"/v1/devices/pairings/{user_code}","signIn":"Person","does":"What is asking to be paired.","query":[],"body":null}
+{"method":"POST","path":"/v1/devices/pairings/{user_code}/approve","signIn":"Person","does":"Pair the display with a household the person belongs to.","query":[],"body":["household_entity_id*","name*","room"]}
+{"method":"POST","path":"/v1/devices/pairings/{user_code}/deny","signIn":"Person","does":"Decline a code.","query":[],"body":null}
+{"method":"POST","path":"/v1/devices/token","signIn":"Key","does":"RFC 8628 §3.4–3.5 (device_code) and RFC 6749 §6 (refresh_token).","query":[],"body":["grant_type*","client_id*","device_code","refresh_token"]}
+{"method":"GET","path":"/v1/directory","signIn":"Optional","does":"List business entities.","query":["entity_type","verification_status","businesstype","country","place_id","q","search","limit","offset"],"body":null}
+{"method":"POST","path":"/v1/directory","signIn":"Person or Key","does":"Create a new business listing entity.","query":[],"body":["name*","alternatename","description","place_id*","businesstype","image","logo","telephone","email","url","openinghoursspecification","pricerange","currenciesaccepted","paymentaccepted"]}
+{"method":"DELETE","path":"/v1/directory/{listing_id}","signIn":"Person or Key","does":"Delete a listing.","query":[],"body":null}
+{"method":"GET","path":"/v1/directory/{listing_id}","signIn":"Optional","does":"Get a single listing by id or slug.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/directory/{listing_id}","signIn":"Person or Key","does":"Update a listing.","query":[],"body":["name","alternatename","description","place_id","businesstype","image","logo","telephone","email","url","openinghoursspecification","pricerange","currenciesaccepted","paymentaccepted","verification_status"]}
+{"method":"POST","path":"/v1/directory/{listing_id}/approve","signIn":"Person or Key","does":"Approve (verify) a listing.","query":[],"body":["reviewer_notes"]}
+{"method":"POST","path":"/v1/directory/{listing_id}/reject","signIn":"Person or Key","does":"Reject a listing.","query":[],"body":["reviewer_notes"]}
+{"method":"GET","path":"/v1/entities/{entity_id}","signIn":"Optional","does":"Public trust profile for an organization.","query":[],"body":null}
+{"method":"PUT","path":"/v1/entities/{entity_id}/handle","signIn":"Person or Key","does":"Claim (or change) an entity's Mukoko handle.","query":[],"body":["handle*"]}
+{"method":"GET","path":"/v1/entities/{entity_id}/profile","signIn":"None","does":"The public profile of an entity, by id, handle (current or former) or slug, for Mukoko Kweli (kweli.mukoko.com/e/{handle}) and its ActivityPub actor.","query":["limit"],"body":null}
+{"method":"GET","path":"/v1/entities/{entity_id}/profile/{section}","signIn":"None","does":"One page of one profile section.","query":["cursor","limit"],"body":null}
+{"method":"GET","path":"/v1/entities/{entity_id}/verification","signIn":"Optional","does":"Verification status for an organization on the 4-tier Mukoko ladder, plus a deep-link into Mukoko Kweli's verification gateway.","query":[],"body":null}
+{"method":"POST","path":"/v1/entities/{entity_id}/verification-requests","signIn":"Person or Key","does":"Ask the community to vouch for an entity you manage.","query":[],"body":["method","note"]}
+{"method":"POST","path":"/v1/entities/{entity_id}/vouches","signIn":"Person or Key","does":"Vouch for an entity.","query":[],"body":["vouching_type*","public_message","years_known"]}
+{"method":"GET","path":"/v1/entitlements/{person_ref}","signIn":"Key","does":"What a person is entitled to, for an app's backend.","query":["capability"],"body":null}
+{"method":"GET","path":"/v1/events","signIn":"Optional","does":"List events with filters (v3.1 camelCase fields).","query":["eventtype","target_city","target_country","category","place_id","organizer_id","from_date","active_only","limit","offset"],"body":null}
+{"method":"POST","path":"/v1/events","signIn":"Person or Key","does":"Create a new event.","query":[],"body":["name*","startdate*","enddate","eventtype","description","location*","place_id","virtuallocation","image","performer","offers","isaccessibleforfree","maximumattendeecapacity","category","keywords","inlanguage","target_city","target_region","target_country","timezone","slug","check_in_enabled","waitlist_enabled","requires_approval","organizer_entity_id"]}
+{"method":"GET","path":"/v1/events/{event_id}","signIn":"Optional","does":"Get event details, including the current 'going' RSVP count.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/events/{event_id}","signIn":"Person or Key","does":"Update an event.","query":[],"body":["name","startdate","enddate","description","location","eventstatus","image","category","keywords","maximumattendeecapacity","check_in_enabled","waitlist_enabled"]}
+{"method":"GET","path":"/v1/events/{event_id}/announcements","signIn":"Person","does":"The event's announcements, newest first, for its hosts and attendees.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/events/{event_id}/announcements","signIn":"Person","does":"Post a system announcement to the event's attendees.","query":[],"body":["content*"]}
+{"method":"POST","path":"/v1/events/{event_id}/cancel","signIn":"Person or Key","does":"Cancel an event.","query":[],"body":["reason"]}
+{"method":"POST","path":"/v1/events/{event_id}/checkin","signIn":"Person or Key","does":"Check in to an event — idempotent upsert on the event and the person (`personId`, or Mukoko Events' `attendeePersonId`).","query":[],"body":null}
+{"method":"POST","path":"/v1/events/{event_id}/conversation","signIn":"Person","does":"The event's live group chat in Campfire.","query":[],"body":null}
+{"method":"GET","path":"/v1/events/{event_id}/polls","signIn":"Optional","does":"List polls for an event.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/events/{event_id}/polls","signIn":"Person or Key","does":"Create a poll for an event (organizer only).","query":[],"body":["question*","options*","closes_at"]}
+{"method":"POST","path":"/v1/events/{event_id}/polls/{poll_id}/vote","signIn":"Person or Key","does":"Vote on a poll — one vote per person, embedded in the poll document.","query":[],"body":["option_index*"]}
+{"method":"GET","path":"/v1/events/{event_id}/programme","signIn":"None","does":"Get event programme/schedule, ordered by position.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/events/{event_id}/programme","signIn":"Person or Key","does":"Add a programme item (organizer only).","query":[],"body":["name*","description","startdate","enddate","performer","position"]}
+{"method":"POST","path":"/v1/events/{event_id}/rsvp","signIn":"Person or Key","does":"RSVP to an event.","query":[],"body":["rsvpresponse"]}
+{"method":"GET","path":"/v1/events/{event_id}/rsvps","signIn":"Person or Key","does":"List RSVPs for an event.","query":["limit","offset"],"body":null}
+{"method":"DELETE","path":"/v1/events/{event_id}/save","signIn":"Person or Key","does":"Unsave event.","query":[],"body":null}
+{"method":"POST","path":"/v1/events/{event_id}/save","signIn":"Person or Key","does":"Save event.","query":[],"body":null}
+{"method":"GET","path":"/v1/events/{event_id}/tickets","signIn":"None","does":"Get ticket tiers.","query":[],"body":null}
+{"method":"POST","path":"/v1/events/{event_id}/tickets/purchase","signIn":"Person or Key","does":"Purchase ticket.","query":[],"body":["ticket_tier_id*","quantity"]}
+{"method":"GET","path":"/v1/family/{family_id}","signIn":"Person or Key","does":"Get family details.","query":[],"body":null}
+{"method":"GET","path":"/v1/family/{family_id}/members","signIn":"Person or Key","does":"List all members of a family.","query":[],"body":null}
+{"method":"POST","path":"/v1/family/{family_id}/members","signIn":"Person or Key","does":"Add a member to a family.","query":[],"body":["person_id*","role"]}
+{"method":"DELETE","path":"/v1/family/{family_id}/members/{member_person_id}","signIn":"Person or Key","does":"Remove a member from a family.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/family/{family_id}/members/{member_person_id}","signIn":"Person or Key","does":"Update a family member's role.","query":[],"body":["role*"]}
+{"method":"POST","path":"/v1/family/create","signIn":"Person or Key","does":"Create a new family unit.","query":[],"body":["name*","address"]}
+{"method":"GET","path":"/v1/family/list","signIn":"Person or Key","does":"List all families the current user belongs to.","query":[],"body":null}
+{"method":"POST","path":"/v1/family/onboard","signIn":"Person or Key","does":"Console onboarding.","query":[],"body":["last_name*","address*"]}
+{"method":"GET","path":"/v1/identity/handles/{handle}","signIn":"Person or Key","does":"Whether a handle can be claimed.","query":["entity_id","circle_id"],"body":null}
+{"method":"GET","path":"/v1/identity/person/{person_id}","signIn":"Person or Key","does":"Get a person by ID (public profile fields only).","query":[],"body":null}
+{"method":"GET","path":"/v1/identity/person/{person_id}/verification","signIn":"Person or Key","does":"Another person's verification standing — the public projection.","query":[],"body":null}
+{"method":"GET","path":"/v1/identity/person/me","signIn":"Person or Key","does":"Get the current user's person record.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/identity/person/me","signIn":"Person or Key","does":"Update the current user's person record.","query":[],"body":["display_name","bio","username","email","phone","avatar_url","cover_image_url","locale","notification_preferences"]}
+{"method":"GET","path":"/v1/identity/person/me/context","signIn":"Person or Key","does":"Person + families + organizations for multi-tenancy context switching.","query":[],"body":null}
+{"method":"DELETE","path":"/v1/identity/person/me/deletion","signIn":"Person","does":"Cancel during the grace period.","query":[],"body":null}
+{"method":"GET","path":"/v1/identity/person/me/deletion","signIn":"Person","does":"The person's deletion request, if any, and the notice a client shows.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/identity/person/me/deletion","signIn":"Person","does":"Contribute anonymised usage, or erase everything, while still scheduled.","query":[],"body":["choice*"]}
+{"method":"POST","path":"/v1/identity/person/me/deletion","signIn":"Person","does":"Ask for this account to be deleted.","query":[],"body":["confirm*","notice_version*","choice"]}
+{"method":"PUT","path":"/v1/identity/person/me/handle","signIn":"Person","does":"Claim a handle for the signed-in person (a rename retires the old one).","query":[],"body":["handle*"]}
+{"method":"GET","path":"/v1/identity/person/me/verification","signIn":"Person or Key","does":"This person's assurance level, attestations, and what they can do next.","query":[],"body":null}
+{"method":"POST","path":"/v1/identity/persons/ensure","signIn":"Person or Key","does":"Find or create the person for a verified AuthKit sign-in.","query":[],"body":["subject_token*","subject_token_type*"]}
+{"method":"POST","path":"/v1/identity/persons/lookup","signIn":"Person or Key","does":"Public cards (handle, display name, avatar) for up to 100 people.","query":[],"body":["ids","handles"]}
+{"method":"DELETE","path":"/v1/identity/sessions","signIn":"Person","does":"End every other session (`?except=current`) or, without it, all of them including this one (which signs the person out).","query":["except"],"body":null}
+{"method":"GET","path":"/v1/identity/sessions","signIn":"Person","does":"Where the caller is signed in, newest first.","query":[],"body":null}
+{"method":"DELETE","path":"/v1/identity/sessions/{session_id}","signIn":"Person","does":"End one of the caller's sessions.","query":[],"body":null}
+{"method":"GET","path":"/v1/insights/events/{event_id}","signIn":"Person or Key","does":"One-line insights on an event, derived from its analytics over the last 30 days.","query":[],"body":null}
+{"method":"GET","path":"/v1/insights/overview","signIn":"Person or Key","does":"One-line insights on the platform (staff) or, with `entity_id`, on the events that entity hosts (its hosts), over the last 30 days.","query":["entity_id"],"body":null}
+{"method":"GET","path":"/v1/licences","signIn":"Person","does":"Licences the person holds or bought; with `all`, every licence (staff only).","query":["all","q","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/licences/{purchase_id}/{extra_id}","signIn":"Person","does":"One licence and its history (reveals, rolls, revocations, emails).","query":[],"body":null}
+{"method":"POST","path":"/v1/licences/{purchase_id}/{extra_id}/{action}","signIn":"Person","does":"`reveal` the key (recorded), `roll` it (new key emailed, old revoked), `revoke` it, or `send` it to its holder again.","query":[],"body":null}
+{"method":"GET","path":"/v1/lingo/languages","signIn":"Optional","does":"List languages.","query":["limit","offset"],"body":null}
+{"method":"GET","path":"/v1/lingo/me/progress","signIn":"Person or Key","does":"My progress.","query":[],"body":null}
+{"method":"POST","path":"/v1/lingo/me/study-sessions","signIn":"Person or Key","does":"Log study session.","query":[],"body":["duration_seconds*","phrases_seen","phrases_correct","language_code"]}
+{"method":"GET","path":"/v1/lingo/me/xp","signIn":"Person or Key","does":"My xp.","query":[],"body":null}
+{"method":"GET","path":"/v1/lingo/phrases","signIn":"Optional","does":"List phrases.","query":["language","category","difficulty","q","is_active","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/lingo/phrases/{phrase_id}","signIn":"Optional","does":"Get phrase.","query":[],"body":null}
+{"method":"GET","path":"/v1/logistics/availability","signIn":"Optional","does":"List availability.","query":["vehicle_id","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/logistics/availability/{availability_id}","signIn":"Optional","does":"Get availability.","query":[],"body":null}
+{"method":"GET","path":"/v1/logistics/bookings","signIn":"Person or Key","does":"List bookings.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/logistics/bookings","signIn":"Person or Key","does":"Create booking.","query":[],"body":["vehicle_id*","pickup_location_id*","dropoff_location_id","pickup_at*","return_at","notes"]}
+{"method":"GET","path":"/v1/logistics/bookings/{booking_id}","signIn":"Person or Key","does":"Get booking.","query":[],"body":null}
+{"method":"GET","path":"/v1/logistics/drivers","signIn":"Person","does":"List drivers.","query":["is_active","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/logistics/drivers/{driver_id}","signIn":"Person","does":"Get driver.","query":[],"body":null}
+{"method":"GET","path":"/v1/logistics/fleet","signIn":"Optional","does":"List fleet.","query":["is_active","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/logistics/fleet/{vehicle_id}","signIn":"Optional","does":"Get fleet vehicle.","query":[],"body":null}
+{"method":"GET","path":"/v1/logistics/locations","signIn":"Optional","does":"List locations.","query":["limit","offset"],"body":null}
+{"method":"GET","path":"/v1/logistics/routes","signIn":"Optional","does":"List routes.","query":["is_active","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/logistics/routes/{route_id}","signIn":"Optional","does":"Get route.","query":[],"body":null}
+{"method":"GET","path":"/v1/logistics/vehicles","signIn":"Optional","does":"List vehicles.","query":["available","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/logistics/vehicles/{vehicle_id}","signIn":"Optional","does":"Get vehicle.","query":[],"body":null}
+{"method":"DELETE","path":"/v1/media/{key}","signIn":"Person or Key","does":"Delete a file from R2 storage.","query":[],"body":null}
+{"method":"GET","path":"/v1/media/evidence/{person_id}/{evidence_id}","signIn":"Person or Key","does":"A signed URL, valid for minutes, for one verification evidence file.","query":[],"body":null}
+{"method":"POST","path":"/v1/media/presigned-url","signIn":"Person or Key","does":"Generate a presigned URL for client-side upload (large files).","query":[],"body":["filename*","content_type*","entity_type","entity_id"]}
+{"method":"GET","path":"/v1/media/profile/{entity_type}/{entity_id}","signIn":"Person or Key","does":"List profile media.","query":[],"body":null}
+{"method":"DELETE","path":"/v1/media/profile/{entity_type}/{entity_id}/{kind}","signIn":"Person or Key","does":"Remove a profile image, cover image or logo.","query":["reason"],"body":null}
+{"method":"GET","path":"/v1/media/profile/{entity_type}/{entity_id}/{kind}","signIn":"Person or Key","does":"Read profile media.","query":[],"body":null}
+{"method":"PUT","path":"/v1/media/profile/{entity_type}/{entity_id}/{kind}","signIn":"Person or Key","does":"Create or replace one profile image, cover image or logo.","query":[],"body":["file*","reason"]}
+{"method":"POST","path":"/v1/media/upload","signIn":"Person or Key","does":"Upload a file to R2 storage.","query":[],"body":["file*","entity_type","entity_id","purpose"]}
+{"method":"GET","path":"/v1/news/analytics/concentration","signIn":"None","does":"Per-country source concentration.","query":["days"],"body":null}
+{"method":"GET","path":"/v1/news/analytics/corpus","signIn":"Optional","does":"Every panel of the analytics console for one query.","query":["q","country","category","source","from","to","sentiment","minQuality","sampleLimit","detail"],"body":null}
+{"method":"GET","path":"/v1/news/analytics/coverage","signIn":"None","does":"Per-country article volume over the window, with distinct sources and newsrooms.","query":["days"],"body":null}
+{"method":"GET","path":"/v1/news/analytics/facets","signIn":"None","does":"Countries and interest categories present in the recent corpus, with counts.","query":["days"],"body":null}
+{"method":"GET","path":"/v1/news/analytics/insights","signIn":"None","does":"The open-data insights bundle.","query":[],"body":null}
+{"method":"GET","path":"/v1/news/articles","signIn":"Optional","does":"List articles.","query":["organization_id","journalist_id","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/news/articles/{article_id}","signIn":"Optional","does":"Get article.","query":[],"body":null}
+{"method":"POST","path":"/v1/news/articles/{article_id}/bookmark","signIn":"Person or Key","does":"Bookmark article.","query":[],"body":null}
+{"method":"GET","path":"/v1/news/articles/{article_id}/detail","signIn":"None","does":"A public article, its feed source and its newsroom.","query":[],"body":null}
+{"method":"POST","path":"/v1/news/articles/{article_id}/like","signIn":"Person or Key","does":"Like article.","query":[],"body":null}
+{"method":"GET","path":"/v1/news/articles/{article_id}/related","signIn":"None","does":"Up to `limit` related public articles, and the feed sources they cite.","query":["limit"],"body":null}
+{"method":"POST","path":"/v1/news/comments","signIn":"Person or Key","does":"Post comment.","query":[],"body":["article_id*","text*","parent_id"]}
+{"method":"GET","path":"/v1/news/journalists","signIn":"Optional","does":"List journalists.","query":["organization_id","limit","offset"],"body":null}
+{"method":"POST","path":"/v1/news/journalists/{journalist_id}/follow","signIn":"Person or Key","does":"Follow journalist.","query":[],"body":null}
+{"method":"GET","path":"/v1/news/organizations","signIn":"Optional","does":"List organizations.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/news/organizations/{organization_id}/follow","signIn":"Person or Key","does":"Follow organization.","query":[],"body":null}
+{"method":"GET","path":"/v1/news/topics/{slug}/articles","signIn":"None","does":"Articles on a topic over the last `days`, newest first, with their feed sources.","query":["days","limit"],"body":null}
+{"method":"GET","path":"/v1/notifications","signIn":"Person","does":"The caller's own notifications, newest first, with the unread count.","query":["limit","offset","unread_only"],"body":null}
+{"method":"POST","path":"/v1/notifications","signIn":"Key","does":"Publish a notification to one person (the inbox, and email within their choices), or email only to an address that is no person's.","query":[],"body":["recipient_person_id","recipient_email","category*","topic","title*","body","url","dedupe_key","source*","email"]}
+{"method":"DELETE","path":"/v1/notifications/{notification_id}","signIn":"Person","does":"Delete notification.","query":[],"body":null}
+{"method":"POST","path":"/v1/notifications/{notification_id}/read","signIn":"Person","does":"Mark one of the caller's notifications read.","query":[],"body":null}
+{"method":"GET","path":"/v1/notifications/alert-preferences","signIn":"Person","does":"What the person asked to be alerted about.","query":[],"body":null}
+{"method":"PUT","path":"/v1/notifications/alert-preferences","signIn":"Person","does":"Replace the person's preferences.","query":[],"body":["alert_kinds","quiet_start","quiet_end","place_slugs"]}
+{"method":"POST","path":"/v1/notifications/alerts/deliveries","signIn":"Key","does":"Log one delivery.","query":[],"body":["person_id*","dedupe_key*","kind*","place_slug*","channel*","subscription_id","status*","provider_code","push_ttl","push_urgency","push_topic"]}
+{"method":"POST","path":"/v1/notifications/alerts/subscriptions/deactivate","signIn":"Key","does":"Mark each named subscription inactive (`gone`), at most 100 per call.","query":[],"body":["subscriptions*","reason"]}
+{"method":"GET","path":"/v1/notifications/alerts/targets","signIn":"Key","does":"The people whose preferences name this place and kind, each with their active browsers' endpoints and keys (secrets), quiet hours and language.","query":["place_slug*","kind*","limit","cursor"],"body":null}
+{"method":"GET","path":"/v1/notifications/push/config","signIn":"Person","does":"The key a browser subscribes with.","query":[],"body":null}
+{"method":"GET","path":"/v1/notifications/push/subscriptions","signIn":"Person","does":"The person's active subscriptions, oldest first.","query":[],"body":null}
+{"method":"PUT","path":"/v1/notifications/push/subscriptions","signIn":"Person","does":"Register this browser, or refresh it (same endpoint.","query":[],"body":["endpoint*","keys*","expirationTime","platform"]}
+{"method":"DELETE","path":"/v1/notifications/push/subscriptions/{subscription_id}","signIn":"Person","does":"Remove one of the caller's subscriptions, endpoint and keys with it.","query":[],"body":null}
+{"method":"POST","path":"/v1/notifications/read-all","signIn":"Person","does":"Mark all read.","query":[],"body":null}
+{"method":"POST","path":"/v1/nyuchi-ai/chat","signIn":"Person","does":"Chat.","query":[],"body":["messages*","context"]}
+{"method":"GET","path":"/v1/nyuchi-ai/status","signIn":"Person","does":"Status.","query":[],"body":null}
+{"method":"GET","path":"/v1/open-data/datasets","signIn":"None","does":"Catalogue.","query":[],"body":null}
+{"method":"GET","path":"/v1/open-data/datasets/person-usage-patterns","signIn":"None","does":"Dataset.","query":[],"body":null}
+{"method":"GET","path":"/v1/open-data/datasets/person-usage-patterns/data","signIn":"None","does":"Dataset rows.","query":["format"],"body":null}
+{"method":"GET","path":"/v1/organization/{org_id}","signIn":"Person or Key","does":"Get organization details.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/organization/{org_id}","signIn":"Person or Key","does":"Edit an organisation's public profile.","query":[],"body":["name","alternate_name","description","url","email","logo_url","cover_image_url","reason"]}
+{"method":"GET","path":"/v1/organization/{org_id}/invites","signIn":"Person or Key","does":"The entity's open invites.","query":[],"body":null}
+{"method":"POST","path":"/v1/organization/{org_id}/invites","signIn":"Person or Key","does":"Invite an email address with a role no higher than the inviter's.","query":[],"body":["email*","role","title","reason"]}
+{"method":"DELETE","path":"/v1/organization/{org_id}/invites/{invite_id}","signIn":"Person or Key","does":"Revoke an open invite.","query":[],"body":["reason"]}
+{"method":"GET","path":"/v1/organization/{org_id}/members","signIn":"Person or Key","does":"List the active members of an organization, community or place owner.","query":[],"body":null}
+{"method":"POST","path":"/v1/organization/{org_id}/members","signIn":"Person or Key","does":"Add a member.","query":[],"body":["person_id*","role","permissions","reason"]}
+{"method":"DELETE","path":"/v1/organization/{org_id}/members/{member_person_id}","signIn":"Person or Key","does":"Remove a member.","query":[],"body":["reason"]}
+{"method":"PATCH","path":"/v1/organization/{org_id}/members/{member_person_id}","signIn":"Person or Key","does":"Change a member's role or permissions.","query":[],"body":["role","permissions","reason"]}
+{"method":"GET","path":"/v1/organization/{org_id}/permissions","signIn":"Person or Key","does":"Get the current user's role + permissions in an organization.","query":[],"body":null}
+{"method":"POST","path":"/v1/organization/create","signIn":"Person or Key","does":"Register a new organization (business, community group, etc).","query":[],"body":["name*","type","entity_type"]}
+{"method":"POST","path":"/v1/organization/invites/accept","signIn":"Person or Key","does":"Accept an invite.","query":[],"body":["token","invite_id"]}
+{"method":"GET","path":"/v1/organization/invites/mine","signIn":"Person or Key","does":"Open invites to the signed-in person's verified email.","query":[],"body":null}
+{"method":"GET","path":"/v1/organization/list","signIn":"Person or Key","does":"List all organizations the current user belongs to.","query":[],"body":null}
+{"method":"GET","path":"/v1/pay/currencies","signIn":"None","does":"The supported currencies (the ledger's config.currency) and whether a wallet can be funded in each now.","query":[],"body":null}
+{"method":"GET","path":"/v1/pay/funding-options","signIn":"Person","does":"How a wallet can be topped up in a country (ISO 3166-1 alpha-2).","query":["country*"],"body":null}
+{"method":"POST","path":"/v1/pay/fundings","signIn":"Person","does":"Top up a wallet.","query":[],"body":["currency*","amountMinor*","method*","country*","phone","entityId"]}
+{"method":"GET","path":"/v1/pay/fundings/{funding_id}","signIn":"Person","does":"Poll a top-up.","query":[],"body":null}
+{"method":"GET","path":"/v1/pay/fx","signIn":"Key","does":"The rate a quote would use now (source, time, whether stale).","query":["from*","to*"],"body":null}
+{"method":"POST","path":"/v1/pay/gateway/deposit","signIn":"Person","does":"Create a provider transaction record (status=initiated).","query":[],"body":["organization_id*","provider_code*","amount_minor*","currency_code*","client_idempotency_key*","environment","payer_email","payer_phone"]}
+{"method":"GET","path":"/v1/pay/gateway/providers","signIn":"Person","does":"List gateway providers.","query":[],"body":null}
+{"method":"POST","path":"/v1/pay/gateway/withdraw","signIn":"Person","does":"Initiate withdrawal.","query":[],"body":["organization_id*","provider_code*","amount_minor*","currency_code*","client_idempotency_key*","environment","payer_email","payer_phone"]}
+{"method":"GET","path":"/v1/pay/payment-methods","signIn":"Person","does":"The caller's stored funding methods (never a token or full number).","query":[],"body":null}
+{"method":"DELETE","path":"/v1/pay/payment-methods/{method_id}","signIn":"Person","does":"Remove a stored method (its token or number goes).","query":[],"body":null}
+{"method":"GET","path":"/v1/pay/status","signIn":"Person","does":"Lightweight readiness check for the whole pay gateway.","query":[],"body":null}
+{"method":"GET","path":"/v1/pay/tokens/","signIn":"Person","does":"List token/currency types.","query":[],"body":null}
+{"method":"GET","path":"/v1/pay/tokens/{token_symbol}","signIn":"Person","does":"Get token.","query":[],"body":null}
+{"method":"GET","path":"/v1/pay/wallet/","signIn":"Person","does":"Return the caller's wallets (MXT + MIT), auto-creating any that don't exist yet.","query":[],"body":null}
+{"method":"GET","path":"/v1/pay/wallet/transactions","signIn":"Person","does":"List the caller's postings (across both wallets), newest first, joined to their journal entry for description/occurred_at.","query":["limit","offset"],"body":null}
+{"method":"GET","path":"/v1/pay/wallets","signIn":"Person","does":"Wallets.","query":["entityId"],"body":null}
+{"method":"GET","path":"/v1/pay/wallets/{currency}/statement","signIn":"Person","does":"Statement.","query":["entityId","limit"],"body":null}
+{"method":"GET","path":"/v1/places","signIn":"Optional","does":"List places.","query":["q","search","place_type","schema_type","city","country_id","province_id","category","is_active","status","limit","offset"],"body":null}
+{"method":"POST","path":"/v1/places","signIn":"Person or Key","does":"Contribute a new place.","query":[],"body":["name*","schema_type","description","latitude","longitude","elevation","address_country","address_region","address_locality","street_address","postal_code","postal_address","contact_point","website","image","logo","cover_image","opening_hours_specification","opening_hours_text","price_range","currencies_accepted","payment_accepted","is_accessible_for_free","keywords","activity","things_to_do","same_as","identifiers","serves_cuisine","smoking_allowed","tourist_type","wildlife","vegetation","big_five","big_five_present","protected_area_type","iucn_category","management_type","managed_by","managed_by_url","world_heritage","ramsar_site","biosphere_reserve","important_bird_area","public_access","permit_required","permit_info","entry_restrictions","vehicle_types_allowed","maximum_attendee_capacity","amenity_feature","accessibility_feature","contained_in_place_id","country_id","province_id","primary_category_id","listing_type"]}
+{"method":"GET","path":"/v1/places/{place_id}","signIn":"Optional","does":"Get a single place by id or slug.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/places/{place_id}","signIn":"Person or Key","does":"Update a place.","query":[],"body":["name","schema_type","description","latitude","longitude","elevation","address_country","address_region","address_locality","street_address","postal_code","postal_address","contact_point","website","image","logo","cover_image","opening_hours_specification","opening_hours_text","price_range","currencies_accepted","payment_accepted","is_accessible_for_free","keywords","activity","things_to_do","same_as","identifiers","serves_cuisine","smoking_allowed","tourist_type","wildlife","vegetation","big_five","big_five_present","protected_area_type","iucn_category","management_type","managed_by","managed_by_url","world_heritage","ramsar_site","biosphere_reserve","important_bird_area","public_access","permit_required","permit_info","entry_restrictions","vehicle_types_allowed","maximum_attendee_capacity","amenity_feature","accessibility_feature","contained_in_place_id","country_id","province_id","primary_category_id","listing_type","featured","status"]}
+{"method":"POST","path":"/v1/places/{place_id}/approve","signIn":"Person or Key","does":"Approve a place contribution.","query":[],"body":null}
+{"method":"POST","path":"/v1/places/{place_id}/blasts","signIn":"Person or Key","does":"Queue a message to a place's audience.","query":[],"body":["subject*","body*","audience","scheduled_at"]}
+{"method":"POST","path":"/v1/places/{place_id}/claim","signIn":"Person or Key","does":"Claim to represent a place.","query":[],"body":["on_behalf_of_entity_id","message","evidence_urls","evidence_ids"]}
+{"method":"GET","path":"/v1/places/{place_id}/contributions","signIn":"Person or Key","does":"Get edit suggestions for a place.","query":["status"],"body":null}
+{"method":"POST","path":"/v1/places/{place_id}/contributions","signIn":"Person or Key","does":"Suggest an edit to an existing place (like Google Maps edits).","query":[],"body":["field*","suggested_value*","source","notes"]}
+{"method":"GET","path":"/v1/places/{place_id}/profile","signIn":"None","does":"The public profile of an active place, by id or slug, for Mukoko Kweli (kweli.mukoko.com/p/{slug}).","query":["limit"],"body":null}
+{"method":"GET","path":"/v1/places/{place_id}/profile/{section}","signIn":"None","does":"One page of one place profile section.","query":["cursor","limit"],"body":null}
+{"method":"POST","path":"/v1/places/{place_id}/reject","signIn":"Person or Key","does":"Reject a place contribution.","query":[],"body":null}
+{"method":"GET","path":"/v1/places/{place_id}/reviews","signIn":"Optional","does":"Get reviews for a place.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/places/{place_id}/reviews","signIn":"Person or Key","does":"Submit a review for a place.","query":[],"body":["rating*","title","content","visit_date","traveler_type","media_urls"]}
+{"method":"GET","path":"/v1/places/{place_id}/verification","signIn":"Optional","does":"Verification status for a place on the 4-tier Mukoko ladder (1 community, 2 otp, 3 government, 4 licensed; 0 unverified), plus a deep-link into Mukoko Kweli's verification gateway.","query":[],"body":null}
+{"method":"GET","path":"/v1/places/address-formats","signIn":"None","does":"Every country with an address format, by ISO 3166-1 alpha-2 code.","query":[],"body":null}
+{"method":"GET","path":"/v1/places/address-formats/{country_code}","signIn":"None","does":"One country's AddressFormat.","query":[],"body":null}
+{"method":"POST","path":"/v1/places/addresses/validate","signIn":"None","does":"Check a Schema.org PostalAddress against its country's format.","query":[],"body":[]}
+{"method":"GET","path":"/v1/places/categories","signIn":"Optional","does":"List place categories, ordered by sortOrder.","query":["limit","offset"],"body":null}
+{"method":"GET","path":"/v1/places/claims/mine","signIn":"Person or Key","does":"The caller's own representative claims, newest first, with `total`.","query":["status","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/places/featured","signIn":"Optional","does":"Get featured/popular places (highest community trust).","query":["country_id","limit"],"body":null}
+{"method":"GET","path":"/v1/places/meta/countries","signIn":"None","does":"Get country ids that have active places listed.","query":[],"body":null}
+{"method":"GET","path":"/v1/places/meta/types","signIn":"None","does":"Get available place types and their labels.","query":[],"body":null}
+{"method":"GET","path":"/v1/places/nearby","signIn":"Optional","does":"Get places near coordinates, nearest first ($near on the geo Point).","query":["lat*","lng*","radius_km","place_type","schema_type","limit"],"body":null}
+{"method":"GET","path":"/v1/places/regions","signIn":"Optional","does":"A country and its provinces, from the administrative geography (`places.placesGeo`).","query":["country*"],"body":null}
+{"method":"POST","path":"/v1/places/resolve","signIn":"Key","does":"Decide, behind the scenes, whether a candidate from a search is a new place or one already stored, and write it.","query":[],"body":["source*","sourceId*","name*","lat*","lon*","country*","hierarchy","fetchedAt","tags"]}
+{"method":"GET","path":"/v1/search","signIn":"Optional","does":"Enterprise search across content, directory, places, people, and events.","query":["q*","type","limit","offset"],"body":null}
+{"method":"POST","path":"/v1/shamwari/ground/ingest","signIn":"Person","does":"Ground ingest.","query":["replace"],"body":["source_name*","source_slug*","title*","effective_from*","dataset*","domain","licence_class","chunks*"]}
+{"method":"POST","path":"/v1/shamwari/ground/search","signIn":"WorkOS token or Key","does":"Core's service key, or a signed-in person on base access.","query":[],"body":["query*","embedding","owner_entity_id","scope","destination","language","top_k"]}
+{"method":"POST","path":"/v1/shamwari/sink","signIn":"WorkOS token or Key","does":"An allow-list, not a generic write proxy.","query":[],"body":["database*","collections*"]}
+{"method":"GET","path":"/v1/shamwari/usage/rollup","signIn":"Key","does":"An entity's tokens, cost and requests for a billing period, on the `ownerEntityId` + `billingPeriod` index.","query":["owner_entity_id*","billing_period*"],"body":null}
+{"method":"GET","path":"/v1/shamwari/whoami","signIn":"Person or Key","does":"The calling key, and the plan its owner is on.","query":[],"body":null}
+{"method":"GET","path":"/v1/stations","signIn":"Person or Key","does":"The signed-in person's active stations, newest first (at most 50).","query":[],"body":null}
+{"method":"POST","path":"/v1/stations","signIn":"Person or Key","does":"Register a station you will own.","query":[],"body":["name*","lat*","lon*","elevation","stationType","hardware","country"]}
+{"method":"GET","path":"/v1/stations/{station_id}","signIn":"Person or Key","does":"For the owner (a person token), or for whoever holds the station's ingest key (`Authorization.","query":[],"body":null}
+{"method":"POST","path":"/v1/stations/{station_id}/claim","signIn":"Person or Key","does":"A station registered before ownership existed is owned by the community.","query":[],"body":["ingestKey*"]}
+{"method":"POST","path":"/v1/stations/{station_id}/readings","signIn":"Person or Key","does":"A batch of one to 100 readings, for the owner or the holder of the station's key (the StationKit draft, nyuchi/stationkit#5).","query":[],"body":["stationType","readings*"]}
+{"method":"POST","path":"/v1/stations/{station_id}/rotate-key","signIn":"Person or Key","does":"The owner only.","query":[],"body":null}
+{"method":"POST","path":"/v1/stations/import","signIn":"Key","does":"Move the stations registered before ownership existed, with their ingest-key digests, from `weather.stations` into this API's store (`device.devices`, `device.ingest_credentials`, one `registered` history event each).","query":[],"body":["dryRun","stations*"]}
+{"method":"POST","path":"/v1/stations/service/observations","signIn":"Key","does":"For the ingest Worker (`stations:service`).","query":[],"body":["observations*"]}
+{"method":"POST","path":"/v1/stations/service/verify","signIn":"Key","does":"For the ingest Worker (`stations:service`).","query":[],"body":["stationId*","key*"]}
+{"method":"GET","path":"/v1/travel/businesses","signIn":"Optional","does":"List travel establishments.","query":["limit","offset","type","place_id","search","verification_status","country"],"body":null}
+{"method":"POST","path":"/v1/travel/businesses","signIn":"Person or Key","does":"Create a new travel establishment listing.","query":[],"body":["name*","businesstype*","place_id*","description","telephone","email","url","image","logo","pricerange","openinghoursspecification","currenciesaccepted","paymentaccepted","address"]}
+{"method":"GET","path":"/v1/travel/businesses/{business_id}","signIn":"Optional","does":"Get a single travel establishment.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/travel/businesses/{business_id}","signIn":"Person or Key","does":"Update a travel establishment.","query":[],"body":["name","businesstype","place_id","description","telephone","email","url","image","logo","pricerange","openinghoursspecification","currenciesaccepted","paymentaccepted","address"]}
+{"method":"GET","path":"/v1/travel/content","signIn":"Person or Key","does":"Cached WordPress items of one type, by slug, ids or a literal search over title and excerpt.","query":["wp_type*","slug","wp_ids","search","limit"],"body":null}
+{"method":"GET","path":"/v1/travel/content/{wp_type}/{wp_id}","signIn":"Person or Key","does":"Get content.","query":[],"body":null}
+{"method":"PUT","path":"/v1/travel/content/{wp_type}/{wp_id}","signIn":"Person or Key","does":"Put content.","query":[],"body":["slug","title","excerpt","content_html","data","featured_image","featured_image_wp","destination_id","fetched_at"]}
+{"method":"POST","path":"/v1/travel/content/batch","signIn":"Person or Key","does":"Put content batch.","query":[],"body":["items*"]}
+{"method":"GET","path":"/v1/travel/engagement/mine","signIn":"Person or Key","does":"My engagement.","query":["since*"],"body":null}
+{"method":"GET","path":"/v1/travel/engagement/owners","signIn":"Person or Key","does":"Owners whose itineraries saw any activity since `since`.","query":["since*"],"body":null}
+{"method":"GET","path":"/v1/travel/engagement/owners/{person_id}","signIn":"Person or Key","does":"Owner engagement.","query":["since*"],"body":null}
+{"method":"GET","path":"/v1/travel/itineraries","signIn":"Optional","does":"The public itinerary feed (Zimbabwe Travel Info, Discover).","query":["country","published","sort","limit","offset","owner_id"],"body":null}
+{"method":"POST","path":"/v1/travel/itineraries","signIn":"Person or Key","does":"Create an itinerary.","query":[],"body":["title*","description","num_days*","start_date","cover_image","is_public","source","generation_prompt","generation_status","generation_language","create_days","seed_places","owner_person_id","owner_workos_user_id"]}
+{"method":"DELETE","path":"/v1/travel/itineraries/{itinerary_id}","signIn":"Person or Key","does":"Delete an itinerary with its activities and engagement.","query":[],"body":null}
+{"method":"GET","path":"/v1/travel/itineraries/{itinerary_id}","signIn":"Optional","does":"The whole itinerary for its owner, staff (audited) and the service key; the public view of a published one for anyone else; else 404.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/travel/itineraries/{itinerary_id}","signIn":"Person or Key","does":"Update itinerary.","query":[],"body":["title","description","num_days","start_date","cover_image","is_public","generation_status","generation_error","generation_prompt","generation_language","verification_status","final_price_cents","final_price_currency","expert_notes","verified_by","verified_at"]}
+{"method":"GET","path":"/v1/travel/itineraries/{itinerary_id}/activities","signIn":"Optional","does":"List activities.","query":["day_id"],"body":null}
+{"method":"POST","path":"/v1/travel/itineraries/{itinerary_id}/activities","signIn":"Person or Key","does":"Add activity.","query":[],"body":["day_id*","slot*","title*","description","duration_minutes","destination_id","wp_content_type","wp_content_id","wp_content_data"]}
+{"method":"DELETE","path":"/v1/travel/itineraries/{itinerary_id}/activities/{activity_id}","signIn":"Person or Key","does":"Delete activity.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/travel/itineraries/{itinerary_id}/activities/{activity_id}","signIn":"Person or Key","does":"Update activity.","query":[],"body":["slot","sort_order","title","description","duration_minutes","destination_id","wp_content_data"]}
+{"method":"POST","path":"/v1/travel/itineraries/{itinerary_id}/clear","signIn":"Person or Key","does":"Wipe the generated content before a rebuild.","query":[],"body":null}
+{"method":"POST","path":"/v1/travel/itineraries/{itinerary_id}/days","signIn":"Person or Key","does":"Append the next day and bump `num_days`.","query":[],"body":["title","notes"]}
+{"method":"PUT","path":"/v1/travel/itineraries/{itinerary_id}/days","signIn":"Person or Key","does":"Upsert days by `day_number`; existing day ids, lodges and transfers are kept.","query":[],"body":["days*"]}
+{"method":"PATCH","path":"/v1/travel/itineraries/{itinerary_id}/days/{day_id}","signIn":"Person or Key","does":"A day's title, notes, date, narrative, callouts, lodge or transfer (null clears; callouts clear to []).","query":[],"body":["title","notes","date","narrative","callouts","lodge","transfer"]}
+{"method":"GET","path":"/v1/travel/itineraries/{itinerary_id}/engagement","signIn":"Person or Key","does":"Views and reactions on one itinerary.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/travel/itineraries/{itinerary_id}/generation","signIn":"Person or Key","does":"Generation state.","query":[],"body":["generation_status","generation_error","description","reset_progress","progress","dossier"]}
+{"method":"GET","path":"/v1/travel/itineraries/{itinerary_id}/public","signIn":"None","does":"The public view of a published itinerary, whoever asks.","query":[],"body":null}
+{"method":"POST","path":"/v1/travel/itineraries/{itinerary_id}/publish","signIn":"Person or Key","does":"Make an itinerary public.","query":[],"body":null}
+{"method":"GET","path":"/v1/travel/itineraries/{itinerary_id}/reactions","signIn":"Optional","does":"List reactions.","query":["share_token"],"body":null}
+{"method":"POST","path":"/v1/travel/itineraries/{itinerary_id}/reactions","signIn":"Optional","does":"Toggle one reaction.","query":[],"body":["share_token","viewer_key","emoji*"]}
+{"method":"POST","path":"/v1/travel/itineraries/{itinerary_id}/share","signIn":"Person or Key","does":"Issue a new share token, which ends every link made with the old one.","query":[],"body":null}
+{"method":"POST","path":"/v1/travel/itineraries/{itinerary_id}/unpublish","signIn":"Person or Key","does":"Unpublish itinerary.","query":[],"body":null}
+{"method":"POST","path":"/v1/travel/itineraries/{itinerary_id}/views","signIn":"Optional","does":"Count a view (once per viewer per day).","query":[],"body":["share_token","viewer_key"]}
+{"method":"GET","path":"/v1/travel/itineraries/mine","signIn":"Person or Key","does":"The caller's own itineraries, newest first (person credentials only).","query":["limit","offset"],"body":null}
+{"method":"GET","path":"/v1/travel/itineraries/review","signIn":"Person or Key","does":"The staff verification queue (console:review, audited; or the service key).","query":["status","stuck_before","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/travel/itineraries/shared/{share_token}","signIn":"None","does":"An itinerary by its share link.","query":[],"body":null}
+{"method":"GET","path":"/v1/travel/meta/categories","signIn":"None","does":"Get available travel business categories.","query":[],"body":null}
+{"method":"GET","path":"/v1/travel/notifications","signIn":"Person or Key","does":"List notifications.","query":["limit","unread_only"],"body":null}
+{"method":"POST","path":"/v1/travel/notifications","signIn":"Person or Key","does":"Add a notification to a person's inbox.","query":[],"body":["recipient_person_id","recipient_workos_user_id","kind*","title*","body","url","itinerary_id","dedupe_key"]}
+{"method":"POST","path":"/v1/travel/notifications/{notification_id}/emailed","signIn":"Person or Key","does":"Mark emailed.","query":[],"body":null}
+{"method":"POST","path":"/v1/travel/notifications/read","signIn":"Person or Key","does":"Mark some (`ids`) or all (`all.","query":[],"body":["ids","all"]}
+{"method":"GET","path":"/v1/travel/profile/me","signIn":"Person or Key","does":"The caller's traveller profile, created blank on first read.","query":[],"body":null}
+{"method":"PATCH","path":"/v1/travel/profile/me","signIn":"Person or Key","does":"Bio, interests, language, theme; `notifications` merges switch by switch.","query":[],"body":["bio","interests","language","theme","notifications"]}
+{"method":"GET","path":"/v1/travel/profiles/{person_id}","signIn":"Person or Key","does":"One person's traveller profile.","query":[],"body":null}
+{"method":"POST","path":"/v1/travel/profiles/{person_id}/reminded","signIn":"Person or Key","does":"Mark reminded.","query":[],"body":null}
+{"method":"POST","path":"/v1/travel/profiles/lookup","signIn":"Person or Key","does":"Profiles (and the person's contact, when `channel` is allowed) for a set of people.","query":[],"body":["person_ids*","channel"]}
+{"method":"GET","path":"/v1/travel/profiles/reminders","signIn":"Person or Key","does":"Incomplete profiles, not reminded since `reminded_before`, of people who allow reminders and can be mailed.","query":["reminded_before*","limit"],"body":null}
+{"method":"GET","path":"/v1/ubuntu/badges","signIn":"None","does":"List the badge catalogue.","query":["limit","offset"],"body":null}
+{"method":"POST","path":"/v1/ubuntu/contributions","signIn":"Person or Key","does":"Record a contribution a domain observed (internal API key only).","query":[],"body":["contributor_person_id*","contributor_entity_id*","contribution_type*","source_domain*","source_record_id*","category*","weight*","occurred_at*","quality_score","verification_status"]}
+{"method":"GET","path":"/v1/ubuntu/leaderboard","signIn":"None","does":"Get the Ubuntu points leaderboard of people.","query":["limit"],"body":null}
+{"method":"GET","path":"/v1/ubuntu/missions","signIn":"None","does":"List community missions (active by default).","query":["active_only","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/ubuntu/my-badges","signIn":"Person or Key","does":"Get the badges awarded to the current user and not revoked.","query":["limit"],"body":null}
+{"method":"GET","path":"/v1/ubuntu/my-contributions","signIn":"Person or Key","does":"Get the current user's contribution history, newest first.","query":["limit"],"body":null}
+{"method":"GET","path":"/v1/ubuntu/my-missions","signIn":"Person or Key","does":"Get the current user's mission progress.","query":["limit"],"body":null}
+{"method":"GET","path":"/v1/ubuntu/my-score","signIn":"Person or Key","does":"Get the current user's Ubuntu score and rank among people.","query":[],"body":null}
+{"method":"GET","path":"/v1/ubuntu/stats","signIn":"None","does":"Get community-wide Ubuntu statistics.","query":[],"body":null}
+{"method":"GET","path":"/v1/verification/developer","signIn":"Person or Key","does":"An organisation's developer qualification.","query":["entity_id*"],"body":null}
+{"method":"POST","path":"/v1/verification/developer/applications","signIn":"Person or Key","does":"An organisation applies for developer access.","query":[],"body":["entity_id*","use_case*","requested_scopes*","domain*","technical_contact*","security_contact*","agreement_version*","evidence_ids"]}
+{"method":"POST","path":"/v1/verification/developer/applications/{application_id}/resubmit","signIn":"Person or Key","does":"Answer a needs-more-info request.","query":[],"body":["use_case","evidence_ids"]}
+{"method":"POST","path":"/v1/verification/developer/applications/{application_id}/withdraw","signIn":"Person or Key","does":"Withdraw an open application.","query":[],"body":null}
+{"method":"POST","path":"/v1/verification/events","signIn":"Person or Key","does":"Report a check an app or the pipeline ran.","query":[],"body":["source_app*","external_id*","subject*","check*","result*","performed_at*","performed_by_person_id","document_class","evidence"]}
+{"method":"POST","path":"/v1/verification/mukoko/cases","signIn":"Person or Key","does":"Ask Mukoko to verify you (an identity document) or a business you run (its registration).","query":[],"body":["case_type*","entity_id","document_class","message","evidence_ids*"]}
+{"method":"POST","path":"/v1/verification/mukoko/cases/{case_id}/resubmit","signIn":"Person or Key","does":"Answer a reviewer's needs-more-info request.","query":[],"body":["message","evidence_ids"]}
+{"method":"POST","path":"/v1/verification/mukoko/cases/{case_id}/withdraw","signIn":"Person or Key","does":"Withdraw your own open case.","query":[],"body":null}
+{"method":"GET","path":"/v1/verification/mukoko/cases/mine","signIn":"Person or Key","does":"The caller's own cases and place claims, newest first.","query":[],"body":null}
+{"method":"POST","path":"/v1/verification/mukoko/review/cases/{case_id}/decide","signIn":"Person or Key","does":"A Mukoko reviewer moves a case along.","query":[],"body":["decision*","reason_code","note","applicant_note","document_class"]}
+{"method":"POST","path":"/v1/verification/mukoko/review/claims/{claim_id}/decide","signIn":"Person or Key","does":"Approve or reject a place or business claim.","query":[],"body":["decision*","note"]}
+{"method":"GET","path":"/v1/verification/mukoko/review/queue","signIn":"Person or Key","does":"The Mukoko review queue, oldest first.","query":["kind","status","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/verification/nyuchi/review/developer","signIn":"Person or Key","does":"The Nyuchi review queue.","query":["status","limit","offset"],"body":null}
+{"method":"POST","path":"/v1/verification/nyuchi/review/developer/{application_id}/decide","signIn":"Person or Key","does":"A Nyuchi reviewer moves an application along.","query":[],"body":["action*","reason_code","note","applicant_note","approved_scopes","approved_monthly_request_limit"]}
+{"method":"GET","path":"/v1/verification/reviewer","signIn":"Person or Key","does":"Which review queues the caller may open.","query":[],"body":null}
+{"method":"GET","path":"/v1/verification/status","signIn":"Person or Key","does":"Where a subject stands in verification, and the next step.","query":["subject","include"],"body":null}
+{"method":"GET","path":"/v1/verification/trust","signIn":"Person or Key","does":"A subject's shared tier and its trust score in each context.","query":["subject","context"],"body":null}
+{"method":"GET","path":"/v1/weather/alerts","signIn":"Optional","does":"List alerts.","query":["active_only","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/weather/forecast","signIn":"Optional","does":"Daily forecast for a place (by `location`, or `lat` and `lon`), from the weather service.","query":["location","lat","lon","days"],"body":null}
+{"method":"GET","path":"/v1/weather/key","signIn":"Person or Key","does":"The calling machine credential, for the weather backend's developer API.","query":[],"body":null}
+{"method":"GET","path":"/v1/weather/observations","signIn":"Optional","does":"List observations.","query":["qc_status","since","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/weather/stations","signIn":"Optional","does":"List stations.","query":["country","province","status","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/weather/stations/{station_id}","signIn":"Optional","does":"Get station.","query":[],"body":null}
+{"method":"GET","path":"/v1/weather/stations/{station_id}/observations","signIn":"Optional","does":"List station observations.","query":["since","limit","offset"],"body":null}
+{"method":"GET","path":"/v1/weather/status","signIn":"None","does":"Weather status.","query":[],"body":null}
+{"method":"GET","path":"/v1/workspaces","signIn":"Person or Key","does":"List my workspaces.","query":[],"body":null}

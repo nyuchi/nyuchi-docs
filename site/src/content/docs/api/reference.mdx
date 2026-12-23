@@ -1,0 +1,603 @@
+---
+title: Every endpoint
+description: The routes of every namespace without a page of its own, made from the API's OpenAPI document.
+---
+
+These are the routes of the namespaces that have no page of their own. For the others, see [Commerce](/api/commerce/), [Pay](/api/pay/), [Logistics](/api/logistics/), [Lingo](/api/lingo/), [News](/api/news/), [Weather](/api/weather/), [Authentication](/api/authentication/) and [API keys](/api/api-keys/).
+
+The tables are made from the [OpenAPI document](https://api.nyuchi.com/openapi.json), which also has each field's type and limits, and each answer's shape.
+
+**Sign-in** says what a request must carry: `Person` is a [platform token](/api/authentication/), `Key` is an [API key](/api/api-keys/) or the machine token made from one, `Optional` answers anyone and may show more to a caller it knows, and `None` ignores credentials. A field in **bold** is required.
+
+## Identity
+
+{/* endpoints /v1/identity */}
+
+| Method   | Path                                           | Sign-in       | What it does                                                                                                             | Takes                                                                                                           |
+| -------- | ---------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/v1/identity/handles/{handle}`                | Person or Key | Whether a handle can be claimed.                                                                                         | Query: `entity_id`, `circle_id`                                                                                 |
+| `GET`    | `/v1/identity/person/{person_id}`              | Person or Key | Get a person by ID (public profile fields only).                                                                         |                                                                                                                 |
+| `GET`    | `/v1/identity/person/{person_id}/verification` | Person or Key | Another person's verification standing — the public projection.                                                          |                                                                                                                 |
+| `GET`    | `/v1/identity/person/me`                       | Person or Key | Get the current user's person record.                                                                                    |                                                                                                                 |
+| `PATCH`  | `/v1/identity/person/me`                       | Person or Key | Update the current user's person record.                                                                                 | Body: `display_name`, `bio`, `username`, `email`, `phone`, `avatar_url`, `cover_image_url`, `locale` and 1 more |
+| `GET`    | `/v1/identity/person/me/context`               | Person or Key | Person + families + organizations for multi-tenancy context switching.                                                   |                                                                                                                 |
+| `DELETE` | `/v1/identity/person/me/deletion`              | Person        | Cancel during the grace period.                                                                                          |                                                                                                                 |
+| `GET`    | `/v1/identity/person/me/deletion`              | Person        | The person's deletion request, if any, and the notice a client shows.                                                    |                                                                                                                 |
+| `PATCH`  | `/v1/identity/person/me/deletion`              | Person        | Contribute anonymised usage, or erase everything, while still scheduled.                                                 | Body: **`choice`**                                                                                              |
+| `POST`   | `/v1/identity/person/me/deletion`              | Person        | Ask for this account to be deleted.                                                                                      | Body: **`confirm`**, **`notice_version`**, `choice`                                                             |
+| `PUT`    | `/v1/identity/person/me/handle`                | Person        | Claim a handle for the signed-in person (a rename retires the old one).                                                  | Body: **`handle`**                                                                                              |
+| `GET`    | `/v1/identity/person/me/verification`          | Person or Key | This person's assurance level, attestations, and what they can do next.                                                  |                                                                                                                 |
+| `POST`   | `/v1/identity/persons/ensure`                  | Person or Key | Find or create the person for a verified AuthKit sign-in.                                                                | Body: **`subject_token`**, **`subject_token_type`**                                                             |
+| `POST`   | `/v1/identity/persons/lookup`                  | Person or Key | Public cards (handle, display name, avatar) for up to 100 people.                                                        | Body: `ids`, `handles`                                                                                          |
+| `DELETE` | `/v1/identity/sessions`                        | Person        | End every other session (`?except=current`) or, without it, all of them including this one (which signs the person out). | Query: `except`                                                                                                 |
+| `GET`    | `/v1/identity/sessions`                        | Person        | Where the caller is signed in, newest first.                                                                             |                                                                                                                 |
+| `DELETE` | `/v1/identity/sessions/{session_id}`           | Person        | End one of the caller's sessions.                                                                                        |                                                                                                                 |
+
+{/* end endpoints */}
+
+## Families
+
+{/* endpoints /v1/family */}
+
+| Method   | Path                                                | Sign-in       | What it does                                   | Takes                                |
+| -------- | --------------------------------------------------- | ------------- | ---------------------------------------------- | ------------------------------------ |
+| `GET`    | `/v1/family/{family_id}`                            | Person or Key | Get family details.                            |                                      |
+| `GET`    | `/v1/family/{family_id}/members`                    | Person or Key | List all members of a family.                  |                                      |
+| `POST`   | `/v1/family/{family_id}/members`                    | Person or Key | Add a member to a family.                      | Body: **`person_id`**, `role`        |
+| `DELETE` | `/v1/family/{family_id}/members/{member_person_id}` | Person or Key | Remove a member from a family.                 |                                      |
+| `PATCH`  | `/v1/family/{family_id}/members/{member_person_id}` | Person or Key | Update a family member's role.                 | Body: **`role`**                     |
+| `POST`   | `/v1/family/create`                                 | Person or Key | Create a new family unit.                      | Body: **`name`**, `address`          |
+| `GET`    | `/v1/family/list`                                   | Person or Key | List all families the current user belongs to. |                                      |
+| `POST`   | `/v1/family/onboard`                                | Person or Key | Console onboarding.                            | Body: **`last_name`**, **`address`** |
+
+{/* end endpoints */}
+
+## Organizations
+
+{/* endpoints /v1/organization */}
+
+| Method   | Path                                                   | Sign-in       | What it does                                                          | Takes                                                                                                  |
+| -------- | ------------------------------------------------------ | ------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `GET`    | `/v1/organization/{org_id}`                            | Person or Key | Get organization details.                                             |                                                                                                        |
+| `PATCH`  | `/v1/organization/{org_id}`                            | Person or Key | Edit an organisation's public profile.                                | Body: `name`, `alternate_name`, `description`, `url`, `email`, `logo_url`, `cover_image_url`, `reason` |
+| `GET`    | `/v1/organization/{org_id}/invites`                    | Person or Key | The entity's open invites.                                            |                                                                                                        |
+| `POST`   | `/v1/organization/{org_id}/invites`                    | Person or Key | Invite an email address with a role no higher than the inviter's.     | Body: **`email`**, `role`, `title`, `reason`                                                           |
+| `DELETE` | `/v1/organization/{org_id}/invites/{invite_id}`        | Person or Key | Revoke an open invite.                                                | Body: `reason`                                                                                         |
+| `GET`    | `/v1/organization/{org_id}/members`                    | Person or Key | List the active members of an organization, community or place owner. |                                                                                                        |
+| `POST`   | `/v1/organization/{org_id}/members`                    | Person or Key | Add a member.                                                         | Body: **`person_id`**, `role`, `permissions`, `reason`                                                 |
+| `DELETE` | `/v1/organization/{org_id}/members/{member_person_id}` | Person or Key | Remove a member.                                                      | Body: `reason`                                                                                         |
+| `PATCH`  | `/v1/organization/{org_id}/members/{member_person_id}` | Person or Key | Change a member's role or permissions.                                | Body: `role`, `permissions`, `reason`                                                                  |
+| `GET`    | `/v1/organization/{org_id}/permissions`                | Person or Key | Get the current user's role + permissions in an organization.         |                                                                                                        |
+| `POST`   | `/v1/organization/create`                              | Person or Key | Register a new organization (business, community group, etc).         | Body: **`name`**, `type`, `entity_type`                                                                |
+| `POST`   | `/v1/organization/invites/accept`                      | Person or Key | Accept an invite.                                                     | Body: `token`, `invite_id`                                                                             |
+| `GET`    | `/v1/organization/invites/mine`                        | Person or Key | Open invites to the signed-in person's verified email.                |                                                                                                        |
+| `GET`    | `/v1/organization/list`                                | Person or Key | List all organizations the current user belongs to.                   |                                                                                                        |
+
+{/* end endpoints */}
+
+## Workspaces
+
+{/* endpoints /v1/workspaces */}
+
+| Method | Path             | Sign-in       | What it does        | Takes |
+| ------ | ---------------- | ------------- | ------------------- | ----- |
+| `GET`  | `/v1/workspaces` | Person or Key | List my workspaces. |       |
+
+{/* end endpoints */}
+
+## Entities
+
+{/* endpoints /v1/entities */}
+
+| Method | Path                                             | Sign-in       | What it does                                                                                                                                            | Takes                                                      |
+| ------ | ------------------------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `GET`  | `/v1/entities/{entity_id}`                       | Optional      | Public trust profile for an organization.                                                                                                               |                                                            |
+| `PUT`  | `/v1/entities/{entity_id}/handle`                | Person or Key | Claim (or change) an entity's Mukoko handle.                                                                                                            | Body: **`handle`**                                         |
+| `GET`  | `/v1/entities/{entity_id}/profile`               | None          | The public profile of an entity, by id, handle (current or former) or slug, for Mukoko Kweli (kweli.mukoko.com/e/\{handle\}) and its ActivityPub actor. | Query: `limit`                                             |
+| `GET`  | `/v1/entities/{entity_id}/profile/{section}`     | None          | One page of one profile section.                                                                                                                        | Query: `cursor`, `limit`                                   |
+| `GET`  | `/v1/entities/{entity_id}/verification`          | Optional      | Verification status for an organization on the 4-tier Mukoko ladder, plus a deep-link into Mukoko Kweli's verification gateway.                         |                                                            |
+| `POST` | `/v1/entities/{entity_id}/verification-requests` | Person or Key | Ask the community to vouch for an entity you manage.                                                                                                    | Body: `method`, `note`                                     |
+| `POST` | `/v1/entities/{entity_id}/vouches`               | Person or Key | Vouch for an entity.                                                                                                                                    | Body: **`vouching_type`**, `public_message`, `years_known` |
+
+{/* end endpoints */}
+
+## Agents
+
+{/* endpoints /v1/agents */}
+
+| Method   | Path                                 | Sign-in | What it does                                                          | Takes                                                                                                                                                      |
+| -------- | ------------------------------------ | ------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/v1/agents`                         | Person  | A workspace's agents.                                                 | Query: **`entity_id`**                                                                                                                                     |
+| `POST`   | `/v1/agents`                         | Person  | Register an agent for a workspace.                                    | Body: **`name`**, **`entity_id`**, **`scope_ceiling`**, `description`, `allowed_app_ids`, `granted_actions`, `max_keys`, `default_key_ttl_days` and 2 more |
+| `DELETE` | `/v1/agents/{agent_id}`              | Person  | Revoke an agent (manager).                                            | Query: `cascade`                                                                                                                                           |
+| `GET`    | `/v1/agents/{agent_id}`              | Person  | Get agent.                                                            |                                                                                                                                                            |
+| `PATCH`  | `/v1/agents/{agent_id}`              | Person  | Change an agent's ceiling, apps, actions, limits or status (manager). | Body: `name`, `description`, `scope_ceiling`, `allowed_app_ids`, `granted_actions`, `max_keys`, `default_key_ttl_days`, `max_key_ttl_days` and 2 more      |
+| `GET`    | `/v1/agents/{agent_id}/keys`         | Person  | The keys an agent minted.                                             |                                                                                                                                                            |
+| `POST`   | `/v1/agents/{agent_id}/rotate`       | Person  | A new client secret for the agent (manager).                          |                                                                                                                                                            |
+| `GET`    | `/v1/agents/me`                      | Agent   | The calling agent's own record and the actions its token holds.       |                                                                                                                                                            |
+| `GET`    | `/v1/agents/me/keys`                 | Agent   | The keys this agent minted (never a secret).                          |                                                                                                                                                            |
+| `POST`   | `/v1/agents/me/keys`                 | Agent   | Mint an EXTERNAL key within the agent's ceiling.                      | Body: **`name`**, **`scopes`**, `app_id`, `expires_in_days`                                                                                                |
+| `DELETE` | `/v1/agents/me/keys/{key_id}`        | Agent   | Revoke a key this agent minted.                                       |                                                                                                                                                            |
+| `POST`   | `/v1/agents/me/keys/{key_id}/rotate` | Agent   | A new secret for a key this agent minted.                             |                                                                                                                                                            |
+
+{/* end endpoints */}
+
+## App keys
+
+{/* endpoints /v1/app-keys */}
+
+| Method   | Path                    | Sign-in | What it does                                                                        | Takes                                   |
+| -------- | ----------------------- | ------- | ----------------------------------------------------------------------------------- | --------------------------------------- |
+| `GET`    | `/v1/app-keys`          | Key     | The keys of the person whose token this carries, for the calling app (masked.       | Query: `personId`, `app`                |
+| `POST`   | `/v1/app-keys`          | Key     | Mint a key for the person whose token this carries.                                 | Body: **`app`**, **`name`**, `personId` |
+| `DELETE` | `/v1/app-keys/{key_id}` | Key     | Revoke one of the keys of the person whose token this carries, for the calling app. | Query: `personId`                       |
+
+{/* end endpoints */}
+
+## Devices
+
+{/* endpoints /v1/devices */}
+
+| Method  | Path                                       | Sign-in | What it does                                                     | Takes                                                                   |
+| ------- | ------------------------------------------ | ------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `GET`   | `/v1/devices`                              | Person  | The household's paired devices, for any member.                  | Query: **`entity_id`**                                                  |
+| `PATCH` | `/v1/devices/{device_id}`                  | Person  | Rename a device or move it to another room.                      | Body: `name`, `room`                                                    |
+| `PUT`   | `/v1/devices/{device_id}/profile`          | Person  | Set what the display shows.                                      | Body: **`display`**                                                     |
+| `POST`  | `/v1/devices/{device_id}/revoke`           | Person  | Unpair a device.                                                 |                                                                         |
+| `POST`  | `/v1/devices/authorization`                | Key     | RFC 8628 §3.1–3.2.                                               | Body: **`client_id`**, **`device_meta`**                                |
+| `GET`   | `/v1/devices/me`                           | Device  | Get me.                                                          |                                                                         |
+| `POST`  | `/v1/devices/me/heartbeat`                 | Device  | Heartbeat.                                                       |                                                                         |
+| `GET`   | `/v1/devices/me/profile`                   | Device  | Get my profile.                                                  |                                                                         |
+| `GET`   | `/v1/devices/pairings/{user_code}`         | Person  | What is asking to be paired.                                     |                                                                         |
+| `POST`  | `/v1/devices/pairings/{user_code}/approve` | Person  | Pair the display with a household the person belongs to.         | Body: **`household_entity_id`**, **`name`**, `room`                     |
+| `POST`  | `/v1/devices/pairings/{user_code}/deny`    | Person  | Decline a code.                                                  |                                                                         |
+| `POST`  | `/v1/devices/token`                        | Key     | RFC 8628 §3.4–3.5 (device_code) and RFC 6749 §6 (refresh_token). | Body: **`grant_type`**, **`client_id`**, `device_code`, `refresh_token` |
+
+{/* end endpoints */}
+
+## Places
+
+{/* endpoints /v1/places */}
+
+| Method  | Path                                        | Sign-in       | What it does                                                                                                                                                                         | Takes                                                                                                                                 |
+| ------- | ------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`   | `/v1/places`                                | Optional      | List places.                                                                                                                                                                         | Query: `q`, `search`, `place_type`, `schema_type`, `city`, `country_id`, `province_id`, `category` and 4 more                         |
+| `POST`  | `/v1/places`                                | Person or Key | Contribute a new place.                                                                                                                                                              | Body: **`name`**, `schema_type`, `description`, `latitude`, `longitude`, `elevation`, `address_country`, `address_region` and 49 more |
+| `GET`   | `/v1/places/{place_id}`                     | Optional      | Get a single place by id or slug.                                                                                                                                                    |                                                                                                                                       |
+| `PATCH` | `/v1/places/{place_id}`                     | Person or Key | Update a place.                                                                                                                                                                      | Body: `name`, `schema_type`, `description`, `latitude`, `longitude`, `elevation`, `address_country`, `address_region` and 51 more     |
+| `POST`  | `/v1/places/{place_id}/approve`             | Person or Key | Approve a place contribution.                                                                                                                                                        |                                                                                                                                       |
+| `POST`  | `/v1/places/{place_id}/blasts`              | Person or Key | Queue a message to a place's audience.                                                                                                                                               | Body: **`subject`**, **`body`**, `audience`, `scheduled_at`                                                                           |
+| `POST`  | `/v1/places/{place_id}/claim`               | Person or Key | Claim to represent a place.                                                                                                                                                          | Body: `on_behalf_of_entity_id`, `message`, `evidence_urls`, `evidence_ids`                                                            |
+| `GET`   | `/v1/places/{place_id}/contributions`       | Person or Key | Get edit suggestions for a place.                                                                                                                                                    | Query: `status`                                                                                                                       |
+| `POST`  | `/v1/places/{place_id}/contributions`       | Person or Key | Suggest an edit to an existing place (like Google Maps edits).                                                                                                                       | Body: **`field`**, **`suggested_value`**, `source`, `notes`                                                                           |
+| `GET`   | `/v1/places/{place_id}/profile`             | None          | The public profile of an active place, by id or slug, for Mukoko Kweli (kweli.mukoko.com/p/\{slug\}).                                                                                | Query: `limit`                                                                                                                        |
+| `GET`   | `/v1/places/{place_id}/profile/{section}`   | None          | One page of one place profile section.                                                                                                                                               | Query: `cursor`, `limit`                                                                                                              |
+| `POST`  | `/v1/places/{place_id}/reject`              | Person or Key | Reject a place contribution.                                                                                                                                                         |                                                                                                                                       |
+| `GET`   | `/v1/places/{place_id}/reviews`             | Optional      | Get reviews for a place.                                                                                                                                                             | Query: `limit`, `offset`                                                                                                              |
+| `POST`  | `/v1/places/{place_id}/reviews`             | Person or Key | Submit a review for a place.                                                                                                                                                         | Body: **`rating`**, `title`, `content`, `visit_date`, `traveler_type`, `media_urls`                                                   |
+| `GET`   | `/v1/places/{place_id}/verification`        | Optional      | Verification status for a place on the 4-tier Mukoko ladder (1 community, 2 otp, 3 government, 4 licensed; 0 unverified), plus a deep-link into Mukoko Kweli's verification gateway. |                                                                                                                                       |
+| `GET`   | `/v1/places/address-formats`                | None          | Every country with an address format, by ISO 3166-1 alpha-2 code.                                                                                                                    |                                                                                                                                       |
+| `GET`   | `/v1/places/address-formats/{country_code}` | None          | One country's AddressFormat.                                                                                                                                                         |                                                                                                                                       |
+| `POST`  | `/v1/places/addresses/validate`             | None          | Check a Schema.org PostalAddress against its country's format.                                                                                                                       |                                                                                                                                       |
+| `GET`   | `/v1/places/categories`                     | Optional      | List place categories, ordered by sortOrder.                                                                                                                                         | Query: `limit`, `offset`                                                                                                              |
+| `GET`   | `/v1/places/claims/mine`                    | Person or Key | The caller's own representative claims, newest first, with `total`.                                                                                                                  | Query: `status`, `limit`, `offset`                                                                                                    |
+| `GET`   | `/v1/places/featured`                       | Optional      | Get featured/popular places (highest community trust).                                                                                                                               | Query: `country_id`, `limit`                                                                                                          |
+| `GET`   | `/v1/places/meta/countries`                 | None          | Get country ids that have active places listed.                                                                                                                                      |                                                                                                                                       |
+| `GET`   | `/v1/places/meta/types`                     | None          | Get available place types and their labels.                                                                                                                                          |                                                                                                                                       |
+| `GET`   | `/v1/places/nearby`                         | Optional      | Get places near coordinates, nearest first ($near on the geo Point).                                                                                                                 | Query: **`lat`**, **`lng`**, `radius_km`, `place_type`, `schema_type`, `limit`                                                        |
+| `GET`   | `/v1/places/regions`                        | Optional      | A country and its provinces, from the administrative geography (`places.placesGeo`).                                                                                                 | Query: **`country`**                                                                                                                  |
+| `POST`  | `/v1/places/resolve`                        | Key           | Decide, behind the scenes, whether a candidate from a search is a new place or one already stored, and write it.                                                                     | Body: **`source`**, **`sourceId`**, **`name`**, **`lat`**, **`lon`**, **`country`**, `hierarchy`, `fetchedAt` and 1 more              |
+
+{/* end endpoints */}
+
+## Directory
+
+{/* endpoints /v1/directory */}
+
+| Method   | Path                                 | Sign-in       | What it does                          | Takes                                                                                                                     |
+| -------- | ------------------------------------ | ------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/v1/directory`                      | Optional      | List business entities.               | Query: `entity_type`, `verification_status`, `businesstype`, `country`, `place_id`, `q`, `search`, `limit` and 1 more     |
+| `POST`   | `/v1/directory`                      | Person or Key | Create a new business listing entity. | Body: **`name`**, **`place_id`**, `alternatename`, `description`, `businesstype`, `image`, `logo`, `telephone` and 6 more |
+| `DELETE` | `/v1/directory/{listing_id}`         | Person or Key | Delete a listing.                     |                                                                                                                           |
+| `GET`    | `/v1/directory/{listing_id}`         | Optional      | Get a single listing by id or slug.   |                                                                                                                           |
+| `PATCH`  | `/v1/directory/{listing_id}`         | Person or Key | Update a listing.                     | Body: `name`, `alternatename`, `description`, `place_id`, `businesstype`, `image`, `logo`, `telephone` and 7 more         |
+| `POST`   | `/v1/directory/{listing_id}/approve` | Person or Key | Approve (verify) a listing.           | Body: `reviewer_notes`                                                                                                    |
+| `POST`   | `/v1/directory/{listing_id}/reject`  | Person or Key | Reject a listing.                     | Body: `reviewer_notes`                                                                                                    |
+
+{/* end endpoints */}
+
+## Travel
+
+{/* endpoints /v1/travel */}
+
+| Method   | Path                                                             | Sign-in       | What it does                                                                                                                          | Takes                                                                                                                                           |
+| -------- | ---------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/v1/travel/businesses`                                          | Optional      | List travel establishments.                                                                                                           | Query: `limit`, `offset`, `type`, `place_id`, `search`, `verification_status`, `country`                                                        |
+| `POST`   | `/v1/travel/businesses`                                          | Person or Key | Create a new travel establishment listing.                                                                                            | Body: **`name`**, **`businesstype`**, **`place_id`**, `description`, `telephone`, `email`, `url`, `image` and 6 more                            |
+| `GET`    | `/v1/travel/businesses/{business_id}`                            | Optional      | Get a single travel establishment.                                                                                                    |                                                                                                                                                 |
+| `PATCH`  | `/v1/travel/businesses/{business_id}`                            | Person or Key | Update a travel establishment.                                                                                                        | Body: `name`, `businesstype`, `place_id`, `description`, `telephone`, `email`, `url`, `image` and 6 more                                        |
+| `GET`    | `/v1/travel/content`                                             | Person or Key | Cached WordPress items of one type, by slug, ids or a literal search over title and excerpt.                                          | Query: **`wp_type`**, `slug`, `wp_ids`, `search`, `limit`                                                                                       |
+| `GET`    | `/v1/travel/content/{wp_type}/{wp_id}`                           | Person or Key | Get content.                                                                                                                          |                                                                                                                                                 |
+| `PUT`    | `/v1/travel/content/{wp_type}/{wp_id}`                           | Person or Key | Put content.                                                                                                                          | Body: `slug`, `title`, `excerpt`, `content_html`, `data`, `featured_image`, `featured_image_wp`, `destination_id` and 1 more                    |
+| `POST`   | `/v1/travel/content/batch`                                       | Person or Key | Put content batch.                                                                                                                    | Body: **`items`**                                                                                                                               |
+| `GET`    | `/v1/travel/engagement/mine`                                     | Person or Key | My engagement.                                                                                                                        | Query: **`since`**                                                                                                                              |
+| `GET`    | `/v1/travel/engagement/owners`                                   | Person or Key | Owners whose itineraries saw any activity since `since`.                                                                              | Query: **`since`**                                                                                                                              |
+| `GET`    | `/v1/travel/engagement/owners/{person_id}`                       | Person or Key | Owner engagement.                                                                                                                     | Query: **`since`**                                                                                                                              |
+| `GET`    | `/v1/travel/itineraries`                                         | Optional      | The public itinerary feed (Zimbabwe Travel Info, Discover).                                                                           | Query: `country`, `published`, `sort`, `limit`, `offset`, `owner_id`                                                                            |
+| `POST`   | `/v1/travel/itineraries`                                         | Person or Key | Create an itinerary.                                                                                                                  | Body: **`title`**, **`num_days`**, `description`, `start_date`, `cover_image`, `is_public`, `source`, `generation_prompt` and 6 more            |
+| `DELETE` | `/v1/travel/itineraries/{itinerary_id}`                          | Person or Key | Delete an itinerary with its activities and engagement.                                                                               |                                                                                                                                                 |
+| `GET`    | `/v1/travel/itineraries/{itinerary_id}`                          | Optional      | The whole itinerary for its owner, staff (audited) and the service key; the public view of a published one for anyone else; else 404. |                                                                                                                                                 |
+| `PATCH`  | `/v1/travel/itineraries/{itinerary_id}`                          | Person or Key | Update itinerary.                                                                                                                     | Body: `title`, `description`, `num_days`, `start_date`, `cover_image`, `is_public`, `generation_status`, `generation_error` and 8 more          |
+| `GET`    | `/v1/travel/itineraries/{itinerary_id}/activities`               | Optional      | List activities.                                                                                                                      | Query: `day_id`                                                                                                                                 |
+| `POST`   | `/v1/travel/itineraries/{itinerary_id}/activities`               | Person or Key | Add activity.                                                                                                                         | Body: **`day_id`**, **`slot`**, **`title`**, `description`, `duration_minutes`, `destination_id`, `wp_content_type`, `wp_content_id` and 1 more |
+| `DELETE` | `/v1/travel/itineraries/{itinerary_id}/activities/{activity_id}` | Person or Key | Delete activity.                                                                                                                      |                                                                                                                                                 |
+| `PATCH`  | `/v1/travel/itineraries/{itinerary_id}/activities/{activity_id}` | Person or Key | Update activity.                                                                                                                      | Body: `slot`, `sort_order`, `title`, `description`, `duration_minutes`, `destination_id`, `wp_content_data`                                     |
+| `POST`   | `/v1/travel/itineraries/{itinerary_id}/clear`                    | Person or Key | Wipe the generated content before a rebuild.                                                                                          |                                                                                                                                                 |
+| `POST`   | `/v1/travel/itineraries/{itinerary_id}/days`                     | Person or Key | Append the next day and bump `num_days`.                                                                                              | Body: `title`, `notes`                                                                                                                          |
+| `PUT`    | `/v1/travel/itineraries/{itinerary_id}/days`                     | Person or Key | Upsert days by `day_number`; existing day ids, lodges and transfers are kept.                                                         | Body: **`days`**                                                                                                                                |
+| `PATCH`  | `/v1/travel/itineraries/{itinerary_id}/days/{day_id}`            | Person or Key | A day's title, notes, date, narrative, callouts, lodge or transfer (null clears; callouts clear to []).                               | Body: `title`, `notes`, `date`, `narrative`, `callouts`, `lodge`, `transfer`                                                                    |
+| `GET`    | `/v1/travel/itineraries/{itinerary_id}/engagement`               | Person or Key | Views and reactions on one itinerary.                                                                                                 |                                                                                                                                                 |
+| `PATCH`  | `/v1/travel/itineraries/{itinerary_id}/generation`               | Person or Key | Generation state.                                                                                                                     | Body: `generation_status`, `generation_error`, `description`, `reset_progress`, `progress`, `dossier`                                           |
+| `GET`    | `/v1/travel/itineraries/{itinerary_id}/public`                   | None          | The public view of a published itinerary, whoever asks.                                                                               |                                                                                                                                                 |
+| `POST`   | `/v1/travel/itineraries/{itinerary_id}/publish`                  | Person or Key | Make an itinerary public.                                                                                                             |                                                                                                                                                 |
+| `GET`    | `/v1/travel/itineraries/{itinerary_id}/reactions`                | Optional      | List reactions.                                                                                                                       | Query: `share_token`                                                                                                                            |
+| `POST`   | `/v1/travel/itineraries/{itinerary_id}/reactions`                | Optional      | Toggle one reaction.                                                                                                                  | Body: **`emoji`**, `share_token`, `viewer_key`                                                                                                  |
+| `POST`   | `/v1/travel/itineraries/{itinerary_id}/share`                    | Person or Key | Issue a new share token, which ends every link made with the old one.                                                                 |                                                                                                                                                 |
+| `POST`   | `/v1/travel/itineraries/{itinerary_id}/unpublish`                | Person or Key | Unpublish itinerary.                                                                                                                  |                                                                                                                                                 |
+| `POST`   | `/v1/travel/itineraries/{itinerary_id}/views`                    | Optional      | Count a view (once per viewer per day).                                                                                               | Body: `share_token`, `viewer_key`                                                                                                               |
+| `GET`    | `/v1/travel/itineraries/mine`                                    | Person or Key | The caller's own itineraries, newest first (person credentials only).                                                                 | Query: `limit`, `offset`                                                                                                                        |
+| `GET`    | `/v1/travel/itineraries/review`                                  | Person or Key | The staff verification queue (console:review, audited; or the service key).                                                           | Query: `status`, `stuck_before`, `limit`, `offset`                                                                                              |
+| `GET`    | `/v1/travel/itineraries/shared/{share_token}`                    | None          | An itinerary by its share link.                                                                                                       |                                                                                                                                                 |
+| `GET`    | `/v1/travel/meta/categories`                                     | None          | Get available travel business categories.                                                                                             |                                                                                                                                                 |
+| `GET`    | `/v1/travel/notifications`                                       | Person or Key | List notifications.                                                                                                                   | Query: `limit`, `unread_only`                                                                                                                   |
+| `POST`   | `/v1/travel/notifications`                                       | Person or Key | Add a notification to a person's inbox.                                                                                               | Body: **`kind`**, **`title`**, `recipient_person_id`, `recipient_workos_user_id`, `body`, `url`, `itinerary_id`, `dedupe_key`                   |
+| `POST`   | `/v1/travel/notifications/{notification_id}/emailed`             | Person or Key | Mark emailed.                                                                                                                         |                                                                                                                                                 |
+| `POST`   | `/v1/travel/notifications/read`                                  | Person or Key | Mark some (`ids`) or all (`all.                                                                                                       | Body: `ids`, `all`                                                                                                                              |
+| `GET`    | `/v1/travel/profile/me`                                          | Person or Key | The caller's traveller profile, created blank on first read.                                                                          |                                                                                                                                                 |
+| `PATCH`  | `/v1/travel/profile/me`                                          | Person or Key | Bio, interests, language, theme; `notifications` merges switch by switch.                                                             | Body: `bio`, `interests`, `language`, `theme`, `notifications`                                                                                  |
+| `GET`    | `/v1/travel/profiles/{person_id}`                                | Person or Key | One person's traveller profile.                                                                                                       |                                                                                                                                                 |
+| `POST`   | `/v1/travel/profiles/{person_id}/reminded`                       | Person or Key | Mark reminded.                                                                                                                        |                                                                                                                                                 |
+| `POST`   | `/v1/travel/profiles/lookup`                                     | Person or Key | Profiles (and the person's contact, when `channel` is allowed) for a set of people.                                                   | Body: **`person_ids`**, `channel`                                                                                                               |
+| `GET`    | `/v1/travel/profiles/reminders`                                  | Person or Key | Incomplete profiles, not reminded since `reminded_before`, of people who allow reminders and can be mailed.                           | Query: **`reminded_before`**, `limit`                                                                                                           |
+
+{/* end endpoints */}
+
+## Events
+
+{/* endpoints /v1/events */}
+
+| Method   | Path                                         | Sign-in       | What it does                                                                                                             | Takes                                                                                                                               |
+| -------- | -------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/v1/events`                                 | Optional      | List events with filters (v3.1 camelCase fields).                                                                        | Query: `eventtype`, `target_city`, `target_country`, `category`, `place_id`, `organizer_id`, `from_date`, `active_only` and 2 more  |
+| `POST`   | `/v1/events`                                 | Person or Key | Create a new event.                                                                                                      | Body: **`name`**, **`startdate`**, **`location`**, `enddate`, `eventtype`, `description`, `place_id`, `virtuallocation` and 17 more |
+| `GET`    | `/v1/events/{event_id}`                      | Optional      | Get event details, including the current 'going' RSVP count.                                                             |                                                                                                                                     |
+| `PATCH`  | `/v1/events/{event_id}`                      | Person or Key | Update an event.                                                                                                         | Body: `name`, `startdate`, `enddate`, `description`, `location`, `eventstatus`, `image`, `category` and 4 more                      |
+| `GET`    | `/v1/events/{event_id}/announcements`        | Person        | The event's announcements, newest first, for its hosts and attendees.                                                    | Query: `limit`, `offset`                                                                                                            |
+| `POST`   | `/v1/events/{event_id}/announcements`        | Person        | Post a system announcement to the event's attendees.                                                                     | Body: **`content`**                                                                                                                 |
+| `POST`   | `/v1/events/{event_id}/cancel`               | Person or Key | Cancel an event.                                                                                                         | Body: `reason`                                                                                                                      |
+| `POST`   | `/v1/events/{event_id}/checkin`              | Person or Key | Check in to an event — idempotent upsert on the event and the person (`personId`, or Mukoko Events' `attendeePersonId`). |                                                                                                                                     |
+| `POST`   | `/v1/events/{event_id}/conversation`         | Person        | The event's live group chat in Campfire.                                                                                 |                                                                                                                                     |
+| `GET`    | `/v1/events/{event_id}/polls`                | Optional      | List polls for an event.                                                                                                 | Query: `limit`, `offset`                                                                                                            |
+| `POST`   | `/v1/events/{event_id}/polls`                | Person or Key | Create a poll for an event (organizer only).                                                                             | Body: **`question`**, **`options`**, `closes_at`                                                                                    |
+| `POST`   | `/v1/events/{event_id}/polls/{poll_id}/vote` | Person or Key | Vote on a poll — one vote per person, embedded in the poll document.                                                     | Body: **`option_index`**                                                                                                            |
+| `GET`    | `/v1/events/{event_id}/programme`            | None          | Get event programme/schedule, ordered by position.                                                                       | Query: `limit`, `offset`                                                                                                            |
+| `POST`   | `/v1/events/{event_id}/programme`            | Person or Key | Add a programme item (organizer only).                                                                                   | Body: **`name`**, `description`, `startdate`, `enddate`, `performer`, `position`                                                    |
+| `POST`   | `/v1/events/{event_id}/rsvp`                 | Person or Key | RSVP to an event.                                                                                                        | Body: `rsvpresponse`                                                                                                                |
+| `GET`    | `/v1/events/{event_id}/rsvps`                | Person or Key | List RSVPs for an event.                                                                                                 | Query: `limit`, `offset`                                                                                                            |
+| `DELETE` | `/v1/events/{event_id}/save`                 | Person or Key | Unsave event.                                                                                                            |                                                                                                                                     |
+| `POST`   | `/v1/events/{event_id}/save`                 | Person or Key | Save event.                                                                                                              |                                                                                                                                     |
+| `GET`    | `/v1/events/{event_id}/tickets`              | None          | Get ticket tiers.                                                                                                        |                                                                                                                                     |
+| `POST`   | `/v1/events/{event_id}/tickets/purchase`     | Person or Key | Purchase ticket.                                                                                                         | Body: **`ticket_tier_id`**, `quantity`                                                                                              |
+
+{/* end endpoints */}
+
+## Calendars
+
+{/* endpoints /v1/calendars */}
+
+| Method | Path                                       | Sign-in | What it does                                  | Takes |
+| ------ | ------------------------------------------ | ------- | --------------------------------------------- | ----- |
+| `POST` | `/v1/calendars/{calendar_id}/conversation` | Person  | The calendar's paired group chat in Campfire. |       |
+
+{/* end endpoints */}
+
+## Circles
+
+{/* endpoints /v1/circles */}
+
+| Method   | Path                                                            | Sign-in       | What it does                                                                                               | Takes                                                                                                                                      |
+| -------- | --------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET`    | `/v1/circles`                                                   | Optional      | Discoverable circles (public, private, broadcast), most members first.                                     | Query: `circle_type`, `interest_category_id`, `mine`, `limit`, `offset`                                                                    |
+| `POST`   | `/v1/circles`                                                   | Person or Key | Create a circle.                                                                                           | Body: **`name`**, **`slug`**, `description`, `circle_type`, `post_approval`, `in_language`, `interest_category_ids`, `place_id` and 5 more |
+| `GET`    | `/v1/circles/{circle_id}`                                       | Optional      | A circle, with the caller's membership (`viewerMembership`).                                               |                                                                                                                                            |
+| `PATCH`  | `/v1/circles/{circle_id}`                                       | Person or Key | Edit a circle (owner or admin, or a founder or admin of the organisation that owns it).                    | Body: `name`, `description`, `rules`, `tags`, `circle_type`, `post_approval`, `in_language`, `interest_category_ids`                       |
+| `POST`   | `/v1/circles/{circle_id}/archive`                               | Person or Key | The owner deletes their circle.                                                                            | Body: `reason`                                                                                                                             |
+| `GET`    | `/v1/circles/{circle_id}/calendars`                             | Optional      | Calendars that belong to the circle.                                                                       |                                                                                                                                            |
+| `POST`   | `/v1/circles/{circle_id}/conversation`                          | Person or Key | The circle's paired group chat in Campfire.                                                                |                                                                                                                                            |
+| `GET`    | `/v1/circles/{circle_id}/events`                                | Optional      | The circle's events (`events.events.circleId`), soonest first; upcoming and ongoing unless `include_past`. | Query: `include_past`, `limit`, `offset`                                                                                                   |
+| `PUT`    | `/v1/circles/{circle_id}/handle`                                | Person or Key | Claim (or change) a circle's Mukoko handle.                                                                | Body: **`handle`**                                                                                                                         |
+| `GET`    | `/v1/circles/{circle_id}/history`                               | Person or Key | Membership history, newest first (circle staff).                                                           | Query: `limit`, `offset`                                                                                                                   |
+| `POST`   | `/v1/circles/{circle_id}/invites`                               | Person or Key | Invite a person (circle staff).                                                                            | Body: **`person_id`**                                                                                                                      |
+| `POST`   | `/v1/circles/{circle_id}/invites/accept`                        | Person or Key | Accept invite.                                                                                             |                                                                                                                                            |
+| `POST`   | `/v1/circles/{circle_id}/invites/decline`                       | Person or Key | Decline invite.                                                                                            |                                                                                                                                            |
+| `POST`   | `/v1/circles/{circle_id}/join`                                  | Person or Key | Join.                                                                                                      |                                                                                                                                            |
+| `POST`   | `/v1/circles/{circle_id}/leave`                                 | Person or Key | Leave a circle, withdraw a join request, or turn down an invitation.                                       |                                                                                                                                            |
+| `GET`    | `/v1/circles/{circle_id}/members`                               | Optional      | Active members, longest-standing first.                                                                    | Query: `limit`, `offset`                                                                                                                   |
+| `POST`   | `/v1/circles/{circle_id}/members/{person_id}/ban`               | Person or Key | Ban a person (circle staff, on someone ranked below them).                                                 | Body: `reason`                                                                                                                             |
+| `POST`   | `/v1/circles/{circle_id}/members/{person_id}/remove`            | Person or Key | Remove member.                                                                                             | Body: `reason`                                                                                                                             |
+| `PUT`    | `/v1/circles/{circle_id}/members/{person_id}/role`              | Person or Key | Owner.                                                                                                     | Body: **`role`**                                                                                                                           |
+| `POST`   | `/v1/circles/{circle_id}/members/{person_id}/unban`             | Person or Key | Unban member.                                                                                              |                                                                                                                                            |
+| `GET`    | `/v1/circles/{circle_id}/moderation`                            | Person or Key | Posts awaiting a decision.                                                                                 | Query: `limit`, `offset`                                                                                                                   |
+| `GET`    | `/v1/circles/{circle_id}/posts`                                 | Optional      | The circle's stream.                                                                                       | Query: `limit`, `offset`                                                                                                                   |
+| `POST`   | `/v1/circles/{circle_id}/posts`                                 | Person or Key | Post to a circle (members; staff only in a broadcast circle).                                              | Body: `post_type`, `headline`, `article_body`, `tags`, `visibility`, `in_language`, `linked_entity_id`, `linked_reference_type`            |
+| `DELETE` | `/v1/circles/{circle_id}/posts/{post_id}`                       | Person or Key | The author or circle staff take a post down (it becomes `removed`).                                        |                                                                                                                                            |
+| `GET`    | `/v1/circles/{circle_id}/posts/{post_id}`                       | Optional      | Get post.                                                                                                  |                                                                                                                                            |
+| `PATCH`  | `/v1/circles/{circle_id}/posts/{post_id}`                       | Person or Key | The author edits their post.                                                                               | Body: `headline`, `article_body`, `tags`                                                                                                   |
+| `GET`    | `/v1/circles/{circle_id}/posts/{post_id}/comments`              | Optional      | Published comments on a post the caller can read, oldest first.                                            | Query: `limit`, `offset`                                                                                                                   |
+| `POST`   | `/v1/circles/{circle_id}/posts/{post_id}/comments`              | Person or Key | Comment on a published post (members).                                                                     | Body: **`text`**, `parent_comment_id`                                                                                                      |
+| `DELETE` | `/v1/circles/{circle_id}/posts/{post_id}/comments/{comment_id}` | Person or Key | The commenter or circle staff remove a comment.                                                            | Body: `reason`                                                                                                                             |
+| `POST`   | `/v1/circles/{circle_id}/posts/{post_id}/moderate`              | Person or Key | Approve, reject, remove or restore a post, with a reason (staff).                                          | Body: **`action`**, `reason`                                                                                                               |
+| `POST`   | `/v1/circles/{circle_id}/posts/{post_id}/pin`                   | Person or Key | Pin post.                                                                                                  |                                                                                                                                            |
+| `DELETE` | `/v1/circles/{circle_id}/posts/{post_id}/reaction`              | Person or Key | Unreact.                                                                                                   |                                                                                                                                            |
+| `PUT`    | `/v1/circles/{circle_id}/posts/{post_id}/reaction`              | Person or Key | Set the caller's reaction (one per person per post; a new key replaces the old).                           | Body: `key`                                                                                                                                |
+| `POST`   | `/v1/circles/{circle_id}/posts/{post_id}/report`                | Person or Key | A member reports a published post; it goes to the moderation queue.                                        |                                                                                                                                            |
+| `POST`   | `/v1/circles/{circle_id}/posts/{post_id}/unpin`                 | Person or Key | Unpin post.                                                                                                |                                                                                                                                            |
+| `GET`    | `/v1/circles/{circle_id}/requests`                              | Person or Key | Pending join requests, oldest first (circle staff).                                                        | Query: `limit`, `offset`                                                                                                                   |
+| `POST`   | `/v1/circles/{circle_id}/requests/{person_id}/approve`          | Person or Key | Approve request.                                                                                           |                                                                                                                                            |
+| `POST`   | `/v1/circles/{circle_id}/requests/{person_id}/reject`           | Person or Key | Reject request.                                                                                            | Body: `reason`                                                                                                                             |
+| `POST`   | `/v1/circles/{circle_id}/transfer-ownership`                    | Person or Key | The owner hands the circle to an active member and becomes an admin.                                       | Body: **`person_id`**                                                                                                                      |
+| `GET`    | `/v1/circles/discover`                                          | None          | Public and broadcast circles, most members first, for circles.mukoko.com.                                  | Query: `q`, `category`, `featured`, `limit`, `cursor`                                                                                      |
+| `GET`    | `/v1/circles/discover/{key}`                                    | None          | One public or broadcast circle by slug or handle (current or retired), public fields only.                 |                                                                                                                                            |
+| `GET`    | `/v1/circles/discover/{key}/posts`                              | None          | A public circle's approved posts with `visibility.                                                         | Query: `limit`, `cursor`                                                                                                                   |
+| `GET`    | `/v1/circles/discover/{key}/posts/{post_id}`                    | None          | One public post of a public circle (by slug or handle), or 404.                                            |                                                                                                                                            |
+| `GET`    | `/v1/circles/discover/categories`                               | None          | The interest categories that have at least one discoverable circle, with the count, most circles first.    |                                                                                                                                            |
+| `GET`    | `/v1/circles/featured`                                          | None          | The most active discoverable circles (members, then posts).                                                | Query: `limit`                                                                                                                             |
+| `GET`    | `/v1/circles/feed`                                              | Person or Key | The caller's home feed.                                                                                    | Query: `before`, `limit`                                                                                                                   |
+| `GET`    | `/v1/circles/invitations`                                       | Person or Key | Circles the caller has been invited to, with each circle's name.                                           |                                                                                                                                            |
+
+{/* end endpoints */}
+
+## Campfire
+
+{/* endpoints /v1/campfire */}
+
+| Method | Path                                                     | Sign-in       | What it does                                                               | Takes                                                                                             |
+| ------ | -------------------------------------------------------- | ------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `GET`  | `/v1/campfire/conversations`                             | Person or Key | List conversations the caller participates in, most recently active first. | Query: `limit`, `offset`                                                                          |
+| `POST` | `/v1/campfire/conversations`                             | Person or Key | Create a conversation and seat its participants (creator included).        | Body: **`participant_person_ids`**, `conversation_type`, `name`, `topic`, `circle_id`, `event_id` |
+| `GET`  | `/v1/campfire/conversations/{conversation_id}`           | Person or Key | Get conversation.                                                          |                                                                                                   |
+| `GET`  | `/v1/campfire/conversations/{conversation_id}/messages`  | Person or Key | List messages.                                                             | Query: `limit`, `offset`                                                                          |
+| `POST` | `/v1/campfire/conversations/{conversation_id}/messages`  | Person or Key | Send a message.                                                            | Body: **`content`**, `message_type`, `reply_to_message_id`                                        |
+| `POST` | `/v1/campfire/conversations/{conversation_id}/reactions` | Person or Key | Add reaction.                                                              | Body: **`message_id`**, **`key`**                                                                 |
+| `POST` | `/v1/campfire/conversations/{conversation_id}/read`      | Person or Key | Mark a conversation read up to a given message — idempotent upsert.        | Query: **`message_id`**                                                                           |
+
+{/* end endpoints */}
+
+## Verification
+
+{/* endpoints /v1/verification */}
+
+| Method | Path                                                                | Sign-in       | What it does                                                                              | Takes                                                                                                                                                                 |
+| ------ | ------------------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`  | `/v1/verification/developer`                                        | Person or Key | An organisation's developer qualification.                                                | Query: **`entity_id`**                                                                                                                                                |
+| `POST` | `/v1/verification/developer/applications`                           | Person or Key | An organisation applies for developer access.                                             | Body: **`entity_id`**, **`use_case`**, **`requested_scopes`**, **`domain`**, **`technical_contact`**, **`security_contact`**, **`agreement_version`**, `evidence_ids` |
+| `POST` | `/v1/verification/developer/applications/{application_id}/resubmit` | Person or Key | Answer a needs-more-info request.                                                         | Body: `use_case`, `evidence_ids`                                                                                                                                      |
+| `POST` | `/v1/verification/developer/applications/{application_id}/withdraw` | Person or Key | Withdraw an open application.                                                             |                                                                                                                                                                       |
+| `POST` | `/v1/verification/events`                                           | Person or Key | Report a check an app or the pipeline ran.                                                | Body: **`source_app`**, **`external_id`**, **`subject`**, **`check`**, **`result`**, **`performed_at`**, `performed_by_person_id`, `document_class` and 1 more        |
+| `POST` | `/v1/verification/mukoko/cases`                                     | Person or Key | Ask Mukoko to verify you (an identity document) or a business you run (its registration). | Body: **`case_type`**, **`evidence_ids`**, `entity_id`, `document_class`, `message`                                                                                   |
+| `POST` | `/v1/verification/mukoko/cases/{case_id}/resubmit`                  | Person or Key | Answer a reviewer's needs-more-info request.                                              | Body: `message`, `evidence_ids`                                                                                                                                       |
+| `POST` | `/v1/verification/mukoko/cases/{case_id}/withdraw`                  | Person or Key | Withdraw your own open case.                                                              |                                                                                                                                                                       |
+| `GET`  | `/v1/verification/mukoko/cases/mine`                                | Person or Key | The caller's own cases and place claims, newest first.                                    |                                                                                                                                                                       |
+| `POST` | `/v1/verification/mukoko/review/cases/{case_id}/decide`             | Person or Key | A Mukoko reviewer moves a case along.                                                     | Body: **`decision`**, `reason_code`, `note`, `applicant_note`, `document_class`                                                                                       |
+| `POST` | `/v1/verification/mukoko/review/claims/{claim_id}/decide`           | Person or Key | Approve or reject a place or business claim.                                              | Body: **`decision`**, `note`                                                                                                                                          |
+| `GET`  | `/v1/verification/mukoko/review/queue`                              | Person or Key | The Mukoko review queue, oldest first.                                                    | Query: `kind`, `status`, `limit`, `offset`                                                                                                                            |
+| `GET`  | `/v1/verification/nyuchi/review/developer`                          | Person or Key | The Nyuchi review queue.                                                                  | Query: `status`, `limit`, `offset`                                                                                                                                    |
+| `POST` | `/v1/verification/nyuchi/review/developer/{application_id}/decide`  | Person or Key | A Nyuchi reviewer moves an application along.                                             | Body: **`action`**, `reason_code`, `note`, `applicant_note`, `approved_scopes`, `approved_monthly_request_limit`                                                      |
+| `GET`  | `/v1/verification/reviewer`                                         | Person or Key | Which review queues the caller may open.                                                  |                                                                                                                                                                       |
+| `GET`  | `/v1/verification/status`                                           | Person or Key | Where a subject stands in verification, and the next step.                                | Query: `subject`, `include`                                                                                                                                           |
+| `GET`  | `/v1/verification/trust`                                            | Person or Key | A subject's shared tier and its trust score in each context.                              | Query: `subject`, `context`                                                                                                                                           |
+
+{/* end endpoints */}
+
+## Applications
+
+{/* endpoints /v1/applications */}
+
+| Method  | Path                                           | Sign-in       | What it does                           | Takes                                                                                                                                              |
+| ------- | ---------------------------------------------- | ------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`   | `/v1/applications/businesses`                  | Person or Key | List business applications.            | Query: `status`, `category`, `limit`, `offset`                                                                                                     |
+| `POST`  | `/v1/applications/businesses`                  | Optional      | Submit a business partner application. | Body: **`business_name`**, **`contact_person`**, **`email`**, **`phone`**, **`category`**, **`location`**, **`description`**, `website` and 4 more |
+| `GET`   | `/v1/applications/businesses/{application_id}` | Person or Key | Get a single business application.     |                                                                                                                                                    |
+| `PATCH` | `/v1/applications/businesses/{application_id}` | Person or Key | Update business application status.    | Body: `status`, `reviewer_notes`, `list_in_directory`                                                                                              |
+| `GET`   | `/v1/applications/experts`                     | Person or Key | List expert applications.              | Query: `status`, `category`, `limit`, `offset`                                                                                                     |
+| `POST`  | `/v1/applications/experts`                     | Optional      | Submit a local expert application.     | Body: **`full_name`**, **`email`**, **`phone`**, **`location`**, **`category`**, `years_experience`, `certifications`, `languages` and 6 more      |
+| `GET`   | `/v1/applications/experts/{application_id}`    | Person or Key | Get a single expert application.       |                                                                                                                                                    |
+| `PATCH` | `/v1/applications/experts/{application_id}`    | Person or Key | Update expert application status.      | Body: `status`, `reviewer_notes`, `list_in_directory`                                                                                              |
+| `GET`   | `/v1/applications/experts/directory`           | None          | The public expert directory.           | Query: `category`, `location`, `limit`, `offset`                                                                                                   |
+
+{/* end endpoints */}
+
+## Entitlements
+
+{/* endpoints /v1/entitlements */}
+
+| Method | Path                            | Sign-in | What it does                                        | Takes               |
+| ------ | ------------------------------- | ------- | --------------------------------------------------- | ------------------- |
+| `GET`  | `/v1/entitlements/{person_ref}` | Key     | What a person is entitled to, for an app's backend. | Query: `capability` |
+
+{/* end endpoints */}
+
+## Licences
+
+{/* endpoints /v1/licences */}
+
+| Method | Path                                             | Sign-in | What it does                                                                                                          | Takes                                |
+| ------ | ------------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `GET`  | `/v1/licences`                                   | Person  | Licences the person holds or bought; with `all`, every licence (staff only).                                          | Query: `all`, `q`, `limit`, `offset` |
+| `GET`  | `/v1/licences/{purchase_id}/{extra_id}`          | Person  | One licence and its history (reveals, rolls, revocations, emails).                                                    |                                      |
+| `POST` | `/v1/licences/{purchase_id}/{extra_id}/{action}` | Person  | `reveal` the key (recorded), `roll` it (new key emailed, old revoked), `revoke` it, or `send` it to its holder again. |                                      |
+
+{/* end endpoints */}
+
+## Content
+
+{/* endpoints /v1/content */}
+
+| Method   | Path                               | Sign-in       | What it does                                                | Takes                                                                                                                          |
+| -------- | ---------------------------------- | ------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `GET`    | `/v1/content`                      | Optional      | List creative works.                                        | Query: `status`, `keyword`, `search`, `limit`, `offset`                                                                        |
+| `POST`   | `/v1/content`                      | Person or Key | Create new creative work.                                   | Body: **`name`**, `alternativeheadline`, `description`, `text`, `inlanguage`, `keywords`, `about_place_id`, `image` and 2 more |
+| `DELETE` | `/v1/content/{content_id}`         | Person or Key | Delete creative work.                                       |                                                                                                                                |
+| `GET`    | `/v1/content/{content_id}`         | Optional      | Get a single creative work by ID, if the caller may see it. |                                                                                                                                |
+| `PATCH`  | `/v1/content/{content_id}`         | Person or Key | Update creative work.                                       | Body: `name`, `alternativeheadline`, `description`, `text`, `inlanguage`, `keywords`, `about_place_id`, `image` and 2 more     |
+| `POST`   | `/v1/content/{content_id}/approve` | Person or Key | Approve and publish creative work.                          | Body: `reviewer_notes`                                                                                                         |
+| `POST`   | `/v1/content/{content_id}/reject`  | Person or Key | Reject creative work.                                       | Body: `reviewer_notes`                                                                                                         |
+
+{/* end endpoints */}
+
+## Media
+
+{/* endpoints /v1/media */}
+
+| Method   | Path                                                 | Sign-in       | What it does                                                         | Takes                                                                |
+| -------- | ---------------------------------------------------- | ------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `DELETE` | `/v1/media/{key}`                                    | Person or Key | Delete a file from R2 storage.                                       |                                                                      |
+| `GET`    | `/v1/media/evidence/{person_id}/{evidence_id}`       | Person or Key | A signed URL, valid for minutes, for one verification evidence file. |                                                                      |
+| `POST`   | `/v1/media/presigned-url`                            | Person or Key | Generate a presigned URL for client-side upload (large files).       | Body: **`filename`**, **`content_type`**, `entity_type`, `entity_id` |
+| `GET`    | `/v1/media/profile/{entity_type}/{entity_id}`        | Person or Key | List profile media.                                                  |                                                                      |
+| `DELETE` | `/v1/media/profile/{entity_type}/{entity_id}/{kind}` | Person or Key | Remove a profile image, cover image or logo.                         | Query: `reason`                                                      |
+| `GET`    | `/v1/media/profile/{entity_type}/{entity_id}/{kind}` | Person or Key | Read profile media.                                                  |                                                                      |
+| `PUT`    | `/v1/media/profile/{entity_type}/{entity_id}/{kind}` | Person or Key | Create or replace one profile image, cover image or logo.            | Body: **`file`**, `reason`                                           |
+| `POST`   | `/v1/media/upload`                                   | Person or Key | Upload a file to R2 storage.                                         | Body: **`file`**, `entity_type`, `entity_id`, `purpose`              |
+
+{/* end endpoints */}
+
+## Search
+
+{/* endpoints /v1/search */}
+
+| Method | Path         | Sign-in  | What it does                                                             | Takes                                     |
+| ------ | ------------ | -------- | ------------------------------------------------------------------------ | ----------------------------------------- |
+| `GET`  | `/v1/search` | Optional | Enterprise search across content, directory, places, people, and events. | Query: **`q`**, `type`, `limit`, `offset` |
+
+{/* end endpoints */}
+
+## Ubuntu
+
+{/* endpoints /v1/ubuntu */}
+
+| Method | Path                          | Sign-in       | What it does                                                     | Takes                                                                                                                                                                                            |
+| ------ | ----------------------------- | ------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET`  | `/v1/ubuntu/badges`           | None          | List the badge catalogue.                                        | Query: `limit`, `offset`                                                                                                                                                                         |
+| `POST` | `/v1/ubuntu/contributions`    | Person or Key | Record a contribution a domain observed (internal API key only). | Body: **`contributor_person_id`**, **`contributor_entity_id`**, **`contribution_type`**, **`source_domain`**, **`source_record_id`**, **`category`**, **`weight`**, **`occurred_at`** and 2 more |
+| `GET`  | `/v1/ubuntu/leaderboard`      | None          | Get the Ubuntu points leaderboard of people.                     | Query: `limit`                                                                                                                                                                                   |
+| `GET`  | `/v1/ubuntu/missions`         | None          | List community missions (active by default).                     | Query: `active_only`, `limit`, `offset`                                                                                                                                                          |
+| `GET`  | `/v1/ubuntu/my-badges`        | Person or Key | Get the badges awarded to the current user and not revoked.      | Query: `limit`                                                                                                                                                                                   |
+| `GET`  | `/v1/ubuntu/my-contributions` | Person or Key | Get the current user's contribution history, newest first.       | Query: `limit`                                                                                                                                                                                   |
+| `GET`  | `/v1/ubuntu/my-missions`      | Person or Key | Get the current user's mission progress.                         | Query: `limit`                                                                                                                                                                                   |
+| `GET`  | `/v1/ubuntu/my-score`         | Person or Key | Get the current user's Ubuntu score and rank among people.       |                                                                                                                                                                                                  |
+| `GET`  | `/v1/ubuntu/stats`            | None          | Get community-wide Ubuntu statistics.                            |                                                                                                                                                                                                  |
+
+{/* end endpoints */}
+
+## Notifications
+
+{/* endpoints /v1/notifications */}
+
+| Method   | Path                                                     | Sign-in | What it does                                                                                                                                    | Takes                                                                                                                                             |
+| -------- | -------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/v1/notifications`                                      | Person  | The caller's own notifications, newest first, with the unread count.                                                                            | Query: `limit`, `offset`, `unread_only`                                                                                                           |
+| `POST`   | `/v1/notifications`                                      | Key     | Publish a notification to one person (the inbox, and email within their choices), or email only to an address that is no person's.              | Body: **`category`**, **`title`**, **`source`**, `recipient_person_id`, `recipient_email`, `topic`, `body`, `url` and 2 more                      |
+| `DELETE` | `/v1/notifications/{notification_id}`                    | Person  | Delete notification.                                                                                                                            |                                                                                                                                                   |
+| `POST`   | `/v1/notifications/{notification_id}/read`               | Person  | Mark one of the caller's notifications read.                                                                                                    |                                                                                                                                                   |
+| `GET`    | `/v1/notifications/alert-preferences`                    | Person  | What the person asked to be alerted about.                                                                                                      |                                                                                                                                                   |
+| `PUT`    | `/v1/notifications/alert-preferences`                    | Person  | Replace the person's preferences.                                                                                                               | Body: `alert_kinds`, `quiet_start`, `quiet_end`, `place_slugs`                                                                                    |
+| `POST`   | `/v1/notifications/alerts/deliveries`                    | Key     | Log one delivery.                                                                                                                               | Body: **`person_id`**, **`dedupe_key`**, **`kind`**, **`place_slug`**, **`channel`**, **`status`**, `subscription_id`, `provider_code` and 3 more |
+| `POST`   | `/v1/notifications/alerts/subscriptions/deactivate`      | Key     | Mark each named subscription inactive (`gone`), at most 100 per call.                                                                           | Body: **`subscriptions`**, `reason`                                                                                                               |
+| `GET`    | `/v1/notifications/alerts/targets`                       | Key     | The people whose preferences name this place and kind, each with their active browsers' endpoints and keys (secrets), quiet hours and language. | Query: **`place_slug`**, **`kind`**, `limit`, `cursor`                                                                                            |
+| `GET`    | `/v1/notifications/push/config`                          | Person  | The key a browser subscribes with.                                                                                                              |                                                                                                                                                   |
+| `GET`    | `/v1/notifications/push/subscriptions`                   | Person  | The person's active subscriptions, oldest first.                                                                                                |                                                                                                                                                   |
+| `PUT`    | `/v1/notifications/push/subscriptions`                   | Person  | Register this browser, or refresh it (same endpoint.                                                                                            | Body: **`endpoint`**, **`keys`**, `expirationTime`, `platform`                                                                                    |
+| `DELETE` | `/v1/notifications/push/subscriptions/{subscription_id}` | Person  | Remove one of the caller's subscriptions, endpoint and keys with it.                                                                            |                                                                                                                                                   |
+| `POST`   | `/v1/notifications/read-all`                             | Person  | Mark all read.                                                                                                                                  |                                                                                                                                                   |
+
+{/* end endpoints */}
+
+## Analytics
+
+{/* endpoints /v1/analytics */}
+
+| Method | Path                                | Sign-in       | What it does                                                                                                                           | Takes                                                                                      |
+| ------ | ----------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `GET`  | `/v1/analytics/circles/{circle_id}` | Person or Key | A circle's members, posts, comments and active members (exact, for its owner and admins, and staff) and a daily series (k-suppressed). | Query: `days`                                                                              |
+| `GET`  | `/v1/analytics/community`           | None          | Public community figures for a locality (or everywhere).                                                                               | Query: `locality`, `days`                                                                  |
+| `GET`  | `/v1/analytics/events/{event_id}`   | Person or Key | An event's views, RSVPs and check-ins.                                                                                                 | Query: `days`                                                                              |
+| `GET`  | `/v1/analytics/overview`            | Person or Key | Totals (exact), growth on the previous window (a percentage) and a daily series (k-suppressed).                                        | Query: `days`, `entity_id`                                                                 |
+| `POST` | `/v1/analytics/views`               | Optional      | Record one view of an event or a public circle.                                                                                        | Body: **`subject_type`**, **`subject_id`**, **`visitor_key`**, `referrer_host`, `locality` |
+
+{/* end endpoints */}
+
+## Insights
+
+{/* endpoints /v1/insights */}
+
+| Method | Path                             | Sign-in       | What it does                                                                                                                        | Takes              |
+| ------ | -------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| `GET`  | `/v1/insights/events/{event_id}` | Person or Key | One-line insights on an event, derived from its analytics over the last 30 days.                                                    |                    |
+| `GET`  | `/v1/insights/overview`          | Person or Key | One-line insights on the platform (staff) or, with `entity_id`, on the events that entity hosts (its hosts), over the last 30 days. | Query: `entity_id` |
+
+{/* end endpoints */}
+
+## Open data
+
+{/* endpoints /v1/open-data */}
+
+| Method | Path                                                | Sign-in | What it does  | Takes           |
+| ------ | --------------------------------------------------- | ------- | ------------- | --------------- |
+| `GET`  | `/v1/open-data/datasets`                            | None    | Catalogue.    |                 |
+| `GET`  | `/v1/open-data/datasets/person-usage-patterns`      | None    | Dataset.      |                 |
+| `GET`  | `/v1/open-data/datasets/person-usage-patterns/data` | None    | Dataset rows. | Query: `format` |
+
+{/* end endpoints */}
+
+## AI guardrails
+
+{/* endpoints /v1/ai */}
+
+| Method   | Path                                               | Sign-in       | What it does                                                   | Takes                                                                                                                           |
+| -------- | -------------------------------------------------- | ------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/v1/ai/entities/{entity_id}/guardrails`           | Person or Key | List entity guardrails.                                        |                                                                                                                                 |
+| `POST`   | `/v1/ai/entities/{entity_id}/guardrails`           | Person or Key | Create entity guardrail.                                       | Body: **`name`**, **`description`**, **`category`**, **`promptGuidance`**, `kind`, `severity`, `appliesTo`, `public` and 1 more |
+| `DELETE` | `/v1/ai/entities/{entity_id}/guardrails/{rule_id}` | Person or Key | Delete entity guardrail.                                       |                                                                                                                                 |
+| `PATCH`  | `/v1/ai/entities/{entity_id}/guardrails/{rule_id}` | Person or Key | Update entity guardrail.                                       | Body: `name`, `description`, `category`, `kind`, `severity`, `appliesTo`, `promptGuidance`, `public` and 1 more                 |
+| `GET`    | `/v1/ai/entities/{entity_id}/guardrails/public`    | None          | The rules an entity chose to publish (`public.                 |                                                                                                                                 |
+| `GET`    | `/v1/ai/guardrails`                                | Person or Key | The rules for one surface.                                     | Query: `applies_to`, `entity_id`, `enabled`                                                                                     |
+| `GET`    | `/v1/ai/guardrails/compiled`                       | Person or Key | The canonical block every app puts first in its system prompt. | Query: **`applies_to`**, `entity_id`                                                                                            |
+| `GET`    | `/v1/ai/guardrails/standard`                       | None          | The Bundu AI Guardrails Standard.                              |                                                                                                                                 |
+
+{/* end endpoints */}
+
+## Nyuchi AI
+
+{/* endpoints /v1/nyuchi-ai */}
+
+| Method | Path                   | Sign-in | What it does | Takes                           |
+| ------ | ---------------------- | ------- | ------------ | ------------------------------- |
+| `POST` | `/v1/nyuchi-ai/chat`   | Person  | Chat.        | Body: **`messages`**, `context` |
+| `GET`  | `/v1/nyuchi-ai/status` | Person  | Status.      |                                 |
+
+{/* end endpoints */}
+
+## Shamwari
+
+{/* endpoints /v1/shamwari */}
+
+| Method | Path                         | Sign-in             | What it does                                                                                                | Takes                                                                                                                                                   |
+| ------ | ---------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST` | `/v1/shamwari/ground/ingest` | Person              | Ground ingest.                                                                                              | Query: `replace`. Body: **`source_name`**, **`source_slug`**, **`title`**, **`effective_from`**, **`dataset`**, **`chunks`**, `domain`, `licence_class` |
+| `POST` | `/v1/shamwari/ground/search` | WorkOS token or Key | Core's service key, or a signed-in person on base access.                                                   | Body: **`query`**, `embedding`, `owner_entity_id`, `scope`, `destination`, `language`, `top_k`                                                          |
+| `POST` | `/v1/shamwari/sink`          | WorkOS token or Key | An allow-list, not a generic write proxy.                                                                   | Body: **`database`**, **`collections`**                                                                                                                 |
+| `GET`  | `/v1/shamwari/usage/rollup`  | Key                 | An entity's tokens, cost and requests for a billing period, on the `ownerEntityId` + `billingPeriod` index. | Query: **`owner_entity_id`**, **`billing_period`**                                                                                                      |
+| `GET`  | `/v1/shamwari/whoami`        | Person or Key       | The calling key, and the plan its owner is on.                                                              |                                                                                                                                                         |
+
+{/* end endpoints */}

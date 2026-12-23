@@ -1,88 +1,83 @@
 ---
 title: API overview
-description: The versioned /v1 gateway, product namespaces, and how to call the Nyuchi API from your own code.
+description: The versioned /v1 gateway, its namespaces, and how to call the Nyuchi API from your own code.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+The Nyuchi API is one versioned HTTP API at `https://api.nyuchi.com`. Every endpoint lives under `/v1/<namespace>`, with one base URL and one set of credentials.
 
-The Nyuchi API is a single versioned HTTP gateway. Every endpoint lives under a `/v1/<product>/*` namespace backed by its own product database, so you can scale, isolate, and meter each product independently while keeping one base URL and one set of credentials.
+The contract is the OpenAPI document at [`https://api.nyuchi.com/openapi.json`](https://api.nyuchi.com/openapi.json). The API writes it from its own code, and tests hold it to what each route does. The endpoint tables on these pages are made from that document, so if a page and the document differ, the document is right.
 
-## Base URL
+## The four APIs
 
-| Host                     | What it is                                                                                                                                |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `https://api.nyuchi.com` | **Production — the gateway serving traffic today** (FastAPI on Fly.io). Point every client here.                                          |
-| `https://api.mukoko.com` | A **separate Mukoko gateway still being built.** It serves nothing usable yet and has no DNS record, so a request to it fails to connect. |
+| Host                            | Who calls it                                                                                 |
+| ------------------------------- | -------------------------------------------------------------------------------------------- |
+| `https://api.nyuchi.com`        | **The Nyuchi API.** Partners, developers and our own apps. These pages describe it.          |
+| `https://api.mukoko.com`        | The Mukoko API, for the Mukoko apps.                                                         |
+| `https://api.nyuchiservers.com` | The Nyuchi Servers API, for our own services only. It refuses every other caller.            |
+| `https://mzizi.dev/api/v1`      | The Mzizi API: the public design-system registry. See [Mzizi tools](/mzizi-tools/overview/). |
 
-<Aside type="caution">
-  **`api.mukoko.com` is not a legacy alias.** It has never served traffic and
-  does not redirect anywhere — it is a future gateway that has not shipped, not
-  a deprecated predecessor of `api.nyuchi.com`. Describing it as "legacy" tells
-  a reader the opposite of what is true (that it used to work, rather than that
-  it does not work yet), so please don't reword it back. The name is documented
-  here only because it appears in the gateway's trusted-host allowlist — see
-  [Security and rate limits](/api/security/) — and a reader who has heard it
-  needs somewhere to find out what it actually is.
-</Aside>
+All traffic to `api.nyuchi.com` goes through Cloudflare. Always call the host above, never the address of a server behind it.
 
-<Aside type="note">
-  The legacy `/api/*` prefix no longer resolves. If you are upgrading from an earlier client, repoint every request from `/api/...` to `/v1/...`.
-</Aside>
+## Namespaces
 
-## Product namespaces
+| Namespace                                                          | What it holds                                                         |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| `/v1/auth`, `/v1/identity`                                         | Sign-in, sessions and the person's own record                         |
+| `/v1/api-keys`, `/v1/app-keys`, `/v1/auth-apps`, `/v1/agents`      | [API keys](/api/api-keys/), sign-in apps and agents                   |
+| `/v1/family`, `/v1/organization`, `/v1/workspaces`, `/v1/entities` | Households, organizations and who belongs to them                     |
+| `/v1/devices`                                                      | Household displays: pairing and their own token                       |
+| `/v1/places`, `/v1/directory`, `/v1/travel`                        | Places, listings, trips and itineraries                               |
+| `/v1/events`, `/v1/calendars`, `/v1/circles`, `/v1/campfire`       | Events, calendars, communities and their conversations                |
+| `/v1/verification`, `/v1/applications`                             | Trust checks and applications to join                                 |
+| `/v1/commerce`, `/v1/entitlements`, `/v1/licences`                 | [Products, plans and checks](/api/commerce/), and what a plan unlocks |
+| `/v1/pay`                                                          | [Wallets and top-ups](/api/pay/)                                      |
+| `/v1/logistics`                                                    | [Vehicles, routes and bookings](/api/logistics/)                      |
+| `/v1/news`, `/v1/content`, `/v1/media`, `/v1/search`               | [News](/api/news/), articles, uploads and search                      |
+| `/v1/weather`, `/v1/stations`                                      | [Forecasts, observations and weather stations](/api/weather/)         |
+| `/v1/lingo`, `/v1/ubuntu`                                          | [Languages and learning](/api/lingo/), and community contribution     |
+| `/v1/notifications`                                                | Messages to a person, and what they chose to receive                  |
+| `/v1/analytics`, `/v1/insights`, `/v1/open-data`                   | Figures about the platform, and open datasets                         |
+| `/v1/ai`, `/v1/nyuchi-ai`, `/v1/shamwari`                          | AI guardrails and assistants                                          |
 
-Each namespace is backed by its own database. Endpoints in a namespace return `503 Service Unavailable` when the underlying database is not configured for the current deployment, so you can detect availability with a single health check.
+[Every endpoint](/api/reference/) lists the routes of the namespaces that have no page of their own. `/v1/admin` and a few other namespaces are for our own staff and services, and are not described here.
 
-| Namespace                                             | Purpose                                      |
-| ----------------------------------------------------- | -------------------------------------------- |
-| `/v1/auth`, `/v1/identity`                            | Sign-in, session, and person records         |
-| `/v1/family`, `/v1/organization`                      | Household and org membership                 |
-| `/v1/places`, `/v1/events`, `/v1/directory`           | Locations, calendar, and listings            |
-| `/v1/content`, `/v1/media`, `/v1/search`              | Articles, uploads, and search                |
-| `/v1/travel`, `/v1/applications`, `/v1/ubuntu`        | Travel bookings, applications, community     |
-| `/v1/pipeline`, `/v1/dashboard`, `/v1/api-keys`       | Internal tooling, dashboards, developer keys |
-| `/v1/commerce`                                        | Products, offers, reviews, and inquiries     |
-| `/v1/pay/wallet`, `/v1/pay/tokens`, `/v1/pay/gateway` | Wallets, tokens, and gateway transactions    |
-| `/v1/logistics`                                       | Booking drafts and shipments                 |
-| `/v1/lingo`                                           | Translation and language tooling             |
-| `/v1/news`                                            | News articles and feeds                      |
-| `/v1/weather`                                         | Weather forecasts (reserved)                 |
+## Send a request
 
-## Authentication
-
-Every authenticated request must send a platform JWT in the `Authorization` header:
+A person's request carries their platform token:
 
 ```bash
 curl https://api.nyuchi.com/v1/auth/me \
   -H "Authorization: Bearer $ACCESS_TOKEN"
 ```
 
-All user authentication is handled by **WorkOS AuthKit**: the JWT is minted by `/v1/auth/workos/*` after AuthKit sign-in. See [Authentication](/api/authentication) for the full flow.
+A server's request carries a machine token, made from its API key:
 
-For programmatic and server-to-server access, use an **API key** instead—a client ID and secret pairing created and managed in the console. See [API keys](/api/api-keys).
-
-Some namespaces are gated by an additional shared secret:
-
-- `/v1/admin/*` and `/v1/pay/*` require an `X-Internal-Key` header that matches the backend's `INTERNAL_API_KEY`. These endpoints are intended for first-party staff tooling and never reach the public browser. If you need a customer-facing wallet or admin surface, call the console's same-origin proxy routes instead—they inject the key on the server side.
-
-## Detecting unconfigured products
-
-A `503` response from a product namespace means the database for that product is not configured in the current environment. The error body has a stable shape so you can branch on it without parsing prose:
-
-```json
-{
-  "detail": "commerce database is not configured"
-}
+```bash
+curl "https://api.nyuchi.com/v1/news/articles?limit=10" \
+  -H "Authorization: Bearer $MACHINE_TOKEN"
 ```
 
-Treat `503` as "feature flag off" rather than as a transient outage—retrying will not help until the operator wires up the database.
+People sign in with **WorkOS AuthKit**: see [Authentication](/api/authentication/). For servers, see [API keys](/api/api-keys/).
 
-## Health and discovery
+## When a request fails
 
-`GET /` returns a manifest of every configured product database, the API version, and the public release name (`Nyuchi API`, currently `v4.1.0`). Use it as a lightweight readiness probe and as a way to discover which namespaces are live in the environment you are targeting.
+| Status       | What it means                                                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `400`, `422` | The request doesn't fit the route. `detail` says what: for a `422` it is a list, and each entry's `loc` names the parameter or field. |
+| `401`        | The credential is missing, wrong or expired. Sign in again, or make a new machine token.                                              |
+| `403`        | The credential is good and may not do this: a key without the scope, or a person without the role.                                    |
+| `404`        | Nothing is there, or the caller may not know that it is.                                                                              |
+| `429`        | Too many requests. Wait for as long as `Retry-After` says. See [rate limits](/api/security/#rate-limits).                             |
+| `503`        | The route can't answer now: the store it reads is down, or the product is switched off. Try again later, and wait longer each time.   |
+
+An error's body is JSON with a `detail` field.
+
+## Health
+
+`GET /health` says the API is up, and `GET /ready` says that it can reach what it needs. `GET /` names the release and the API's documents. None of them needs a credential.
 
 ## Next steps
 
-- Sign in with [WorkOS AuthKit](/api/authentication) and exchange the result for a platform JWT.
-- Create [API keys](/api/api-keys) in the console for programmatic access.
-- Review [security and rate limits](/api/security) before you go to production.
+- Sign people in with [WorkOS AuthKit](/api/authentication/).
+- Create [API keys](/api/api-keys/) for a server.
+- Read [security and rate limits](/api/security/) before you go to production.

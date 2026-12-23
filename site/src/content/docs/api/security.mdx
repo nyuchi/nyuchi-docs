@@ -1,76 +1,58 @@
 ---
 title: Security and rate limits
-description: Trusted hosts, response headers, per-IP rate limits, and the internal API key gate that protects /v1/admin and /v1/pay.
+description: Hosts, response headers, rate limits, and who may call the internal namespaces.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-The `/v1` gateway ships with four protection layers that apply to every request, independent of any Cloudflare or WAF rules in front of it. Plan your client code—especially retries, hostnames, and admin tooling—around the limits below.
+Every request to `https://api.nyuchi.com` passes through Cloudflare, then through the checks on this page.
 
-## Trusted hosts
+## Hosts
 
-The gateway only accepts traffic whose `Host` header matches an allowed entry. Unknown hosts get a `400 Invalid host header` before any router runs.
-
-| Allowed by default        | Used for                                                                                                                                                                                                                                     |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `api.nyuchi.com`          | Production traffic — the gateway serving requests today                                                                                                                                                                                      |
-| `api.mukoko.com`          | Reserved for a separate Mukoko gateway still being built. Allow-listed ahead of that host existing — **not** a legacy or deprecated production host, and no DNS record today, so no request actually arrives carrying this `Host` header yet |
-| `*.fly.dev`               | Fly.io preview deployments                                                                                                                                                                                                                   |
-| `localhost`, `testserver` | Local development and CI                                                                                                                                                                                                                     |
-
-Override the list with the `TRUSTED_HOSTS` environment variable (comma-separated) when you stand up a new edge or staging host.
-
-<Aside type="caution">
-  The `api.mukoko.com` entry is easy to misread as an old host kept alive for
-  back-compat. It is the reverse: the Mukoko gateway has not shipped, so nothing
-  has ever been served on that name. See [API overview](/api/overview/) for the
-  full four-host picture — the two gateways are also routinely confused with
-  WorkOS's `auth.mukoko.com` and `accounts.mukoko.com`.
-</Aside>
+Call `https://api.nyuchi.com`. A request that reaches the API with a `Host` it doesn't know gets a `400`.
 
 ## Security headers
 
-Every response carries a standard hardening header set:
+Every response carries:
 
 - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
 - `X-Content-Type-Options: nosniff`
 - `X-Frame-Options: DENY`
 - `Referrer-Policy: strict-origin-when-cross-origin`
-- `Permissions-Policy` (camera, microphone, geolocation, payment off by default)
 - `X-Permitted-Cross-Domain-Policies: none`
-- `Server: nyuchi-api` (the upstream FastAPI banner is rewritten)
+- `Permissions-Policy: geolocation=(), microphone=(), camera=()`
 
-You do not need to send any of these from your client. Browsers and crawlers will pick them up on the response.
+You don't send any of these yourself.
 
 ## Rate limits
 
-Limits are enforced per client IP. When you exceed a limit you get `429 Too Many Requests` with a `Retry-After` header. Back off and retry; do not loop tightly.
+Each route has its own limit, and one that a page doesn't mention can still have one. Over a limit, the API answers `429 Too Many Requests` with `Retry-After`. Wait that long, then try again.
 
-| Scope                                         | Limit                |
-| --------------------------------------------- | -------------------- |
-| Default for any endpoint                      | 60 requests / minute |
-| `GET /v1/auth/workos/{login,callback,logout}` | 30 requests / minute |
+Requests are counted **per API key** when you send one, in any form, and per address when you don't. So two services behind one address don't use up each other's limit.
 
-<Aside type="tip">
-  Server-side jobs that fan out across many users should batch through a single internal worker so they hit the per-IP bucket once, not once per user.
+`/v1/auth/token` and the `/v1/auth/workos` login, callback and logout routes allow 30 requests a minute. Keep a machine token until it expires, so your calls don't use up that limit.
+
+## Internal namespaces
+
+`/v1/admin` and `/v1/pay` answer only:
+
+- a **person** whose Nyuchi role allows it, or for `/v1/pay` a person's own wallet from Nyuchi's own apps;
+- a **service of ours**, with an internal API key.
+
+A key you create in the console can't reach them. The endpoint tables say which sign-in each route takes.
+
+<Aside type="caution">
+  `X-Internal-Key`, one secret shared by every service, is **deprecated**. Only
+  the old console still sends it, and answers to it carry `Deprecation: true`.
+  Don't build anything new on it: use an internal API key.
 </Aside>
 
-## Internal API key gate
+## What to do on your side
 
-`/v1/admin/*` and `/v1/pay/*` accept requests only when the `X-Internal-Key` header matches the `INTERNAL_API_KEY` environment variable on the backend. Missing or mismatched values return `401 Unauthorized`.
+- Keep `nys_` secrets on a server. A browser or a phone app gets a person's token, never a key.
+- Ask for the fewest scopes a key needs, and make one key for each service, so that you can rotate one without stopping the rest.
+- Check the [OpenAPI document](https://api.nyuchi.com/openapi.json) for a route's parameters and body. A request that doesn't fit gets a `422` that names the field.
 
-```bash
-curl https://api.nyuchi.com/v1/admin/stats \
-  -H "Authorization: Bearer $ACCESS_TOKEN" \
-  -H "X-Internal-Key: $INTERNAL_API_KEY"
-```
+## Report a problem
 
-**Never put this key in browser code.** The console exposes admin and pay surfaces through same-origin proxy routes—`/api/admin/...` and `/api/pay/...`—which inject the header on the server. Build any first-party UI against those proxies and keep `INTERNAL_API_KEY` in server-only environment variables (for example, Vercel project environment variables marked "Server").
-
-When `INTERNAL_API_KEY` is unset on the backend (common in local development), the gate is a no-op so the endpoints stay reachable without the header.
-
-## Where to enforce what
-
-- **Per-user authorisation** belongs in the platform JWT and Supabase RLS. Every `/v1` request that touches user data carries the JWT, and Supabase resolves `auth.uid()` from it.
-- **Per-IP abuse protection** is the rate limiter above. Combine it with your edge WAF if you expose `api.nyuchi.com` directly to the public internet.
-- **Operator-only endpoints** are the `X-Internal-Key` gate. Treat the key as a deploy secret, rotate it with the rest of your platform secrets, and revoke it immediately if it leaks.
+[`/.well-known/security.txt`](https://api.nyuchi.com/.well-known/security.txt) says where to report a vulnerability.

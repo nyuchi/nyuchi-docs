@@ -1,0 +1,29 @@
+# Fails when the live Nyuchi API has moved on from the endpoint tables in the
+# docs. The site refreshes them at every build, but nothing rebuilds the site
+# when only the API changes, so this says when to.
+#
+# To fix a failure: `pnpm --filter site sync:api-reference`, read the diff for
+# anything the prose around a table should say, and commit it.
+name: api-drift
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - site/scripts/sync-api-reference.mjs
+      - site/src/data/nyuchi-api.jsonl
+      - .github/workflows/api-drift.yml
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # Node's own modules only, so there is nothing to install.
+      - run: node site/scripts/sync-api-reference.mjs --check

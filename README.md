@@ -44,7 +44,9 @@ so that link resolves only for org members. It consumes
 
 - **`platform/`** — the product guide for the Nyuchi platform.
 - **`api/`** — API Docs: the `/v1` gateway, WorkOS authentication,
-  console-managed API keys, security, and the product namespaces.
+  API keys, security, and the namespaces. The endpoint tables are made from the
+  API's own `/openapi.json` by `site/scripts/sync-api-reference.mjs`, so never
+  edit one by hand: run `pnpm --filter site sync:api-reference`.
 - **`analytics/`** — dashboards, reports, and connecting data sources.
 - **`kweli/`** — Mukoko Kweli product guides: verification, cross-app
   how-to, open data, data quality, design system.
@@ -120,7 +122,7 @@ no `CLOUDFLARE_API_TOKEN` repo secret.
 | ----------------------------------- | --------------------------------- | --------------------------------------------------------------------------- |
 | `/robots.txt`                       | `site/public/robots.txt`          | Crawl policy + sitemap pointer. Everything here is meant to be indexed.     |
 | `/llms.txt`                         | `site/public/llms.txt`            | Machine-readable site index for LLMs.                                       |
-| `/AUTH.md`                          | `site/public/AUTH.md`             | Agent-facing WorkOS auth reference, synced from `nyuchi/api-gateway`.       |
+| `/AUTH.md`                          | `site/public/AUTH.md`             | Agent-facing WorkOS auth reference, synced from the live Nyuchi API.        |
 | `/.well-known/mcp/server-card.json` | `site/public/.well-known/mcp/`    | MCP server card for the `nyuchi-docs-mcp` worker at `/mcp`.                 |
 | `/.well-known/security.txt`         | `site/src/worker/security-txt.ts` | RFC 9116 disclosure contact — **generated per request**, not a static file. |
 
