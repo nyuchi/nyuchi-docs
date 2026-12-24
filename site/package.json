@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
-    "@bundu/ui": "^0.17.0",
+    "@bundu/ui": "^0.22.0",
     "@nyuchi/nyuchi-docs-search": "workspace:*",
     "astro": "^7.4.14",
     "jose": "^6.3.1",
