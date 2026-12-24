@@ -1,6 +1,6 @@
 // Pulls docs/AUTH.md through from the live gateway (GET /AUTH.md on
 // api.nyuchi.com) into site/public/AUTH.md, so docs.nyuchi.com/AUTH.md is a
-// mirror of the canonical copy in nyuchi/api-gateway rather than a
+// mirror of the canonical copy in nyuchi/nyuchi-api rather than a
 // hand-maintained duplicate that can silently drift.
 //
 // Best-effort, not a build gate: if the gateway is unreachable at build

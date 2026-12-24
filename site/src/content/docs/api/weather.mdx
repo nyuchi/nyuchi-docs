@@ -1,35 +1,69 @@
 ---
 title: Weather API
-description: Reserved namespace for the upcoming weather and forecast surface.
+description: Forecasts, observations, alerts, and the community weather stations that report them.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
-The `/v1/weather` namespace is reserved for the climate and forecast surface—per-location nowcast, alerts, and seasonal outlooks. The upstream provider has not yet been selected, so only a status endpoint is live today.
+The weather namespace gives a daily forecast for a place, what the weather stations measured, and current alerts. Anyone who owns a station can add its readings under `/v1/stations`.
 
 **Base path:** `/v1/weather`
 
-## Endpoints
+## Get a forecast
 
-| Method | Path                   | Auth   | Status today                                           |
-| ------ | ---------------------- | ------ | ------------------------------------------------------ |
-| `GET`  | `/v1/weather/status`   | Public | Always live. Reports `configured: false`.              |
-| `GET`  | `/v1/weather/forecast` | Public | Returns **HTTP 501** until the backend is provisioned. |
-
-## Check namespace status
+Name a place, or give its latitude and longitude. `days` is 1 to 7.
 
 ```bash
-curl https://api.nyuchi.com/v1/weather/status
+curl "https://api.nyuchi.com/v1/weather/forecast?location=harare&days=3"
+
+curl "https://api.nyuchi.com/v1/weather/forecast?lat=-17.83&lon=31.05&days=3"
 ```
 
-```json
-{
-  "configured": false,
-  "namespace": "/v1/weather",
-  "detail": "weather backend not yet provisioned"
-}
+With neither, or with only one of `lat` and `lon`, the answer is a `422`.
+
+## Read what stations measured
+
+```bash
+curl "https://api.nyuchi.com/v1/weather/stations?country=ZW&limit=20"
+
+curl "https://api.nyuchi.com/v1/weather/stations/{station_id}/observations?limit=24"
 ```
 
-<Aside type="note">
-  Build clients against `/v1/weather/forecast` today and they will start returning data when the backend is wired up. No route changes are planned.
-</Aside>
+The newest observation comes first. Send `since`, as an RFC 3339 time, for only the ones after it.
+
+## Forecasts, observations and alerts
+
+**Sign-in** says what a request must carry: `Person` is a [platform token](/api/authentication/), `Key` is an [API key](/api/api-keys/) or the machine token made from one, `Optional` answers anyone and may show more to a caller it knows, and `None` ignores credentials. A field in **bold** is required.
+
+{/* endpoints /v1/weather */}
+
+| Method | Path                                             | Sign-in       | What it does                                                                              | Takes                                                     |
+| ------ | ------------------------------------------------ | ------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `GET`  | `/v1/weather/alerts`                             | Optional      | List alerts.                                                                              | Query: `active_only`, `limit`, `offset`                   |
+| `GET`  | `/v1/weather/forecast`                           | Optional      | Daily forecast for a place (by `location`, or `lat` and `lon`), from the weather service. | Query: `location`, `lat`, `lon`, `days`                   |
+| `GET`  | `/v1/weather/key`                                | Person or Key | The calling machine credential, for the weather backend's developer API.                  |                                                           |
+| `GET`  | `/v1/weather/observations`                       | Optional      | List observations.                                                                        | Query: `qc_status`, `since`, `limit`, `offset`            |
+| `GET`  | `/v1/weather/stations`                           | Optional      | List stations.                                                                            | Query: `country`, `province`, `status`, `limit`, `offset` |
+| `GET`  | `/v1/weather/stations/{station_id}`              | Optional      | Get station.                                                                              |                                                           |
+| `GET`  | `/v1/weather/stations/{station_id}/observations` | Optional      | List station observations.                                                                | Query: `since`, `limit`, `offset`                         |
+| `GET`  | `/v1/weather/status`                             | None          | Weather status.                                                                           |                                                           |
+
+{/* end endpoints */}
+
+## Stations
+
+Register a station, then send its readings with the key you get.
+
+{/* endpoints /v1/stations */}
+
+| Method | Path                                   | Sign-in       | What it does                                                                                                                                                                                                              | Takes                                                                                     |
+| ------ | -------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `GET`  | `/v1/stations`                         | Person or Key | The signed-in person's active stations, newest first (at most 50).                                                                                                                                                        |                                                                                           |
+| `POST` | `/v1/stations`                         | Person or Key | Register a station you will own.                                                                                                                                                                                          | Body: **`name`**, **`lat`**, **`lon`**, `elevation`, `stationType`, `hardware`, `country` |
+| `GET`  | `/v1/stations/{station_id}`            | Person or Key | For the owner (a person token), or for whoever holds the station's ingest key (`Authorization.                                                                                                                            |                                                                                           |
+| `POST` | `/v1/stations/{station_id}/claim`      | Person or Key | A station registered before ownership existed is owned by the community.                                                                                                                                                  | Body: **`ingestKey`**                                                                     |
+| `POST` | `/v1/stations/{station_id}/readings`   | Person or Key | A batch of one to 100 readings, for the owner or the holder of the station's key (the StationKit draft, nyuchi/stationkit#5).                                                                                             | Body: **`readings`**, `stationType`                                                       |
+| `POST` | `/v1/stations/{station_id}/rotate-key` | Person or Key | The owner only.                                                                                                                                                                                                           |                                                                                           |
+| `POST` | `/v1/stations/import`                  | Key           | Move the stations registered before ownership existed, with their ingest-key digests, from `weather.stations` into this API's store (`device.devices`, `device.ingest_credentials`, one `registered` history event each). | Body: **`stations`**, `dryRun`                                                            |
+| `POST` | `/v1/stations/service/observations`    | Key           | For the ingest Worker (`stations:service`).                                                                                                                                                                               | Body: **`observations`**                                                                  |
+| `POST` | `/v1/stations/service/verify`          | Key           | For the ingest Worker (`stations:service`).                                                                                                                                                                               | Body: **`stationId`**, **`key`**                                                          |
+
+{/* end endpoints */}

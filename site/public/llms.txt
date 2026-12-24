@@ -16,12 +16,14 @@
 
 ## API Docs
 
-- [API overview](https://docs.nyuchi.com/api/overview): The versioned /v1 gateway and product namespaces.
+- [OpenAPI document](https://api.nyuchi.com/openapi.json): The contract of api.nyuchi.com: every route, its parameters, its body and the credentials it takes.
+- [API overview](https://docs.nyuchi.com/api/overview): The versioned /v1 gateway, its namespaces, and what each error means.
 - [Authentication](https://docs.nyuchi.com/api/authentication): WorkOS AuthKit sign-in and the platform JWT.
-- [Authentication (agent reference, raw markdown)](https://docs.nyuchi.com/AUTH.md): The same WorkOS sign-in flow as a single fetchable file for agents building against api.nyuchi.com — the client_id/redirect_uris registration steps and the fail-closed callback default in particular.
-- [API keys](https://docs.nyuchi.com/api/api-keys): Console-managed client ID and secret pairings.
+- [Authentication (agent reference, raw markdown)](https://docs.nyuchi.com/AUTH.md): The same WorkOS sign-in flow as a single fetchable file for agents building against api.nyuchi.com — the sign-in app (client_id and redirect_uris) registration steps and the fail-closed callback default in particular.
+- [API keys](https://docs.nyuchi.com/api/api-keys): A client ID and secret, exchanged for a machine token.
 - [Security](https://docs.nyuchi.com/api/security): Security and rate limits.
 - [Namespaces](https://docs.nyuchi.com/api/commerce): Commerce, Pay, Logistics, Lingo, News, Weather.
+- [Every endpoint](https://docs.nyuchi.com/api/reference): The routes of every other namespace.
 
 ## Analytics
 

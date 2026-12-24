@@ -10,7 +10,7 @@ This playbook decides how we build APIs. Sources: the `AGENTS.md` files of `nyuc
 ## The decisions
 
 1. **Four gateways, four jobs.** Mzizi API (public), Nyuchi API (B2B, `api.nyuchi.com`), Mukoko API (consumer), Nyuchi Servers API (internal, no public IP). The Nyuchi API validates actions and is where places and stations are created. Where a write lands follows the [Data playbook](/playbooks/data/): documents in MongoDB, relational and money in the ledger.
-2. **Callers integrate through the contract.** `GET /openapi.json` (OpenAPI 3.1) is the contract. Callers never import our code. A route is added to the route table, the router and the OpenAPI document together.
+2. **Callers integrate through the contract.** `GET /openapi.json` is the contract, on each API. Tests hold it to the code, and the endpoint tables in [API Docs](/api/overview/) are made from it. Callers never import our code. A route is added to the route table, the router and the OpenAPI document together.
 3. **Every error is RFC 9457 Problem Details**, with `instance` and `traceId`, rendered in one place. Never write an error body by hand.
 4. **Standard auth and discovery.** OAuth 2.1 and OIDC, with RFC 9728 protected-resource metadata. Internal `nyk_` keys are a second factor, not an identity. Keys are stored as digests in the ledger, never in Mongo.
 5. **Standard observability and limits.** W3C Trace Context and OpenTelemetry; IETF RateLimit headers; per-key limits and usage metered in the ledger.
@@ -32,7 +32,7 @@ The Nyuchi API is being ported route by route, with Python as the default answer
 4. **`anonymous_only`:** the Rust side answers callers with no credential only; a credentialed request goes straight to Python and is counted.
 5. **Rollback is one of three switches:** `mode` back to `python`, the `ROUTER_KILL_SWITCH` Worker variable, or removing the Worker route. The table is compiled into the Worker, so a table change is a deploy.
 6. **Parity is byte-checked.** Golden files are written by the Python app and the Rust code must reproduce them; the tranche 2 files record the SHA-256 of the exact body bytes. Writes are never replayed in shadow.
-7. **"Proven" means proven on synthetic data on a local database.** Not a live cluster, not under load, not for a credentialed caller. **Nothing is deployed and the router has never run in a Workers runtime** (the rulebook's own status). On 2026-11-17 no route answered from Rust.
+7. **"Proven" means proven on synthetic data on a local database.** Not a live cluster, not under load, not for a credentialed caller. Since 2026-12-22 the Rust router runs on Cloudflare in front of `api.nyuchi.com` and sends each request to the app that serves its route; `routing/routes.json` says which app that is.
 8. **Measure the state, do not quote it:** `python scripts/rust_routes.py --summary` prints the progress table; CI runs `--check`.
 9. **Decided with the port (owner, 2026-11-13, `nyuchi-api#547`):** Rust adapters copy production's effective 30-second `maxTimeMS`; the related-articles missing `await` is fixed in Python first and that route leaves the port; Doris topics stay in Python and the Rust origin does not reach Doris. The shadow period, the Fly app and every `mode` flip are held for the owner.
 

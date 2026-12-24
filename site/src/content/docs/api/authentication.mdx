@@ -1,109 +1,123 @@
 ---
 title: Authentication
-description: Sign users in with WorkOS AuthKit, exchange the result for a platform JWT, and call the /v1 API on their behalf.
+description: Sign people in with WorkOS AuthKit, receive a platform token, and call the /v1 API for them.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-The Nyuchi API accepts a single bearer token—an HS256 platform JWT—on every authenticated user request. **All authentication is handled by WorkOS AuthKit**: it hosts the sign-in UI and the gateway exchanges the result for the platform JWT. For server-to-server and programmatic access, use [API keys](/api/api-keys) instead—client ID and secret pairings managed in the console.
+People sign in through **WorkOS AuthKit**, which hosts the sign-in page. The API exchanges the result for a **platform token**, and your app sends that token with each request. For calls from a server, use [API keys](/api/api-keys/) instead.
 
-Every sign-in resolves to the same person record and the same JWT shape (`sub` is the person id), so downstream code never needs to know how the user signed in.
+[`docs.nyuchi.com/AUTH.md`](https://docs.nyuchi.com/AUTH.md) is the full reference in one file. The API publishes it itself.
 
-## WorkOS AuthKit
+## Register your app
 
-WorkOS AuthKit hosts the sign-in UI, handles passwordless email, social logins, and enterprise SSO, and hands you a one-time code your backend can exchange for a session. The Nyuchi backend wraps that exchange so your client only has to follow a redirect and read a URL fragment.
-
-### Flow
-
-1. **Send the user to /v1/auth/workos/login**
-
-   Pass a `return_to` query parameter—an absolute URL—so the backend knows where to drop the user after sign-in. The endpoint responds with the hosted AuthKit URL.
-
-   ```bash
-   GET /v1/auth/workos/login?return_to=https://your-app.example/auth/callback
-   ```
-
-   `return_to` is validated against an allowlist—see
-   [Third-party apps: register your redirect origin](#third-party-apps-register-your-redirect-origin)
-   below. A relative path or an unregistered origin gets a `400`, not a
-   redirect—this is a public, multi-tenant endpoint, so it never redirects
-   a freshly minted token somewhere unverified.
-
-2. **WorkOS posts back to the backend**
-
-   AuthKit redirects to `WORKOS_REDIRECT_URI` with a short-lived `code`. The backend exchanges it for WorkOS user details, upserts the person record keyed on `workos_user_id` (falling back to email for pre-WorkOS accounts), and mints a platform JWT.
-
-3. **The backend redirects the browser with the token in the fragment**
-
-   The token never appears in server logs because it sits in the URL fragment, which browsers strip from `Referer` and which the backend never sees.
-
-   ```
-   302 /auth/workos/callback#access_token=…&person_id=…
-   ```
-
-   If `return_to` was never supplied (or WorkOS didn't round-trip it), this
-   endpoint returns a `400` instead of the token—it does **not** fall back
-   to rendering the JWT in the response body unless the caller explicitly
-   opts in with `allow_direct_token_response=true`. Never do that from a
-   browser: a live access token would render in plain text on screen and
-   land in browser history. That opt-in exists only for scripted,
-   server-to-server code-exchange flows.
-
-4. **Your client consumes the fragment**
-
-   Parse `window.location.hash`, store the token, and clean the fragment from the URL so a refresh does not re-process it. The console exposes this as `consumeWorkOSCallback()` on the auth context.
-
-### Third-party apps: register your redirect origin
-
-`/v1/auth/workos/login` is shared across every app built on the Nyuchi API—the gateway doesn't hardcode any single app's domain into its `return_to` allowlist. Instead, each app registers its own redirect origins on its [API key](/api/api-keys):
+Every app that signs people in registers where they return. Do this once, as someone who manages the workspace:
 
 ```bash
-curl -X PATCH https://api.nyuchi.com/v1/api-keys/{key_id}/redirect-uris \
-  -H "Authorization: Bearer $PLATFORM_JWT" \
+# Which workspaces do I belong to?
+curl https://api.nyuchi.com/v1/workspaces \
+  -H "Authorization: Bearer $ACCESS_TOKEN"
+
+curl -X POST https://api.nyuchi.com/v1/auth-apps \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Your app",
+    "entity_id": "<workspace id>",
+    "redirect_uris": ["https://your-app.example/auth/callback"]
+  }'
+```
+
+You get a `client_id` that starts with `nya_`. It is public, and there is no secret. Change the addresses at any time:
+
+```bash
+curl -X PATCH https://api.nyuchi.com/v1/auth-apps/{app_id}/redirect-uris \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"redirect_uris": ["https://your-app.example/auth/callback"]}'
 ```
 
-Then pass that key's `client_id` alongside `return_to`:
+An address must be `https`, and sign-in matches it exactly, with its path and query.
 
-```bash
-GET /v1/auth/workos/login?return_to=https://your-app.example/auth/callback&client_id=nyk_...
-```
+## Sign a person in
 
-The gateway checks `return_to`'s origin against _that key's_ registered `redirect_uris`, not a global list—so onboarding a new app never requires a gateway config change. Omitting `client_id` only works for origins on the gateway's first-party allowlist (the Nyuchi console itself); every other app must pass it.
+1. **Send the browser to the login route.**
 
-### Configure
+   ```
+   GET /v1/auth/workos/login?return_to=https://your-app.example/auth/callback&client_id=nya_...&redirect=true
+   ```
 
-Set four environment variables on the backend. Until all four are populated, `/v1/auth/workos/*` returns `503 Service Unavailable`, so you can deploy the code path before turning the feature on.
+   It answers with a redirect to AuthKit. Without `redirect=true` it answers `{"authorization_url": "..."}`, and a cross-origin `fetch` must send `credentials: "include"`, because the flow is tied to that browser by a cookie. A `return_to` that your app didn't register gets a `400`.
 
-| Variable                 | Purpose                                                                   |
-| ------------------------ | ------------------------------------------------------------------------- |
-| `WORKOS_API_KEY`         | Server-side secret from the WorkOS dashboard.                             |
-| `WORKOS_CLIENT_ID`       | Identifies the AuthKit application.                                       |
-| `WORKOS_REDIRECT_URI`    | Where AuthKit returns the user. Must point at `/v1/auth/workos/callback`. |
-| `WORKOS_COOKIE_PASSWORD` | 32+ character secret used to seal session cookies.                        |
+2. **The person signs in on AuthKit.** AuthKit returns them to the API, which finds or creates their record.
 
-### Sign out
+3. **The API sends the browser to your `return_to`**, with the token in the fragment:
 
-`POST /v1/auth/workos/logout` revokes the WorkOS session. Clear the local token afterwards so subsequent requests are unauthenticated.
+   ```
+   https://your-app.example/auth/callback#access_token=...&person_id=...&is_new_user=...&expires_in=...
+   ```
+
+   A fragment never reaches a server log. Read it, keep the token, and remove it from the address.
 
 <Aside type="note">
-  WorkOS AuthKit is the *only* sign-in path now—the legacy Stytch email/OTP flow (`/v1/auth/otp/*`, `/v1/auth/exchange`, `/v1/auth/refresh`) has been removed entirely. Accounts created before the migration keep a legacy `stytchUserId` on their person record, but it's read-only and never used to authenticate.
+  An app that anyone can register gets a **short token that reaches only
+  `/v1/auth`**: enough for `GET /v1/auth/me` to say who signed in. Every other
+  namespace answers `403`. Nyuchi's own apps get the full token.
 </Aside>
 
-## Using the platform JWT
-
-Send the token as a bearer credential. The same token works for every `/v1/*` namespace, because it carries the person id in `sub`.
+## Send the token
 
 ```bash
-curl https://api.nyuchi.com/v1/identity/me \
+curl https://api.nyuchi.com/v1/auth/me \
   -H "Authorization: Bearer $ACCESS_TOKEN"
 ```
 
-There's no refresh endpoint—the token is valid for 30 days (1 year for native clients). When it expires, send the user through `/v1/auth/workos/login` again; AuthKit's own session usually makes that instant with no re-prompt.
+## Keep the person signed in
+
+WorkOS decides how long a sign-in lasts. For Nyuchi's own apps, the API holds the WorkOS session in a sealed cookie on its own host:
+
+- `POST /v1/auth/workos/refresh`, with cookies, returns a new `access_token`. Call it when the token is about to expire or a request gets a `401`. A `401` from this route means the session is over, so sign in again. A `503` means WorkOS couldn't be reached: keep the session and try again.
+- `POST /v1/auth/workos/logout` ends the session and returns a `logout_url`. Send the browser there.
+
+Other apps send the person through the login route again. AuthKit often remembers them, so they don't have to type anything.
+
+## Check a token yourself
+
+A service that only checks tokens doesn't need a secret. Read the public keys at [`/.well-known/jwks.json`](https://api.nyuchi.com/.well-known/jwks.json), and the issuer and algorithm at [`/.well-known/openid-configuration`](https://api.nyuchi.com/.well-known/openid-configuration). `AUTH.md` has working code, and says what changes while the API moves to those keys.
+
+## Endpoints
+
+**Sign-in** says what a request must carry: `Person` is a [platform token](/api/authentication/), `Key` is an [API key](/api/api-keys/) or the machine token made from one, `Optional` answers anyone and may show more to a caller it knows, and `None` ignores credentials. A field in **bold** is required.
+
+{/* endpoints /v1/auth */}
+
+| Method | Path                         | Sign-in       | What it does                                                                                                                                                                                                                                          | Takes                                                                                                                                |
+| ------ | ---------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET`  | `/v1/auth/me`                | Person or Key | Get the current authenticated user's profile from identity.persons.                                                                                                                                                                                   |                                                                                                                                      |
+| `POST` | `/v1/auth/token`             | None          | Exchange an API key pair for a short-lived token.                                                                                                                                                                                                     | Body: **`grant_type`**, **`client_id`**, **`client_secret`**, `scope`, `subject_token`, `subject_token_type`, `requested_token_type` |
+| `GET`  | `/v1/auth/workos/callback`   | None          | Exchange the AuthKit `code` for a platform JWT.                                                                                                                                                                                                       | Query: **`code`**, `state`, `allow_direct_token_response`                                                                            |
+| `GET`  | `/v1/auth/workos/login`      | None          | Return the AuthKit hosted-login URL.                                                                                                                                                                                                                  | Query: `return_to`, `client_id`, `redirect`                                                                                          |
+| `GET`  | `/v1/auth/workos/login-link` | Person or Key | Return the AuthKit hosted-login URL for linking an _additional_ sign-in identity to the caller's existing person — e.g. a work email alongside a personal one, mirroring how the same real person uses different identities for different workspaces. | Query: **`return_to`**, `client_id`, `redirect`                                                                                      |
+| `GET`  | `/v1/auth/workos/logout`     | None          | Return the WorkOS-hosted logout URL for the given session_id.                                                                                                                                                                                         | Query: **`session_id`**, `return_to`, `client_id`                                                                                    |
+| `POST` | `/v1/auth/workos/logout`     | None          | Sign out everywhere.                                                                                                                                                                                                                                  | Query: `return_to`, `client_id`                                                                                                      |
+| `POST` | `/v1/auth/workos/refresh`    | None          | Mint a fresh platform JWT while the WorkOS session is still valid.                                                                                                                                                                                    |                                                                                                                                      |
+
+{/* end endpoints */}
+
+### Sign-in apps
+
+{/* endpoints /v1/auth-apps */}
+
+| Method   | Path                                   | Sign-in       | What it does                                            | Takes                                              |
+| -------- | -------------------------------------- | ------------- | ------------------------------------------------------- | -------------------------------------------------- |
+| `GET`    | `/v1/auth-apps`                        | Person or Key | List a workspace's sign-in apps.                        | Query: **`entity_id`**                             |
+| `POST`   | `/v1/auth-apps`                        | Person or Key | Register a "Sign in with Nyuchi" app under a workspace. | Body: **`name`**, **`entity_id`**, `redirect_uris` |
+| `DELETE` | `/v1/auth-apps/{app_id}`               | Person or Key | Revoke auth app.                                        |                                                    |
+| `PATCH`  | `/v1/auth-apps/{app_id}/redirect-uris` | Person or Key | Update redirect uris.                                   | Body: `redirect_uris`                              |
+
+{/* end endpoints */}
 
 ## Next steps
 
-- Review the [API overview](/api/overview) for the full list of namespaces.
-- Create [API keys](/api/api-keys) in the console for programmatic access.
-- Read [security and rate limits](/api/security) before going live—`/v1/auth/workos/*` is rate limited per IP.
+- See the [API overview](/api/overview/) for the namespaces.
+- Read [security and rate limits](/api/security/) before you go to production.

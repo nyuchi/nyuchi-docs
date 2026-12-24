@@ -1,83 +1,104 @@
 ---
 title: Commerce API
-description: Endpoints for BushTrade products, businesses, offers, inquiries, and scam reports.
+description: Products, businesses, offers and inquiries, and the plans and verification checks Nyuchi sells.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
-The commerce namespace exposes the BushTrade product surface—local businesses, products and offers, buyer inquiries, and scam reports. It is backed by the `mukoko_bushtrade_db` Supabase project.
-
-Use these endpoints when building consumer or partner experiences that browse listings, accept inquiries, or surface trust signals.
+The commerce namespace holds two things: the marketplace (products, local businesses, offers, inquiries and scam reports) and what Nyuchi itself sells (plans and verification checks).
 
 **Base path:** `/v1/commerce`
-
-## Endpoints
-
-| Method | Path                                    | Auth     | Purpose                                                   |
-| ------ | --------------------------------------- | -------- | --------------------------------------------------------- |
-| `GET`  | `/v1/commerce/products`                 | Optional | List products. Supports `business_id`, `limit`, `offset`. |
-| `GET`  | `/v1/commerce/products/{product_id}`    | Optional | Fetch a single product.                                   |
-| `POST` | `/v1/commerce/products`                 | Required | Create a product owned by the caller.                     |
-| `GET`  | `/v1/commerce/businesses`               | Optional | List local businesses.                                    |
-| `GET`  | `/v1/commerce/businesses/{business_id}` | Optional | Fetch a single business.                                  |
-| `GET`  | `/v1/commerce/offers`                   | Optional | List offers. Supports `product_id`.                       |
-| `POST` | `/v1/commerce/inquiries`                | Required | Send an inquiry against a product or business.            |
-| `POST` | `/v1/commerce/scam-reports`             | Required | Report a product, business, or offer for review.          |
 
 ## List products
 
 ```bash
-curl "https://api.nyuchi.com/v1/commerce/products?limit=20"
+curl "https://api.nyuchi.com/v1/commerce/products?q=honey&limit=20"
 ```
 
-```json
-{
-  "data": [
-    { "id": "p_01", "name": "Honey 500g", "price": 4.5, "currency": "USD", "business_id": "b_42" }
-  ],
-  "count": 1
-}
-```
+A list answers `{"data": [...], "count": 20}`, where `count` is how many are in this answer. For the next page, raise `offset` by `limit`.
 
-## Create a product
+## List a product for sale
+
+Without `business_id` you sell as yourself. With one, you must be a founder or admin of that business.
 
 ```bash
 curl -X POST https://api.nyuchi.com/v1/commerce/products \
-  -H "Authorization: Bearer $TOKEN" \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Honey 500g",
     "description": "Wild forest honey, harvested in Mashonaland.",
     "price": 4.5,
-    "currency": "USD",
-    "business_id": "b_42"
+    "currency": "USD"
   }'
 ```
 
-The caller's identity is recorded as `created_by` automatically.
-
-## Submit an inquiry
-
-Inquiries always belong to the authenticated person.
+## Ask a seller
 
 ```bash
 curl -X POST https://api.nyuchi.com/v1/commerce/inquiries \
-  -H "Authorization: Bearer $TOKEN" \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{ "product_id": "p_01", "message": "Do you ship to Bulawayo?" }'
+  -d '{ "product_id": "<product id>", "message": "Do you ship to Bulawayo?" }'
 ```
 
 ## Report a scam
 
-`target_type` must be `product`, `business`, or `offer`. The reporter is recorded automatically.
+`target_type` is `product`, `business` or `offer`.
 
 ```bash
 curl -X POST https://api.nyuchi.com/v1/commerce/scam-reports \
-  -H "Authorization: Bearer $TOKEN" \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{ "target_type": "product", "target_id": "p_01", "reason": "Listed at impossible price." }'
+  -d '{ "target_type": "product", "target_id": "<product id>", "reason": "Listed at an impossible price." }'
 ```
 
-<Aside type="caution">
-  Row-level security is currently disabled on `commerce.*` tables. The router enforces auth in code today; database policies will replace that enforcement before public release. Treat write endpoints as authenticated-only and do not expose service keys to clients.
-</Aside>
+## Buy a plan
+
+`GET /v1/commerce/catalogue` lists the plans, their prices and what each unlocks. To buy one, ask for a quote, which holds the price for 15 minutes, then subscribe with it. The price is paid from a [wallet](/api/pay/).
+
+```bash
+curl -X POST https://api.nyuchi.com/v1/commerce/quotes \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "product": "<plan>", "currency": "USD" }'
+
+curl -X POST https://api.nyuchi.com/v1/commerce/subscriptions \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "plan": "<plan>", "quoteId": "<quote id>", "currency": "USD" }'
+```
+
+## Endpoints
+
+**Sign-in** says what a request must carry: `Person` is a [platform token](/api/authentication/), `Key` is an [API key](/api/api-keys/) or the machine token made from one, `Optional` answers anyone and may show more to a caller it knows, and `None` ignores credentials. A field in **bold** is required.
+
+{/* endpoints /v1/commerce */}
+
+| Method   | Path                                               | Sign-in       | What it does                                                                                                                     | Takes                                                                                                                 |
+| -------- | -------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/v1/commerce/businesses`                          | Optional      | Public local businesses, newest first.                                                                                           | Query: `q`, `category`, `place_id`, `country`, `limit`, `offset`                                                      |
+| `GET`    | `/v1/commerce/businesses/{business_id}`            | Optional      | One public local business, by id or slug.                                                                                        |                                                                                                                       |
+| `GET`    | `/v1/commerce/catalogue`                           | None          | Public.                                                                                                                          |                                                                                                                       |
+| `GET`    | `/v1/commerce/checks`                              | Key           | List checks.                                                                                                                     | Query: **`subjectType`**, **`subjectId`**                                                                             |
+| `POST`   | `/v1/commerce/checks`                              | Key           | Pay for a verification check from a wallet, for Kweli's verification service, which has authenticated `personId`.                | Body: **`product`**, **`subjectType`**, **`subjectId`**, **`personId`**, **`currency`**, **`quoteId`**, **`payFrom`** |
+| `POST`   | `/v1/commerce/checks/{purchase_id}/case`           | Key           | Record the verification case a paid check opened (`open`, with its `caseRef`) and its outcome (`passed`, `failed`, `cancelled`). | Body: **`state`**, `caseRef`                                                                                          |
+| `POST`   | `/v1/commerce/checks/quote`                        | Key           | For Kweli's verification service.                                                                                                | Body: **`product`**, **`currency`**                                                                                   |
+| `POST`   | `/v1/commerce/inquiries`                           | Person or Key | Create inquiry.                                                                                                                  | Body: **`message`**, `product_id`, `business_id`                                                                      |
+| `GET`    | `/v1/commerce/offers`                              | Optional      | List offers.                                                                                                                     | Query: `product_id`, `limit`, `offset`                                                                                |
+| `GET`    | `/v1/commerce/orders`                              | Person or Key | List orders.                                                                                                                     | Query: `limit`, `offset`                                                                                              |
+| `GET`    | `/v1/commerce/orders/{order_id}`                   | Person or Key | Get order.                                                                                                                       |                                                                                                                       |
+| `GET`    | `/v1/commerce/products`                            | Optional      | List products.                                                                                                                   | Query: `status`, `product_type`, `seller`, `q`, `limit`, `offset`                                                     |
+| `POST`   | `/v1/commerce/products`                            | Person or Key | List a product.                                                                                                                  | Body: **`name`**, `description`, `price`, `currency`, `business_id`, `reason`                                         |
+| `DELETE` | `/v1/commerce/products/{product_id}`               | Person or Key | Take a product down.                                                                                                             | Body: `reason`                                                                                                        |
+| `GET`    | `/v1/commerce/products/{product_id}`               | Optional      | Fetch a product by string-UUID `_id`, falling back to its slug.                                                                  |                                                                                                                       |
+| `PATCH`  | `/v1/commerce/products/{product_id}`               | Person or Key | Edit a product.                                                                                                                  | Body: `name`, `description`, `price`, `currency`, `status`, `reason`                                                  |
+| `POST`   | `/v1/commerce/quotes`                              | Person        | What a product costs in a currency now, locked for 15 minutes.                                                                   | Body: **`product`**, **`currency`**                                                                                   |
+| `POST`   | `/v1/commerce/scam-reports`                        | Person or Key | Report scam.                                                                                                                     | Body: **`target_type`**, **`target_id`**, **`reason`**                                                                |
+| `GET`    | `/v1/commerce/subscriptions`                       | Person        | The caller's effective plan, and every entity whose plan they can see or manage (their family first).                            |                                                                                                                       |
+| `POST`   | `/v1/commerce/subscriptions`                       | Person        | Buy a plan (or upgrade) for an entity, paid from a wallet now.                                                                   | Body: **`plan`**, **`quoteId`**, **`currency`**, `entityId`, `payFrom`                                                |
+| `GET`    | `/v1/commerce/subscriptions/{entity_id}`           | Person        | Get subscription.                                                                                                                |                                                                                                                       |
+| `POST`   | `/v1/commerce/subscriptions/{entity_id}/cancel`    | Person        | Stop renewing.                                                                                                                   |                                                                                                                       |
+| `POST`   | `/v1/commerce/subscriptions/{entity_id}/downgrade` | Person        | Schedule a lower plan for the next renewal (priced then), or clear it.                                                           | Body: **`plan`**                                                                                                      |
+| `GET`    | `/v1/commerce/subscriptions/{entity_id}/events`    | Person        | The plan's audit trail (who changed what, when).                                                                                 |                                                                                                                       |
+| `DELETE` | `/v1/commerce/subscriptions/{entity_id}/payer`     | Person        | Stop the caller's own wallet renewing this plan.                                                                                 |                                                                                                                       |
+
+{/* end endpoints */}
