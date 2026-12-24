@@ -22,6 +22,15 @@ not_found_handling = "404-page"
 run_worker_first = true
 
 [observability]
+# Addresses can carry sign-in codes, so records keep none of their query.
+redact_query_string = true
+enabled = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+
+[observability.issues]
 enabled = true
 
 # Uses the shared "Nyuchi Internal Tools" WorkOS Connect app (same one

@@ -4,6 +4,12 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Changed — Cloudflare logs, traces and issues are on (2026-12-24)
+
+- The Workers' logs, traces and issues are on. A trace covers one request in
+  ten, and stored addresses keep no query, because one can carry a sign-in
+  code or an email.
+
 ### Fixed — the API pages describe the API that is live (2026-12-23)
 
 - The API pages were months behind: they said that weather and pay were not built, that sign-in tokens can't be refreshed, that `api.mukoko.com` doesn't exist, and they sent callers to two routes that don't exist (`/v1/identity/me` and `/v1/api-keys/{key_id}/redirect-uris`). All eleven are rewritten.

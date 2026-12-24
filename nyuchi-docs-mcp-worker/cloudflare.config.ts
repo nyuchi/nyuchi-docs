@@ -28,7 +28,13 @@ export default defineConfig({
     triggers: [
       triggers.fetch({ pattern: "docs.nyuchi.com/mcp*", zone: "nyuchi.com" }),
     ],
-    observability: { enabled: true },
+    observability: {
+      enabled: true,
+      // Addresses can carry sign-in codes, so records keep none of their query.
+      redactQueryString: true,
+      traces: { enabled: true, headSamplingRate: 0.1 },
+      issues: { enabled: true },
+    },
     env: {
       TOP_K: bindings.text("5"),
       ALLOWED_ORIGINS: bindings.text(
