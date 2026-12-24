@@ -45,4 +45,13 @@ binding = "FEEDBACK"
 id = "9c5af0b28d5c4706840c492b2e3f47e8"
 
 [observability]
+# Addresses can carry sign-in codes, so records keep none of their query.
+redact_query_string = true
+enabled = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+
+[observability.issues]
 enabled = true
