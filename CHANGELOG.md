@@ -4,6 +4,10 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Changed — merges don't wait for the owner, and take nothing newer away (2026-12-26)
+
+- The engineering guide has a new section, Merging without waiting, and without regressions: whoever opened a pull request merges it as soon as it is ready, only a major version waits for the owner, and an older branch catches up with `main` and removes nothing newer. The contributing page and the playbooks agree with it.
+
 ### Changed — every piece of work has an issue (2026-12-26)
 
 - The engineering guide, the contributing page and the playbooks carry the owner's rule: every piece of work, whatever its size, has an issue in the repo that owns it before it starts, and every pull request names it. `No issue: <reason>` is for a typo only. The guide no longer says that the `issue attached` check fails; it warns.

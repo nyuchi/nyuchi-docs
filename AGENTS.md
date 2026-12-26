@@ -480,10 +480,44 @@ Load the Mzizi **dev skills** before starting work:
 - **Progress reports.** All dev work runs on a 10-minute
   progress-report loop (`progress-report` skill): measured bars, what
   changed, and a final "Needs you:" line. Report ticks never publish,
-  release, merge or deploy without the owner's approval.
+  release or deploy without the owner's approval; a merge follows
+  [Merging](#merging-without-waiting-and-without-regressions).
 - **Merge gate.** Merge only when the work is complete, CI is green,
   it's verified at runtime, and `/code-review` has run with findings
   resolved.
+
+## Merging without waiting, and without regressions
+
+- **A PR merges without the owner** (owner, 2026-12-26: "merging should
+  happen without me"). Whoever opened it merges it as soon as it is
+  ready. Don't leave finished work waiting as a draft.
+- **Ready means all of this:** it names its issue, the branch is up to
+  date with `main`, every check is green, every review comment is dealt
+  with, and the regression check below is done.
+- **Only a major version waits for the owner.** This rule is about who
+  merges. The [owner-only list](https://docs.nyuchi.com/playbooks/agents/#the-decisions) still
+  holds, so does a hold the owner has put on a repo, and a minor, which
+  puts a site live, is still made by a person.
+- **No regressions** (owner, 2026-12-26). An older branch or session
+  never removes a newer feature and never breaks newer code or setup.
+- **Catch up first.** Before you go on with older work, fetch and merge
+  `main` into your branch. In a conflict keep both sides. Where only one
+  can stay, the newer one on `main` does, unless your issue is about
+  changing it. Never force-push over someone else's commits.
+- **Read what the merge takes away.** Just before you merge, compare with
+  the current `main` and read every removed line:
+
+  ```sh
+  git fetch origin main
+  git diff origin/main HEAD
+  ```
+
+  A feature, test, setting, dependency version or workflow pin that is on
+  `main` and that your issue doesn't ask to remove goes back in before
+  the merge.
+
+- **If a merge did take something away,** put it back in a new PR at
+  once, with an issue that says what was lost.
 
 ## Branch ownership and landing
 
