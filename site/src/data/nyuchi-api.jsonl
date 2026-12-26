@@ -319,7 +319,7 @@
 {"method":"POST","path":"/v1/places/{place_id}/blasts","signIn":"Person or Key","does":"Queue a message to a place's audience.","query":[],"body":["subject*","body*","audience","scheduled_at"]}
 {"method":"POST","path":"/v1/places/{place_id}/claim","signIn":"Person or Key","does":"Claim to represent a place.","query":[],"body":["on_behalf_of_entity_id","message","evidence_urls","evidence_ids"]}
 {"method":"GET","path":"/v1/places/{place_id}/contributions","signIn":"Person or Key","does":"Get edit suggestions for a place.","query":["status"],"body":null}
-{"method":"POST","path":"/v1/places/{place_id}/contributions","signIn":"Person or Key","does":"Suggest an edit to an existing place (like Google Maps edits).","query":[],"body":["field*","suggested_value*","source","notes"]}
+{"method":"POST","path":"/v1/places/{place_id}/contributions","signIn":"Person or Key","does":"Suggest a change to a listed place.","query":[],"body":["field*","suggested_value*","contact_basis","notes"]}
 {"method":"GET","path":"/v1/places/{place_id}/profile","signIn":"None","does":"The public profile of an active place, by id or slug, for Mukoko Kweli (kweli.mukoko.com/p/{slug}).","query":["limit"],"body":null}
 {"method":"GET","path":"/v1/places/{place_id}/profile/{section}","signIn":"None","does":"One page of one place profile section.","query":["cursor","limit"],"body":null}
 {"method":"POST","path":"/v1/places/{place_id}/reject","signIn":"Person or Key","does":"Reject a place contribution.","query":[],"body":null}
@@ -416,9 +416,10 @@
 {"method":"POST","path":"/v1/verification/mukoko/cases","signIn":"Person or Key","does":"Ask Mukoko to verify you (an identity document) or a business you run (its registration).","query":[],"body":["case_type*","entity_id","document_class","message","evidence_ids*"]}
 {"method":"POST","path":"/v1/verification/mukoko/cases/{case_id}/resubmit","signIn":"Person or Key","does":"Answer a reviewer's needs-more-info request.","query":[],"body":["message","evidence_ids"]}
 {"method":"POST","path":"/v1/verification/mukoko/cases/{case_id}/withdraw","signIn":"Person or Key","does":"Withdraw your own open case.","query":[],"body":null}
-{"method":"GET","path":"/v1/verification/mukoko/cases/mine","signIn":"Person or Key","does":"The caller's own cases and place claims, newest first.","query":[],"body":null}
+{"method":"GET","path":"/v1/verification/mukoko/cases/mine","signIn":"Person or Key","does":"The caller's own cases, place claims and suggested place changes, newest first.","query":[],"body":null}
 {"method":"POST","path":"/v1/verification/mukoko/review/cases/{case_id}/decide","signIn":"Person or Key","does":"A Mukoko reviewer moves a case along.","query":[],"body":["decision*","reason_code","note","applicant_note","document_class"]}
-{"method":"POST","path":"/v1/verification/mukoko/review/claims/{claim_id}/decide","signIn":"Person or Key","does":"Approve or reject a place or business claim.","query":[],"body":["decision*","note"]}
+{"method":"POST","path":"/v1/verification/mukoko/review/changes/{change_id}/decide","signIn":"Person or Key","does":"A moderator approves or rejects a change someone suggested to a place, or undoes one that was approved.","query":[],"body":["decision*","reason_code","confirmed_with_place"]}
+{"method":"POST","path":"/v1/verification/mukoko/review/claims/{claim_id}/decide","signIn":"Person or Key","does":"Approve or reject a claim on a place.","query":[],"body":["decision*","note"]}
 {"method":"GET","path":"/v1/verification/mukoko/review/queue","signIn":"Person or Key","does":"The Mukoko review queue, oldest first.","query":["kind","status","limit","offset"],"body":null}
 {"method":"GET","path":"/v1/verification/nyuchi/review/developer","signIn":"Person or Key","does":"The Nyuchi review queue.","query":["status","limit","offset"],"body":null}
 {"method":"POST","path":"/v1/verification/nyuchi/review/developer/{application_id}/decide","signIn":"Person or Key","does":"A Nyuchi reviewer moves an application along.","query":[],"body":["action*","reason_code","note","applicant_note","approved_scopes","approved_monthly_request_limit"]}

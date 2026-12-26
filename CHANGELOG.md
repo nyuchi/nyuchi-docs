@@ -4,6 +4,11 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Fixed — the Kweli routes read as the live API has them (2026-12-26)
+
+- **Every endpoint** follows the API's change of 2026-12-25: a new route to decide a suggested place change, `contact_basis` in place of `source` when suggesting one, and new wording for a person's own cases and for claim decisions. The daily `api-drift` check had failed on these four rows.
+- **Venue verification** says what approving a claim does now (the place goes to the claimant's organisation; no tier moves) and how suggested changes are sent, followed and decided.
+
 ### Fixed — the docs MCP server deploys again (2026-12-26)
 
 - The Rust server (`nyuchi-docs-mcp-rs`) has served `docs.nyuchi.com/mcp` since 2026-12-04, but it was only ever deployed by hand. A merge that changes `rust/` now deploys it (`rust/scripts/deploy.sh`), then checks that the live server runs that commit and answers a question.
