@@ -177,8 +177,10 @@ No personal names, no ticket-number-only branches.
 
 - **Title**: Conventional Commits format. The PR title is what
   becomes the commit message on `main` for squash-merges.
-- **Description**: explain the _why_, not just the _what_. Link to
-  the issue it resolves (`Closes #123`) or to any related discussion.
+- **Description**: explain the _why_, not just the _what_. Name
+  its issue: `Closes #123` when the merge completes it, `Refs #123` when
+  it covers part of it. Every piece of work has one, opened before the
+  work starts.
 - **Checklist**: the repo's PR template will prompt you through it —
   fill it honestly.
 - **Small is better**: aim for PRs under ~400 lines of diff. Split

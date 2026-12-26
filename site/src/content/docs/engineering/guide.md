@@ -470,19 +470,31 @@ these org rules are your ground truth.
 
 ---
 
-## Track big work in GitHub issues
+## Every piece of work has an issue
 
-Any substantial build, migration, investigation or multi-step task
-gets a GitHub issue in the repo that owns it — before or as work
-starts — so another session, agent or person can pick it up.
+Every piece of work, whatever its size, has a GitHub issue in the repo
+that owns it, and every PR is tied to its issue (owner, 2026-12-26).
+Otherwise two sessions do the same work and nobody can see why a PR
+exists.
 
-- The issue holds the goal, the owner's decisions (verbatim where
-  given), the plan, acceptance criteria, owner-only steps and links.
-- Every PR is attached to its issue, and the "Org lint" check
-  (`issue attached`) fails without it. Put `Closes #n` in the
-  description when the merge completes the issue, so GitHub closes it
-  on merge. Use `Refs #n` for partial work (the issue stays open), or
-  `No issue: <reason>` for a trivial change. Bot PRs are exempt.
+- **Look first.** Search the repo's open and closed issues and its open
+  PRs. If one fits, use it, and say in a comment that you are on it.
+- **Open one before the work starts** if none fits. For small work, one
+  or two lines are enough: what is wanted, and when it is done. For a
+  build, a migration, an investigation or anything with several steps,
+  the issue also holds the owner's decisions (verbatim where given), the
+  plan, acceptance criteria, owner-only steps and links.
+- **Tie every PR to it.** Put `Closes #n` in the description when the
+  merge completes the issue, so GitHub closes it on merge. Use `Refs #n`
+  when the PR covers only part of it, and the issue stays open.
+- **Something else you find along the way gets its own issue.** Don't
+  slip it into the PR you have open.
+- `No issue: <reason>` is for a typo and nothing more. Bot PRs are
+  exempt.
+- The "Org lint" check (`issue attached`) warns when a PR names no
+  issue. It doesn't block the merge, so check it yourself.
+- A security vulnerability never goes in a public issue. Report it as
+  `SECURITY.md` says.
 - Every PR lands on the default branch, so a `Closes #n` in the
   description closes its issue on merge.
 - Post progress, decisions and a hand-off note (what's done, what's
