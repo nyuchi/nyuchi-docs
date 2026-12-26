@@ -7,12 +7,13 @@ sidebar:
 
 ## 3.1 How tagging works
 
-Every merge to `main` is a release; the merged PR's title decides the bump
-(`fix:`, `chore:`, `docs:`, `ci:` patch; `feat:` minor). Nobody labels a PR.
+Every merge to `main` is a patch, whatever its title. A minor or a major is
+made by hand, by the owner, and only that puts a site live (owner,
+2026-12-26).
 
 1. A repo's `.github/workflows/release.yml` calls
    `nyuchi/.github/.github/workflows/reusable-trunk-release.yml@<40-hex>`,
-   pinned by SHA. It reads the merged PR's title, computes the next version
+   pinned by SHA. It computes the next patch
    (the `next-version` action) and pushes an annotated `v<version>` tag and a
    GitHub release with generated notes.
 2. A tag pushed with the run's `GITHUB_TOKEN` starts **no** downstream
@@ -20,9 +21,11 @@ Every merge to `main` is a release; the merged PR's title decides the bump
    minutes by `auto-release.yml`, as the enterprise `bundu-release` app (its
    key lives only in the `org-release` environment); app tags do start
    `on: push: tags` workflows. `AUTO_RELEASE=off` opts a repo out.
-3. A **major** is made by hand, by the owner: the repo's release workflow
-   from the Actions tab with `bump: major`. A `feat!:` or `fix!:` title is
-   refused on purpose. Agents never set a major and never renumber a release.
+3. A **minor** or a **major** is made by hand, by the owner: the repo's
+   release workflow from the Actions tab, or _Go live_ (`go-live.yml`) for a
+   site on Vercel, which also moves the live domains to the release. A
+   `feat!:` or `fix!:` title is refused on purpose. Agents never make a minor
+   or a major unless the owner asks for that release, and never renumber one.
 
 Check a merge's result with `gh release list -R <owner>/<repo> --limit 3`.
 

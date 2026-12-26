@@ -4,6 +4,10 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Changed — only a minor or a major puts a site live (2026-12-26)
+
+- The engineering guide, the contributing page and the release playbooks carry the owner's new release rule: every merge is a patch, a person makes a minor or a major, and only that puts a site on Vercel live. Pull requests get no Vercel build unless the last commit message holds `[preview]`.
+
 ### Changed — Cloudflare logs, traces and issues are on (2026-12-24)
 
 - The Workers' logs, traces and issues are on. A trace covers one request in

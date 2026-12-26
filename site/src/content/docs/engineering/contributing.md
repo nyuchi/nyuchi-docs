@@ -222,15 +222,14 @@ Every release follows the org policy
 ([#80](https://github.com/nyuchi/.github/issues/80)):
 
 - **Trunk-based, `main` only.** There is no `staging` branch.
-- **A merge to `main` titled `fix:`, `chore:`, `docs:` or `ci:` is a
-  PATCH** (x.y.z → x.y.z+1). It is tagged automatically.
-- **A merge to `main` titled `feat:` is a MINOR** (x.y.z → x.y+1.0).
-- **A MAJOR is manual only**: the owner runs the release workflow with
-  `bump: major`. Automation never makes one.
+- **A merge to `main` is a PATCH** (x.y.z → x.y.z+1), whatever its title.
+  It is tagged automatically.
+- **A MINOR (x.y.z → x.y+1.0) or a MAJOR is made by hand**: the owner runs
+  the release workflow and picks it. Automation never makes one.
+- **Only a minor or a major puts a site live.** On Vercel a patch is built
+  once, at its own address. See the engineering guide, Versioning.
 - Minor and patch have no upper limit: patch 999 is followed by patch
-  1000, minor 999 by minor 1000. Only a major is manual.
-- `workflow_dispatch` on a release workflow takes
-  `bump: patch|minor|major` as a manual override.
+  1000, minor 999 by minor 1000.
 
 There are no version labels. Released versions are never renumbered.
 The calculator is
