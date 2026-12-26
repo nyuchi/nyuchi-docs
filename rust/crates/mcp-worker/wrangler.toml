@@ -1,16 +1,15 @@
 # nyuchi-docs-mcp-rs: the Rust (workers-rs) port of nyuchi-docs-mcp-worker.
 #
-# Deployed ALONGSIDE the TypeScript Worker (name "nyuchi-docs-mcp"), which keeps
-# serving docs.nyuchi.com/mcp* until the route is flipped (see
-# docs/rust-port-runbook.md). It is always reachable on its own workers.dev host,
-# nyuchi-docs-mcp-rs.nyuchi.workers.dev/mcp, which is where parity is verified.
+# Serves docs.nyuchi.com/mcp* since 2026-12-04. The TypeScript Worker (name
+# "nyuchi-docs-mcp") stays deployed as the fallback. This one is also reachable on
+# its own workers.dev host, nyuchi-docs-mcp-rs.nyuchi.workers.dev/mcp.
 name = "nyuchi-docs-mcp-rs"
 main = "build/worker/shim.mjs"
 compatibility_date = "2026-03-27"
 account_id = "125a2dfbc21f76a25c980609609e8218"
 workers_dev = true
 
-# No `routes` here on purpose: the route flip is a separate, recorded step.
+# No `routes` here on purpose: scripts/route.sh moves the route between the two.
 
 [build]
 command = "worker-build --release"
