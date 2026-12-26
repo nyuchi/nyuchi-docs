@@ -9,6 +9,10 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 - **Every endpoint** follows the API's change of 2026-12-25: a new route to decide a suggested place change, `contact_basis` in place of `source` when suggesting one, and new wording for a person's own cases and for claim decisions. The daily `api-drift` check had failed on these four rows.
 - **Venue verification** says what approving a claim does now (the place goes to the claimant's organisation; no tier moves) and how suggested changes are sent, followed and decided.
 
+### Changed — every piece of work has an issue (2026-12-26)
+
+- The engineering guide, the contributing page and the playbooks carry the owner's rule: every piece of work, whatever its size, has an issue in the repo that owns it before it starts, and every pull request names it. `No issue: <reason>` is for a typo only. The guide no longer says that the `issue attached` check fails; it warns.
+
 ### Fixed — the docs MCP server deploys again (2026-12-26)
 
 - The Rust server (`nyuchi-docs-mcp-rs`) has served `docs.nyuchi.com/mcp` since 2026-12-04, but it was only ever deployed by hand. A merge that changes `rust/` now deploys it (`rust/scripts/deploy.sh`), then checks that the live server runs that commit and answers a question.
