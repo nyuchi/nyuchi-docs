@@ -1,8 +1,12 @@
 /**
  * Worker configuration for @cloudflare/vite-plugin 2 and the `cf` CLI.
  *
- * Plugin 2 no longer reads wrangler.toml; this file replaces it. Every value
- * below is carried over unchanged from the old wrangler.toml.
+ * Plugin 2 no longer reads wrangler.toml; this file replaces it.
+ *
+ * This Worker is the fallback for `nyuchi-docs-mcp-rs` (rust/), which has served
+ * docs.nyuchi.com/mcp* since 2026-12-04. No route is declared here on purpose:
+ * two Workers can't hold one route, so declaring it fails every deploy. To send
+ * the route back here, run `rust/scripts/route.sh rollback`.
  *
  * Secrets are not declared here on purpose: WORKOS_ISSUER (required),
  * INTERNAL_FETCH_KEY and GITHUB_TOKEN stay as Worker secrets set with
@@ -11,7 +15,7 @@
  * it is, no bearer token verifies and internal content stays hidden (fail
  * closed) while public docs still answer.
  */
-import { bindings, defineConfig, triggers } from "cf/config";
+import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
   accountId: "125a2dfbc21f76a25c980609609e8218",
@@ -20,14 +24,9 @@ export default defineConfig({
     entrypoint: "src/worker.ts",
     compatibilityDate: "2026-03-27",
     compatibilityFlags: ["nodejs_compat"],
-    // Also always reachable at nyuchi-docs-mcp.nyuchi.workers.dev/mcp — use
-    // that to isolate zone-level issues (see the agent-readiness skill).
+    // Reachable at nyuchi-docs-mcp.nyuchi.workers.dev/mcp.
     workersDev: true,
     previewUrls: true,
-    // Serve the MCP endpoint on the docs domain itself.
-    triggers: [
-      triggers.fetch({ pattern: "docs.nyuchi.com/mcp*", zone: "nyuchi.com" }),
-    ],
     observability: {
       enabled: true,
       // Addresses can carry sign-in codes, so records keep none of their query.

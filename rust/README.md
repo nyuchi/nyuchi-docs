@@ -1,7 +1,7 @@
 # Rust port of the docs Workers
 
 Rust (workers-rs) port of `nyuchi-docs-mcp-worker`, the MCP server at `docs.nyuchi.com/mcp`.
-The TypeScript Worker stays in place and untouched; this one runs alongside it.
+It has served that address since 2026-12-04. The TypeScript Worker stays deployed as the fallback.
 
 | Path                | What                                                                                                                                                                              |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -9,6 +9,7 @@ The TypeScript Worker stays in place and untouched; this one runs alongside it.
 | `crates/webcrypto`  | RS256 verification through the runtime's WebCrypto, tested in Node against jose-signed tokens.                                                                                    |
 | `crates/mcp-worker` | workers-rs adapter: AI Search, KV, fetch, WebCrypto RS256, logging. Worker name `nyuchi-docs-mcp-rs`.                                                                             |
 | `parity/`           | The parity contract: `cases.json` (229 requests), `scenarios.json` (mocked environments), `golden.json` (what the TypeScript Worker answered), the recorder, and `live-diff.mjs`. |
+| `scripts/deploy.sh` | Build, deploy and question the Worker (see below).                                                                                                                                |
 | `scripts/route.sh`  | One-command route flip and rollback.                                                                                                                                              |
 
 ## Checks
@@ -61,12 +62,9 @@ and `/mcp/.well-known/oauth-protected-resource` (404 until `WORKOS_ISSUER` is se
 
 ## Deploy and rollback
 
-Build and deploy with a current Wrangler (4.87 cannot run workers-rs 0.9 modules locally):
+A merge to `main` that changes `rust/` is deployed by Cloudflare Workers Builds, which runs
+`scripts/deploy.sh live`. Other branches run `scripts/deploy.sh preview`, which uploads a version
+without touching the live server. Both then check `/health` for the commit that was built and ask the
+server a question, so a server that doesn't answer fails the build.
 
-```sh
-cd crates/mcp-worker && npx wrangler@latest deploy
-```
-
-Flip and roll back the route with `scripts/route.sh flip` and `scripts/route.sh rollback`.
-Do not run `wrangler deploy` for the TypeScript Worker after a flip: its `routes` entry
-would take the route back.
+Move the route to the fallback and back with `scripts/route.sh rollback` and `scripts/route.sh flip`.

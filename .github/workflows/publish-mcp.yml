@@ -22,17 +22,24 @@
 # never passed to any step. After that first publish, configure the trusted
 # publisher on npmjs.com and delete the secret.
 #
-# Keep the versions in nyuchi-docs-mcp/package.json and server.json in
-# lockstep — this workflow refuses to publish if they drift.
+# The version is the release tag's: the org's release bot tags every merge as a
+# patch, and versions live in tags, so the step "Take the version from the tag"
+# writes it into nyuchi-docs-mcp/package.json and server.json before packing.
+# The versions committed in those two files are never published.
 #
-# Trigger: publish a GitHub release (tag e.g. mcp-v0.1.0), or run
-# manually via workflow_dispatch.
+# Trigger: a minor or a major release (vX.Y.0), which a person makes. The bot's
+# patch releases are skipped. To publish one again, run it by hand with its tag.
 name: Publish MCP
 
 on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: The minor or major release to publish, such as v0.13.0
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -40,11 +47,15 @@ permissions:
 
 jobs:
   publish:
+    if: github.event_name == 'workflow_dispatch' || endsWith(github.event.release.tag_name, '.0')
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: refs/tags/${{ inputs.tag || github.event.release.tag_name }}
 
       - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
@@ -69,13 +80,25 @@ jobs:
           npm install -g npm@11.21.0
           echo "node $(node --version), npm $(npm --version)"
 
-      - name: Check versions are in lockstep
+      - name: Take the version from the tag
         run: |
-          PKG=$(node -p "require('./nyuchi-docs-mcp/package.json').version")
-          SRV=$(node -p "require('./server.json').version")
-          SRVPKG=$(node -p "require('./server.json').packages[0].version")
-          echo "package=$PKG server.json=$SRV server.json.packages[0]=$SRVPKG"
-          test "$PKG" = "$SRV" && test "$PKG" = "$SRVPKG"
+          set -euo pipefail
+          if ! [[ "$TAG" =~ ^v([0-9]+\.[0-9]+\.0)$ ]]; then
+            echo "::error::$TAG is not a minor or a major release (vX.Y.0)"
+            exit 1
+          fi
+          export VERSION="${BASH_REMATCH[1]}"
+          node -e '
+            const fs = require("node:fs");
+            const write = (file, change) => {
+              const json = JSON.parse(fs.readFileSync(file, "utf8"));
+              change(json);
+              fs.writeFileSync(file, JSON.stringify(json, null, 2) + "\n");
+            };
+            const v = process.env.VERSION;
+            write("nyuchi-docs-mcp/package.json", (j) => { j.version = v; });
+            write("server.json", (j) => { j.version = v; j.packages[0].version = v; });'
+          echo "publishing $VERSION"
 
       - name: Install + test
         run: |

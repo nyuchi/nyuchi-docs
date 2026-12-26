@@ -4,6 +4,13 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Fixed — the docs MCP server deploys again (2026-12-26)
+
+- The Rust server (`nyuchi-docs-mcp-rs`) has served `docs.nyuchi.com/mcp` since 2026-12-04, but it was only ever deployed by hand. A merge that changes `rust/` now deploys it (`rust/scripts/deploy.sh`), then checks that the live server runs that commit and answers a question.
+- The TypeScript server's deploys failed from the same day, because its config still claimed that route. It no longer declares a route and stays deployed as the fallback. `rust/scripts/route.sh` now finds the route by its pattern; the id written in it no longer existed.
+- The npm bridge and the MCP registry entry take their version from the release tag and publish on a minor or a major. They had failed on every release, because the versions in `package.json` and `server.json` differed.
+- Removed the `Auto tag` workflow, which failed on every merge: the org's release bot already tags them.
+
 ### Changed — only a minor or a major puts a site live (2026-12-26)
 
 - The engineering guide, the contributing page and the release playbooks carry the owner's new release rule: every merge is a patch, a person makes a minor or a major, and only that puts a site on Vercel live. Pull requests get no Vercel build unless the last commit message holds `[preview]`.
