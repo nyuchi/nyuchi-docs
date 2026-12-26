@@ -28,7 +28,8 @@ command -v worker-build >/dev/null || cargo install --locked worker-build --vers
 
 # /health answers with this, so the live server names the commit it runs.
 crate="$(sed -n 's/^version = "\(.*\)"$/\1/p' ../../Cargo.toml | head -n 1)"
-commit="${WORKERS_CI_COMMIT_SHA:-$(git rev-parse HEAD)}"
+# Not WORKERS_CI_COMMIT_SHA: a build started by hand puts a branch name in it.
+commit="$(git rev-parse HEAD)"
 export NYUCHI_BUILD_VERSION="${crate}+${commit:0:7}"
 
 log="$(mktemp)"
