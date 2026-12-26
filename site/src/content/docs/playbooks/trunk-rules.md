@@ -29,7 +29,10 @@ On a merge-queue repo this only **enqueues**. Poll
 `gh pr view 123 --json state,mergedAt` and never repeat the merge. (`--auto`,
 the form `AGENTS.md` shows, enqueues the same way while checks are pending.)
 Merge only when every check is green: red and orange (queued, in progress)
-block; skipped counts as green.
+block; skipped counts as green. Then merge without waiting for the owner; only
+a major version waits. First merge the current `main` in and read every line
+your PR removes: see
+[Merging](/engineering/guide/#merging-without-waiting-and-without-regressions).
 
 - **PR title** (`reusable-pr-title-lint.yml`): a Conventional Commits type
   (`feat fix perf refactor docs test build ci chore revert style`), then a

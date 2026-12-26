@@ -4,6 +4,10 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Changed — merges don't wait for the owner, and take nothing newer away (2026-12-26)
+
+- The engineering guide has a new section, Merging without waiting, and without regressions: whoever opened a pull request merges it as soon as it is ready, only a major version waits for the owner, and an older branch catches up with `main` and removes nothing newer. The contributing page and the playbooks agree with it.
+
 ### Fixed — the Kweli routes read as the live API has them (2026-12-26)
 
 - **Every endpoint** follows the API's change of 2026-12-25: a new route to decide a suggested place change, `contact_basis` in place of `source` when suggesting one, and new wording for a person's own cases and for claim decisions. The daily `api-drift` check had failed on these four rows.

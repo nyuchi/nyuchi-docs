@@ -44,7 +44,7 @@ These are owner decisions already recorded in the repos. A loop that breaks one 
 5. **Tomorrow.io enriches, never carries the baseline** (#246).
 6. **Never invent data.** A place with no crop calendar gets a derived window that names no crops. A provider outage serves the seasonal estimate, labelled.
 7. **Errors are isolated per section.** A broken chart never takes down the page.
-8. **Nothing is published, merged, deployed or released by a loop** without the owner's approval. The merge gate is: complete, CI green, verified at runtime, `/code-review` clean.
+8. **Nothing is published, deployed or released by a loop** without the owner's approval. A merge doesn't wait for the owner (owner, 2026-12-26): see [Merging](/engineering/guide/#merging-without-waiting-and-without-regressions). The merge gate is: complete, CI green, verified at runtime, `/code-review` clean.
 9. **Secrets, keys and credential status never go in files or public issues.**
 10. **Stations are registered on the Nyuchi API** (owner direction, 2026-10-29), not on a weather-only endpoint, so a station has one registration and one id wherever it is used.
 11. **Playbooks live here**, on docs.nyuchi.com, in `nyuchi/nyuchi-docs`. A copy in an app repo goes stale; link to this page instead.

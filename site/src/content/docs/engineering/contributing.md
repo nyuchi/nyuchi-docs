@@ -202,7 +202,11 @@ the rest is policy:
 - [x] All required CI checks green (the five `lint / …` checks, plus
       any `repo-ci` checks the repository adds).
 - [x] No unresolved review comments.
-- [x] Up to date with the base branch.
+- [x] Up to date with the base branch, and nothing newer on it is
+      removed or broken: read the diff against the current `main`.
+
+When all of it is true, merge. A merge doesn't wait for the owner; only a
+major version does.
 
 Required approving reviews are **0** during the solo-developer
 phase (see [[org settings](/engineering/org-settings/)](/engineering/org-settings/)).
