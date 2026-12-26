@@ -1,6 +1,6 @@
 ---
 title: Venue verification
-description: The four-tier Kweli verification ladder, the claim flow, community vouches, and where verification state lives in the graph.
+description: The four-tier Kweli verification ladder, the claim flow, suggested changes, community vouches, and where verification state lives in the graph.
 sidebar:
   label: Verification
 ---
@@ -37,11 +37,21 @@ Representatives do not need a deep link: [`kweli.mukoko.com/en/verify`](https://
 
 A representative claims a venue before verification can proceed:
 
-1. The representative submits a claim — `POST /api/claims`.
-2. A pending row is written to `entity.representativeClaims` (`claimantPersonId`, `entityId`, `claimedRole`, `status`, `evidenceUrl`).
-3. An admin decides the claim in the **verification console** (below).
+1. The representative submits a claim — `POST /api/claims`, which Kweli passes to `POST /v1/places/{place_id}/claim`.
+2. A waiting row is written to `entity.representativeClaims` (`claimantPersonId`, `placeId`, `claimedRole`, `status`, `evidenceUrl`, and `entityId` only when they claim for an organisation they already run). The place itself does not change.
+3. A reviewer decides the claim, in the **verification console** (below) or on [`verify.mukoko.com`](https://verify.mukoko.com).
 
-Approved claims give the claimant a management role on the entity; verification then proceeds up the tier ladder.
+Approving a claim hands the place to the organisation they claimed it for or, when they named none, to the place's own organisation with the claimant as its admin. It does not raise a verification tier; verification then proceeds up the tier ladder. A claim cannot be approved while someone else already runs the place.
+
+## Suggested changes to a place
+
+Anyone signed in can suggest a change to a listed place, without owning it. The place does not change until the suggestion is approved.
+
+- `POST /v1/places/{place_id}/contributions` takes one `field` (`name`, `description`, `telephone` or `url`) and its `suggested_value`. A phone number also needs `contact_basis`, which says how the person knows it may be published: `public_sign`, `trader_agreed` or `own_number`.
+- `GET /v1/verification/mukoko/cases/mine` shows a person their own suggestions in `changes`, beside their `cases` and `claims`.
+- `POST /v1/verification/mukoko/review/changes/{change_id}/decide` is for moderators and Mukoko reviewers. `decision` is `approve`, `reject` (with a `reason_code`) or `undo`. When the place's contact was already checked, a new name, phone or website needs `confirmed_with_place`.
+
+Every field of these routes is in [Every endpoint](/api/reference/).
 
 ## The verification console (internal)
 

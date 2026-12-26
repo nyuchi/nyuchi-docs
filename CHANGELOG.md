@@ -8,6 +8,11 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 - The engineering guide has a new section, Merging without waiting, and without regressions: whoever opened a pull request merges it as soon as it is ready, only a major version waits for the owner, and an older branch catches up with `main` and removes nothing newer. The contributing page and the playbooks agree with it.
 
+### Fixed — the Kweli routes read as the live API has them (2026-12-26)
+
+- **Every endpoint** follows the API's change of 2026-12-25: a new route to decide a suggested place change, `contact_basis` in place of `source` when suggesting one, and new wording for a person's own cases and for claim decisions. The daily `api-drift` check had failed on these four rows.
+- **Venue verification** says what approving a claim does now (the place goes to the claimant's organisation; no tier moves) and how suggested changes are sent, followed and decided.
+
 ### Changed — every piece of work has an issue (2026-12-26)
 
 - The engineering guide, the contributing page and the playbooks carry the owner's rule: every piece of work, whatever its size, has an issue in the repo that owns it before it starts, and every pull request names it. `No issue: <reason>` is for a typo only. The guide no longer says that the `issue attached` check fails; it warns.
