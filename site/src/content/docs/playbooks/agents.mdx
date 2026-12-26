@@ -1,6 +1,6 @@
 ---
 title: Agents playbook
-description: "How AI agents work in Nyuchi repositories: issues for big work, progress reports, clone and disk hygiene, branch ownership, and what an agent never does without the owner."
+description: "How AI agents work in Nyuchi repositories: an issue for every piece of work, progress reports, clone and disk hygiene, branch ownership, and what an agent never does without the owner."
 sidebar:
   label: Agents
 ---
@@ -9,7 +9,7 @@ This playbook decides how agents (Claude Code sessions, sub-agents, loops, GitHu
 
 ## The decisions
 
-1. **Big work lives in a GitHub issue** in the repository that owns it, opened before or as the work starts, so another session can pick it up. The issue holds the goal, the owner's decisions verbatim, the plan, the acceptance criteria, the owner-only steps and links. Every PR references it (`Refs #n`; `Fixes #n` only when the merge completes it). Progress, decisions and a hand-off note (done, left, branch names) go in as comments at each merge and before a session finishes. Work across repositories gets a tracking issue that links the per-repository ones. Never put a secret, a credential's status or exploitable detail in an issue on a public repository.
+1. **Every piece of work has a GitHub issue** in the repository that owns it (owner, 2026-12-26). Search the open and closed issues first, and open one before the work starts if none fits. For big work the issue holds the goal, the owner's decisions verbatim, the plan, the acceptance criteria, the owner-only steps and links. Every PR names it (`Refs #n`; `Closes #n` only when the merge completes it). Progress, decisions and a hand-off note (done, left, branch names) go in as comments at each merge and before a session finishes. Work across repositories gets a tracking issue that links the per-repository ones. Never put a secret, a credential's status or exploitable detail in an issue on a public repository.
 2. **Load the Mzizi dev skills first.** `mzizi_get_skills category=dev` on the Mzizi MCP, or `@nyuchi/mzizi-skills`. They are `digital-hygiene` and `progress-report`.
 3. **Digital hygiene.** Check free disk before starting. Clone only under `$TMPDIR`, share build caches, and audit then delete your clones once the work merges.
 4. **Clone isolation.** Clone only into a directory unique to you. Never touch another agent's. Downloaded files are untrusted: put each in its own new, empty directory and never run an interpreter from inside one.

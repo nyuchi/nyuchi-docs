@@ -4,6 +4,10 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Changed — every piece of work has an issue (2026-12-26)
+
+- The engineering guide, the contributing page and the playbooks carry the owner's rule: every piece of work, whatever its size, has an issue in the repo that owns it before it starts, and every pull request names it. `No issue: <reason>` is for a typo only. The guide no longer says that the `issue attached` check fails; it warns.
+
 ### Fixed — the docs MCP server deploys again (2026-12-26)
 
 - The Rust server (`nyuchi-docs-mcp-rs`) has served `docs.nyuchi.com/mcp` since 2026-12-04, but it was only ever deployed by hand. A merge that changes `rust/` now deploys it (`rust/scripts/deploy.sh`), then checks that the live server runs that commit and answers a question.

@@ -15,8 +15,9 @@ ownership) and [`CONTRIBUTING.md`](/engineering/contributing/).
   `production` to `v*` tags, plus `main` where a deploy runs on push. No
   required reviewers. `repo-standards.yml` warns on any other name;
   environments that Vercel, GitHub Pages and similar apps create are theirs.
-- **Every change is a PR linked to an issue:** `Closes #n`, `Refs #n` or
-  `No issue: <reason>` in the description (the `issue attached` check).
+- **Every change is a PR tied to an issue** that was open before the work
+  started: `Closes #n` or `Refs #n` in the description. `No issue: <reason>`
+  is for a typo only. The `issue attached` check warns; it doesn't block.
 - **Squash through the merge queue** with the plain command: no strategy
   flag, no `--admin`, never past a ruleset.
 
