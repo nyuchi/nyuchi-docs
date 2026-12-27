@@ -3,7 +3,7 @@
 // it: landmarks, the active item, the link lists, the strips. This is the
 // markup a visitor and a crawler actually get. Moved here from the retired
 // nyuchi-docs-shell package; the shell's own unit tests live with it in
-// mzizi-dev/packages-npm.
+// mzizi-dev/bundu-sdk.
 //
 // It needs `pnpm --filter site build` first. CI runs `pnpm -r build` before
 // `pnpm -r test`. With no build present the suite is skipped, loudly.
