@@ -49,10 +49,10 @@
     "@astrojs/starlight": "^0.39.0 || ^0.41.0 || ^0.42.0 || ^0.43.0"
   },
   "devDependencies": {
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "publint": "^0.3.25",
     "typescript": "^6.0.3",
-    "vite": "^8.4.2",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
   "publishConfig": {
