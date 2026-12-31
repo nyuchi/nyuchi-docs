@@ -14,18 +14,18 @@
     "check": "vp check --no-fmt"
   },
   "dependencies": {
-    "@modelcontextprotocol/server": "^2.5.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "jose": "^6.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.3",
-    "@cloudflare/workers-types": "^5.20261207.1",
-    "cf": "^1.2.0",
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "cf": "^1.3.0",
     "typescript": "^6.0.3",
-    "vite": "npm:@voidzero-dev/vite-plus-core@^8.3.8000",
-    "vite-plus": "^1.9.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.5000",
+    "vite-plus": "^1.12.0",
     "vitest": "^5.1.2",
-    "wrangler": "^4.172.1"
+    "wrangler": "^4.177.0"
   }
 }
