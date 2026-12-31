@@ -1,0 +1,72 @@
+---
+title: Maps API
+description: Map styles, tiles, fonts and icons on open formats, to draw a map on any website or in any app.
+---
+
+The maps namespace serves everything a map is drawn from. The formats are published ones, so MapLibre and other map libraries read them as they are.
+
+**Base path:** `/v1/maps`
+
+No key is needed, and any website may read the files.
+
+## Draw a map
+
+Give the style's address to [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/). The style names every other file, so this is the only address you write.
+
+```js
+import maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+
+const map = new maplibregl.Map({
+  container: "map",
+  style: "https://api.nyuchi.com/v1/maps/styles/light.json",
+  center: [31.05, -17.83], // Harare: longitude, then latitude
+  zoom: 11,
+});
+```
+
+There are two styles, `light.json` and `dark.json`.
+
+## Choose the language of the names
+
+`lang` is a BCP 47 tag, such as `sn` for Shona or `nd` for Ndebele. A place with no name in that language keeps its usual one.
+
+```bash
+curl "https://api.nyuchi.com/v1/maps/styles/light.json?lang=sn"
+```
+
+## Read the tiles yourself
+
+A TileJSON document says where the tiles are, which zooms there are and whom to credit.
+
+```bash
+curl https://api.nyuchi.com/v1/maps/tiles.json
+```
+
+The tiles are Mapbox Vector Tiles in the usual Web Mercator grid. A `204` means that there is nothing to draw in that tile.
+
+## Credit the map
+
+Show the `attribution` from the TileJSON on the map. MapLibre does this for you, unless you switch its attribution control off.
+
+## Limits
+
+One screen of map is many small files, so maps have a limit of their own: 10,000 files a minute for each address. Past that the answer is a `429`, and `Retry-After` says how long to wait. Each answer says how long a browser may keep it, so somebody who comes back loads much less.
+
+## Endpoints
+
+**Sign-in** says what a request must carry. `None` ignores credentials.
+
+{/* endpoints /v1/maps */}
+
+| Method | Path                                                | Sign-in | What it does                                                                              | Takes         |
+| ------ | --------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------- | ------------- |
+| `GET`  | `/v1/maps/fonts/{fontstack}/{range}.pbf`            | None    | The letters of a font that a style draws names with, 256 at a time.                       |               |
+| `GET`  | `/v1/maps/sources/{source_id}/tiles.json`           | None    | One of the other tile sets a style uses, as TileJSON 3.0.0.                               |               |
+| `GET`  | `/v1/maps/sources/{source_id}/tiles/{z}/{x}/{file}` | None    | One tile of another tile set, in the format that set's TileJSON names.                    |               |
+| `GET`  | `/v1/maps/sprites/{file}`                           | None    | The icons a style draws, as one picture, or the index that says where each icon is in it. |               |
+| `GET`  | `/v1/maps/styles/{file}`                            | None    | A map style to give to MapLibre or any reader of the MapLibre Style Specification.        | Query: `lang` |
+| `GET`  | `/v1/maps/tiles.json`                               | None    | The base map's tile set as TileJSON 3.0.0.                                                |               |
+| `GET`  | `/v1/maps/tiles/{z}/{x}/{y}.mvt`                    | None    | One tile of the base map as a Mapbox Vector Tile.                                         |               |
+
+{/* end endpoints */}

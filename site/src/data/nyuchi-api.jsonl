@@ -236,6 +236,13 @@
 {"method":"GET","path":"/v1/logistics/routes/{route_id}","signIn":"Optional","does":"Get route.","query":[],"body":null}
 {"method":"GET","path":"/v1/logistics/vehicles","signIn":"Optional","does":"List vehicles.","query":["available","limit","offset"],"body":null}
 {"method":"GET","path":"/v1/logistics/vehicles/{vehicle_id}","signIn":"Optional","does":"Get vehicle.","query":[],"body":null}
+{"method":"GET","path":"/v1/maps/fonts/{fontstack}/{range}.pbf","signIn":"None","does":"The letters of a font that a style draws names with, 256 at a time.","query":[],"body":null}
+{"method":"GET","path":"/v1/maps/sources/{source_id}/tiles.json","signIn":"None","does":"One of the other tile sets a style uses, as TileJSON 3.0.0.","query":[],"body":null}
+{"method":"GET","path":"/v1/maps/sources/{source_id}/tiles/{z}/{x}/{file}","signIn":"None","does":"One tile of another tile set, in the format that set's TileJSON names.","query":[],"body":null}
+{"method":"GET","path":"/v1/maps/sprites/{file}","signIn":"None","does":"The icons a style draws, as one picture, or the index that says where each icon is in it.","query":[],"body":null}
+{"method":"GET","path":"/v1/maps/styles/{file}","signIn":"None","does":"A map style to give to MapLibre or any reader of the MapLibre Style Specification.","query":["lang"],"body":null}
+{"method":"GET","path":"/v1/maps/tiles.json","signIn":"None","does":"The base map's tile set as TileJSON 3.0.0.","query":[],"body":null}
+{"method":"GET","path":"/v1/maps/tiles/{z}/{x}/{y}.mvt","signIn":"None","does":"One tile of the base map as a Mapbox Vector Tile.","query":[],"body":null}
 {"method":"DELETE","path":"/v1/media/{key}","signIn":"Person or Key","does":"Delete a file from R2 storage.","query":[],"body":null}
 {"method":"GET","path":"/v1/media/evidence/{person_id}/{evidence_id}","signIn":"Person or Key","does":"A signed URL, valid for minutes, for one verification evidence file.","query":[],"body":null}
 {"method":"POST","path":"/v1/media/presigned-url","signIn":"Person or Key","does":"Generate a presigned URL for client-side upload (large files).","query":[],"body":["filename*","content_type*","entity_type","entity_id"]}
