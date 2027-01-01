@@ -4,6 +4,13 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Changed — one version of the facts (2027-01-01)
+
+- Statuses are Production, Beta, Research preview and In planning, as the ecosystem record has them.
+- Cloudflare D1 is allowed for agent workloads and small public datasets, and is never a source of truth. It leaves the prohibited list.
+- Mini-apps are an open set, founded with seventeen, so "17 mini-apps" is no longer a locked count.
+- The README standard: `docs.mzizi.dev` resolves, the MCP server can be read without signing in, the helix has five rungs, and a README states no component count.
+
 ### Changed — the Mzizi shell moves to @bundu/ui 2 (2027-01-01)
 
 - The docs site uses `@bundu/ui` 2.12. Its shell draws one seven-mineral strip down the left edge of every page, and none in the sidebar or the footer.

@@ -157,11 +157,12 @@ are seven, the palette is twenty-one. Live source:
 
 ### The architecture: the DNA double helix
 
-**8 nodes, 4 rungs, 6 strands, 575 components.**
+**8 nodes, 5 rungs and 6 strands on 1 January 2027.** Nodes and components
+grow, so a README links to the live source and states no component count.
 
 The words **axis**, **axes** and **layer** are retired. They survive in some
 legacy API route names, which is not a licence to use them in prose. Live
-source: `GET https://api.mzizi.dev/api/v1/architecture`.
+source: `GET https://api.mzizi.dev/v1/architecture`.
 
 ### There is no database
 
@@ -172,16 +173,16 @@ not softened. See `mzizi-registry/docs/db-contents-rule.md`.
 
 ### Addresses
 
-| Address          | What       | State                                    |
-| ---------------- | ---------- | ---------------------------------------- |
-| `mzizi.dev`      | Human site | Live                                     |
-| `api.mzizi.dev`  | API        | Live                                     |
-| `app.mzizi.dev`  | Console    | Live                                     |
-| `mcp.mzizi.dev`  | MCP server | Live, WorkOS-gated (401 without a token) |
-| `docs.mzizi.dev` | Docs       | **Does not resolve.** Do not link it     |
+| Address          | What       | State                          |
+| ---------------- | ---------- | ------------------------------ |
+| `mzizi.dev`      | Human site | Live                           |
+| `api.mzizi.dev`  | API        | Live                           |
+| `app.mzizi.dev`  | Console    | Live                           |
+| `mcp.mzizi.dev`  | MCP server | Live. Reading needs no sign-in |
+| `docs.mzizi.dev` | Docs       | Live                           |
 
 Long-form docs are at [docs.bundu.org](https://docs.bundu.org) (product) and
-[docs.nyuchi.com](https://docs.nyuchi.com) (engineering). Both resolve.
+[docs.nyuchi.com](https://docs.nyuchi.com) (engineering). All three resolve.
 
 ### The install command
 

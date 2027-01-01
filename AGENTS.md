@@ -110,7 +110,7 @@ Agents must read, in order:
 
 For anything that touches architecture, data, identity, APIs or naming,
 also read
-[The Nyuchi Architecture v5.0.0](./profile/canonical/NYUCHI_ARCHITECTURE.md).
+[The Nyuchi Architecture](./profile/canonical/NYUCHI_ARCHITECTURE.md).
 It is the canonical technical reference and wins over every other
 document, including the NA governance documents; measured reality wins
 over it. The other two canonical documents are
@@ -276,15 +276,17 @@ ends (claude.ai/code, Actions runners, cloud agents).
 ## Architecture constraints (escalate before touching)
 
 These are not PR-level decisions. The source is
-[The Nyuchi Architecture v5.0.0](./profile/canonical/NYUCHI_ARCHITECTURE.md);
+[The Nyuchi Architecture](./profile/canonical/NYUCHI_ARCHITECTURE.md);
 measured reality wins over it, so if the running system disagrees,
 say so rather than "fixing" the system.
 
-- **Status vocabulary:** every component is **Live**, **Building**,
-  **Designed** or **Goal**. Never describe Designed or Goal as running.
+- **Status vocabulary:** everything is **Production**, **Beta**,
+  **Research preview** or **In planning**; the
+  [ecosystem record](https://standards.bundu.org/ecosystem.jsonld) holds
+  the label for each. Never describe anything In planning as running.
 - **Three sources of truth:** Supabase PostgreSQL 17 (projects
   `nyuchi_relational_db`, `nyuchi_pay_db`, `shamwari_ai_db`,
-  `mzizi_db`), MongoDB Atlas, and the Honeycomb Pod (Goal). No fourth
+  `mzizi_db`), MongoDB Atlas, and the Honeycomb Pod (In planning). No fourth
   without Founder approval. Never reference removed Supabase projects,
   including `tdcpuzqyoodrdsxldgsh`.
 - **Only the Nyuchi API connects to a database.** `api.nyuchi.com/v1`
@@ -299,12 +301,16 @@ say so rather than "fixing" the system.
 - **No fixed MXT supply cap** (elastic, EmissionController). The token
   chain is deferred; don't assume Polygon.
 - **Prohibited dependencies:** Flutter, Couchbase / Capella,
-  Databricks, Cloudflare D1, Capacitor. CouchDB is retired.
+  Databricks, Capacitor. CouchDB is retired.
+- **Cloudflare D1 is allowed for agent workloads and small public
+  datasets.** It is never a source of truth.
 - **Post-quantum migration path** for every new cryptographic
   primitive.
-- **Locked counts** (the Bundu Order's register), such as 17 Mukoko
-  mini-apps, 7 data layers, 3 sources of truth and 4 tokens, never
-  change by PR. Nyuchi products are not a locked count.
+- **Locked counts** (the Bundu Order's register), such as 7 data
+  layers, 3 sources of truth and 4 tokens, never change by PR.
+  Mini-apps are an open set, founded with seventeen: a new one is the
+  Founder's decision, not a pull request's. Nyuchi products are not a
+  locked count.
 
 ## When to escalate to a human
 

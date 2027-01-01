@@ -291,8 +291,8 @@ grouped PR per ecosystem). When you see a Dependabot PR:
    workflow files. These are safe to merge once CI is green — the SHA
    comment shows the new version.
 5. **Never approve a Dependabot PR that introduces a prohibited
-   dependency**: Flutter, Couchbase / Couchbase Capella, Databricks,
-   Cloudflare D1 or Capacitor (the
+   dependency**: Flutter, Couchbase / Couchbase Capella, Databricks
+   or Capacitor (the
    [Nyuchi Architecture, §16][arch]). MongoDB is **not** prohibited;
    it is the non-relational source of truth.
 
