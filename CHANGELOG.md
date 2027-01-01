@@ -4,6 +4,11 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Changed — the Mzizi shell moves to @bundu/ui 2 (2027-01-01)
+
+- The docs site uses `@bundu/ui` 2.12. Its shell draws one seven-mineral strip down the left edge of every page, and none in the sidebar or the footer.
+- The site's own page-edge strip is removed, since it now sat on top of the shell's. The layout tests check the new layout: one strip at the page edge, none in the sidebar or the footer.
+
 ### Changed — merges don't wait for the owner, and take nothing newer away (2026-12-26)
 
 - The engineering guide has a new section, Merging without waiting, and without regressions: whoever opened a pull request merges it as soon as it is ready, only a major version waits for the owner, and an older branch catches up with `main` and removes nothing newer. The contributing page and the playbooks agree with it.

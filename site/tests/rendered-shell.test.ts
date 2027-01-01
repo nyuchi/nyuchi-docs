@@ -119,15 +119,16 @@ describe.skipIf(!built)("rendered shell: /platform/quickstart/", () => {
     }
   });
 
-  it("sidebar: strip, then logo header, then separator, then the groups", () => {
+  it("sidebar: logo header, then separator, then the groups, and no strip of its own", () => {
+    // @bundu/ui 2 draws the one mineral strip down the page edge, not in the
+    // sidebar (its Sidebar.astro).
     const sidebar = doc.querySelector('[data-slot="mzizi-sidebar"]')!;
     const kids = [...sidebar.children];
-    expect(kids[0].getAttribute("data-slot")).toBe("mineral-strip");
-    expect(kids[0].getAttribute("aria-hidden")).toBe("true");
-    expect(kids[1].className).toContain("mzizi-sidebar__brand");
-    expect(kids[1].querySelector("a.site-title")).not.toBeNull();
-    expect(kids[2].tagName).toBe("HR");
+    expect(kids[0].className).toContain("mzizi-sidebar__brand");
+    expect(kids[0].querySelector("a.site-title")).not.toBeNull();
+    expect(kids[1].tagName).toBe("HR");
     expect(sidebar.querySelector("ul.top-level")).not.toBeNull();
+    expect(sidebar.querySelector('[data-slot="mineral-strip"]')).toBeNull();
   });
 
   it("sidebar: exactly one aria-current=page, the current page", () => {
@@ -171,11 +172,9 @@ describe.skipIf(!built)("rendered shell: /platform/quickstart/", () => {
     expect(topLinks).toEqual(["Console", "Conventions"]);
   });
 
-  it("footer: strip, brand column with the tagline, three link columns, legal line", () => {
+  it("footer: brand column with the tagline, three link columns, legal line, and no strip of its own", () => {
     const footer = doc.querySelector("footer[data-slot='mzizi-footer']")!;
-    const strip = footer.querySelector('[data-slot="mineral-strip"]')!;
-    expect(strip.className).toContain("mzizi-strip--footer");
-    expect(strip.getAttribute("aria-hidden")).toBe("true");
+    expect(footer.querySelector('[data-slot="mineral-strip"]')).toBeNull();
     expect(
       footer.querySelector(".mzizi-footer__brand a.site-title"),
     ).not.toBeNull();
@@ -251,11 +250,17 @@ describe.skipIf(!built)("rendered shell: /platform/quickstart/", () => {
     }
   });
 
-  it("keeps the site's own page-edge strip as well as the two shell strips", () => {
+  it("has exactly one mineral strip, the shell's, down the page edge", () => {
+    // The site's own page-edge strip is gone: the shell's PageFrame now draws
+    // the one strip, and two would sit on top of each other.
     expect(doc.querySelectorAll('[data-slot="mineral-stripe"]')).toHaveLength(
-      1,
+      0,
     );
-    expect(doc.querySelectorAll('[data-slot="mineral-strip"]')).toHaveLength(2);
+    const strips = doc.querySelectorAll('[data-slot="mineral-strip"]');
+    expect(strips).toHaveLength(1);
+    expect(strips[0].getAttribute("aria-hidden")).toBe("true");
+    expect(strips[0].querySelectorAll("[data-mineral]")).toHaveLength(7);
+    expect(strips[0].closest('[data-slot="mzizi-sidebar"], footer')).toBeNull();
   });
 });
 

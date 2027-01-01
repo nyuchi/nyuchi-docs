@@ -102,9 +102,6 @@ export default defineConfig({
         }),
       ],
       customCss: ["./src/styles/theme.css"],
-      components: {
-        PageFrame: "./src/components/PageFrame.astro",
-      },
       logo: {
         light: "./src/assets/icon-light.png",
         dark: "./src/assets/icon-dark.png",
