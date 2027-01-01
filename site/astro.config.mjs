@@ -167,6 +167,7 @@ export default defineConfig({
                 "api/pay",
                 "api/logistics",
                 "api/lingo",
+                "api/maps",
                 "api/news",
                 "api/weather",
                 "api/reference",
