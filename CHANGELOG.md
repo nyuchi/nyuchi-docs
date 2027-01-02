@@ -4,6 +4,10 @@ All notable changes to this repository. Format: [Keep a Changelog](https://keepa
 
 ## [Unreleased]
 
+### Added — the Economy API has a page (2027-01-02)
+
+- **Economy API** says how to read Zimbabwe's economy figures at `/v1/economy`: the measures, the Reserve Bank's daily exchange rates, trade by partner country, spreadsheets, and the credit each source asks for.
+
 ### Changed — one version of the facts (2027-01-01)
 
 - Statuses are Production, Beta, Research preview and In planning, as the ecosystem record has them.

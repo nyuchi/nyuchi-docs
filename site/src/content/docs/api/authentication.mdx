@@ -108,12 +108,12 @@ A service that only checks tokens doesn't need a secret. Read the public keys at
 
 {/* endpoints /v1/auth-apps */}
 
-| Method   | Path                                   | Sign-in       | What it does                                            | Takes                                              |
-| -------- | -------------------------------------- | ------------- | ------------------------------------------------------- | -------------------------------------------------- |
-| `GET`    | `/v1/auth-apps`                        | Person or Key | List a workspace's sign-in apps.                        | Query: **`entity_id`**                             |
-| `POST`   | `/v1/auth-apps`                        | Person or Key | Register a "Sign in with Nyuchi" app under a workspace. | Body: **`name`**, **`entity_id`**, `redirect_uris` |
-| `DELETE` | `/v1/auth-apps/{app_id}`               | Person or Key | Revoke auth app.                                        |                                                    |
-| `PATCH`  | `/v1/auth-apps/{app_id}/redirect-uris` | Person or Key | Update redirect uris.                                   | Body: `redirect_uris`                              |
+| Method   | Path                                   | Sign-in       | What it does                     | Takes                                              |
+| -------- | -------------------------------------- | ------------- | -------------------------------- | -------------------------------------------------- |
+| `GET`    | `/v1/auth-apps`                        | Person or Key | List a workspace's sign-in apps. | Query: **`entity_id`**                             |
+| `POST`   | `/v1/auth-apps`                        | Person or Key | Closed.                          | Body: **`name`**, **`entity_id`**, `redirect_uris` |
+| `DELETE` | `/v1/auth-apps/{app_id}`               | Person or Key | Revoke auth app.                 |                                                    |
+| `PATCH`  | `/v1/auth-apps/{app_id}/redirect-uris` | Person or Key | Closed.                          | Body: `redirect_uris`                              |
 
 {/* end endpoints */}
 
