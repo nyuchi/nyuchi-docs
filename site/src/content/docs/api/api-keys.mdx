@@ -71,13 +71,15 @@ To let people sign in to your app, register a **sign-in app**. It has a client I
 
 {/* endpoints /v1/api-keys */}
 
-| Method   | Path                           | Sign-in       | What it does                                | Takes                                                                          |
-| -------- | ------------------------------ | ------------- | ------------------------------------------- | ------------------------------------------------------------------------------ |
-| `GET`    | `/v1/api-keys`                 | Person or Key | List a workspace's keys.                    | Query: **`entity_id`**, `created_by_agent_id`                                  |
-| `POST`   | `/v1/api-keys`                 | Person or Key | Create a key for a workspace.               | Body: **`name`**, **`entity_id`**, **`scopes`**, `expires_in_days`, `key_type` |
-| `DELETE` | `/v1/api-keys/{key_id}`        | Person or Key | Revoke a key.                               |                                                                                |
-| `POST`   | `/v1/api-keys/{key_id}/rotate` | Person or Key | Mint a new secret (client_id is preserved). |                                                                                |
-| `GET`    | `/v1/api-keys/catalog`         | Person or Key | The API library.                            |                                                                                |
+| Method   | Path                                          | Sign-in       | What it does                                                                                 | Takes                                                                          |
+| -------- | --------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `GET`    | `/v1/api-keys`                                | Person or Key | List a workspace's keys.                                                                     | Query: **`entity_id`**, `created_by_agent_id`                                  |
+| `POST`   | `/v1/api-keys`                                | Person or Key | Create a key for a workspace.                                                                | Body: **`name`**, **`entity_id`**, **`scopes`**, `expires_in_days`, `key_type` |
+| `DELETE` | `/v1/api-keys/{key_id}`                       | Person or Key | Revoke a key.                                                                                |                                                                                |
+| `POST`   | `/v1/api-keys/{key_id}/rotate`                | Person or Key | Mint a new secret (client_id is preserved).                                                  |                                                                                |
+| `GET`    | `/v1/api-keys/agreements`                     | Person or Key | What the person signs before a new key, with the exact text and whether they have signed it. |                                                                                |
+| `POST`   | `/v1/api-keys/agreements/{agreement_id}/sign` | Person or Key | Sign the current version.                                                                    | Body: **`version`**, **`text_sha256`**, **`full_name`**, **`agree`**           |
+| `GET`    | `/v1/api-keys/catalog`                        | Person or Key | The API library.                                                                             |                                                                                |
 
 {/* end endpoints */}
 

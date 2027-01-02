@@ -169,6 +169,7 @@ export default defineConfig({
                 "api/lingo",
                 "api/news",
                 "api/weather",
+                "api/economy",
                 "api/reference",
               ],
             },

@@ -1,0 +1,90 @@
+---
+title: Economy API
+description: Figures on Zimbabwe's economy, from daily exchange rates to trade and mining, each with its source and licence.
+---
+
+The economy namespace gives figures on Zimbabwe's economy and, for the main measures, on South Africa, Zambia, Botswana and Mozambique beside it. They come from the World Bank, the IMF, ZIMSTAT, the Reserve Bank of Zimbabwe and other offices. Every value names its source, its licence or conditions, and the day it was read.
+
+It is free, needs no key, and any website may call it. You can make 120 requests a minute from one address.
+
+**Base path:** `/v1/economy`
+
+## Find a measure
+
+```bash
+curl "https://api.nyuchi.com/v1/economy/indicators"
+```
+
+Each measure has an `id`, its unit, and the sources, countries and years it covers. Use the `id` to read its values:
+
+```bash
+curl "https://api.nyuchi.com/v1/economy/indicators/gdp_growth?country=ZWE,ZMB&from=2015"
+```
+
+Some measures have two sources, such as the World Bank and the IMF, and they can disagree. Choose one with `source`. IMF values for this year and later are forecasts, marked `"forecast": true`; `forecasts=false` leaves them out.
+
+To read a whole subject at once, ask for a topic: `mining`, `farming`, `energy`, `cost_of_living`, `money`, `government` or `tourism`.
+
+```bash
+curl "https://api.nyuchi.com/v1/economy/topics/cost_of_living"
+```
+
+## Exchange rates
+
+The Reserve Bank's official rate for every working day since 8 April 2024, per US dollar, for `ZWG`, `ZAR`, `CNY`, `BWP`, `ZMW`, `MZN`, `EUR` and `GBP`. `per_usd` is the mid rate.
+
+```bash
+curl "https://api.nyuchi.com/v1/economy/rates/latest"
+
+curl "https://api.nyuchi.com/v1/economy/rates?currency=ZWG&from=2026-12-01"
+```
+
+## Trade
+
+Exports, imports and the balance with each partner country since 2010, in US dollars.
+
+```bash
+curl "https://api.nyuchi.com/v1/economy/trade/partners?limit=5"
+
+curl "https://api.nyuchi.com/v1/economy/trade?partner=ZAF,CHN&from=2020"
+```
+
+## Open it in a spreadsheet
+
+Add `format=csv`, and paste the address into Excel's or Google Sheets' import from the web. The licence and the credit are on every row.
+
+```text
+https://api.nyuchi.com/v1/economy/rates?currency=ZWG&format=csv
+```
+
+## Credit the source
+
+Use the `attribution` line that comes with each source, and keep to its `licence`. Three things to know:
+
+- **IMF figures** need a link as well as the credit. Ask the IMF before commercial reuse or before training a language model on them.
+- **The Reserve Bank, ZIMSTAT, TIMB and the Zambezi River Authority** publish no open licence. Their figures are shared as facts, with credit. Their documents stay theirs.
+- **Fuel prices are not here**, because the energy regulator's terms don't allow others to pass them on.
+
+The full conditions are in the [terms of use](https://api.travel-info.co.zw/terms).
+
+## Endpoints
+
+`None` in **Sign-in** means that credentials are ignored. A field in **bold** is required.
+
+{/* endpoints /v1/economy */}
+
+| Method | Path                                    | Sign-in | What it does                                                                                                            | Takes                                                           |
+| ------ | --------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `GET`  | `/v1/economy/china-finance`             | None    | What China committed from 2000 to 2023.                                                                                 | Query: `format`                                                 |
+| `GET`  | `/v1/economy/events`                    | None    | Turning points in Zimbabwe's economy, such as a change of currency, each with a source for its date.                    |                                                                 |
+| `GET`  | `/v1/economy/indicators`                | None    | Every measure, with the sources, countries and years it covers and the address of its values.                           |                                                                 |
+| `GET`  | `/v1/economy/indicators/{indicator_id}` | None    | The values of one measure, yearly for most and monthly or daily for some, each with its source and the day it was read. | Query: `country`, `source`, `from`, `to`, `forecasts`, `format` |
+| `GET`  | `/v1/economy/provinces`                 | None    | People in 2012 and 2022, area, and the share of people who are poor, one row for each province and measure.             | Query: `format`                                                 |
+| `GET`  | `/v1/economy/rates`                     | None    | The Reserve Bank of Zimbabwe's official rates for each working day since 8 April 2024, per US dollar.                   | Query: `currency`, `from`, `to`, `format`                       |
+| `GET`  | `/v1/economy/rates/latest`              | None    | The Reserve Bank of Zimbabwe's newest official rate for each currency, per US dollar.                                   |                                                                 |
+| `GET`  | `/v1/economy/sources`                   | None    | Each source, with its licence and the credit it asks for.                                                               |                                                                 |
+| `GET`  | `/v1/economy/topics/{topic}`            | None    | Every Zimbabwe measure in one subject, each with its history and its latest value.                                      | Query: `format`                                                 |
+| `GET`  | `/v1/economy/trade`                     | None    | Exports, imports and the balance with one or more countries, by year since 2010, in US dollars, from the IMF.           | Query: **`partner`**, `from`, `to`, `format`                    |
+| `GET`  | `/v1/economy/trade/partners`            | None    | Zimbabwe's biggest trading partners in a year, by exports plus imports, in US dollars, from the IMF.                    | Query: `year`, `limit`                                          |
+
+{/* end endpoints */}
